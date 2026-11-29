@@ -1,0 +1,140 @@
+import AppKit
+import Combine
+import Foundation
+import PowerToysCore
+import WidgetKit
+
+@MainActor
+final class AppState: ObservableObject {
+    @Published var isVietnameseEnabled: Bool {
+        didSet {
+            guard !isReloading else { return }
+            settings.isVietnameseEnabled = isVietnameseEnabled
+            ControlCenter.shared.reloadAllControls()
+        }
+    }
+    @Published var inputMethod: InputMethod {
+        didSet {
+            guard !isReloading else { return }
+            settings.inputMethod = inputMethod
+            hookManager.syncFromSettings()
+            ControlCenter.shared.reloadAllControls()
+        }
+    }
+    @Published var toneStyle: TonePlacementStyle {
+        didSet {
+            guard !isReloading else { return }
+            settings.toneStyle = toneStyle
+            hookManager.syncFromSettings()
+        }
+    }
+    @Published var macrosEnabled: Bool {
+        didSet {
+            guard !isReloading else { return }
+            settings.macrosEnabled = macrosEnabled
+            hookManager.syncFromSettings()
+        }
+    }
+    @Published var macros: [MacroEntry] {
+        didSet {
+            guard !isReloading else { return }
+            settings.macros = macros
+            hookManager.syncFromSettings()
+        }
+    }
+    @Published var excludedApps: [ExcludedApp] {
+        didSet {
+            guard !isReloading else { return }
+            settings.excludedApps = excludedApps
+        }
+    }
+
+    // Mouse settings
+    @Published var reverseMouseScroll: Bool {
+        didSet {
+            guard !isReloading else { return }
+            settings.reverseMouseScroll = reverseMouseScroll
+            ControlCenter.shared.reloadAllControls()
+        }
+    }
+    @Published var mouseScrollSpeed: Double {
+        didSet {
+            guard !isReloading else { return }
+            settings.mouseScrollSpeed = mouseScrollSpeed
+        }
+    }
+    @Published var mouseButtonBackForward: Bool {
+        didSet {
+            guard !isReloading else { return }
+            settings.mouseButtonBackForward = mouseButtonBackForward
+        }
+    }
+
+    @Published var hasAccessibilityPermission: Bool = false
+
+    private let settings = SharedSettingsStore.shared
+    private let hookManager = InputHookManager()
+    private var darwinObserverRegistered = false
+    private var isReloading = false
+
+    init() {
+        self.isVietnameseEnabled = settings.isVietnameseEnabled
+        self.inputMethod = settings.inputMethod
+        self.toneStyle = settings.toneStyle
+        self.macrosEnabled = settings.macrosEnabled
+        self.macros = settings.macros
+        self.excludedApps = settings.excludedApps
+        self.reverseMouseScroll = settings.reverseMouseScroll
+        self.mouseScrollSpeed = settings.mouseScrollSpeed
+        self.mouseButtonBackForward = settings.mouseButtonBackForward
+        refreshAccessibilityAndHook()
+        registerDarwinObserver()
+    }
+
+    func refreshAccessibilityAndHook(prompt: Bool = false) {
+        let trusted = InputHookManager.hasAccessibilityPermission(prompt: prompt)
+        hasAccessibilityPermission = trusted
+        if trusted {
+            _ = hookManager.start()
+        } else {
+            hookManager.stop()
+        }
+    }
+
+    func reloadFromSharedSettings() {
+        isReloading = true
+        defer { isReloading = false }
+        isVietnameseEnabled = settings.isVietnameseEnabled
+        inputMethod = settings.inputMethod
+        toneStyle = settings.toneStyle
+        macrosEnabled = settings.macrosEnabled
+        macros = settings.macros
+        excludedApps = settings.excludedApps
+        reverseMouseScroll = settings.reverseMouseScroll
+        mouseScrollSpeed = settings.mouseScrollSpeed
+        mouseButtonBackForward = settings.mouseButtonBackForward
+        hookManager.syncFromSettings()
+    }
+
+    private func registerDarwinObserver() {
+        guard !darwinObserverRegistered else { return }
+        darwinObserverRegistered = true
+
+        let center = CFNotificationCenterGetDarwinNotifyCenter()
+        let observer = Unmanaged.passUnretained(self).toOpaque()
+        CFNotificationCenterAddObserver(
+            center,
+            observer,
+            { _, observer, _, _, _ in
+                guard let observer else { return }
+                let state = Unmanaged<AppState>.fromOpaque(observer).takeUnretainedValue()
+                Task { @MainActor in
+                    state.reloadFromSharedSettings()
+                }
+            },
+            SharedSettingsStore.darwinNotificationName as CFString,
+            nil,
+            .deliverImmediately
+        )
+    }
+}

@@ -1,0 +1,264 @@
+import AppKit
+import ApplicationServices
+import Foundation
+import PowerToysCore
+
+/// Intercepts global keyboard and mouse events via a single CGEventTap:
+/// 1. Vietnamese IME (Telex / VNI / Macro) via Backspace + Unicode synthesis
+/// 2. Discrete external mouse scroll reversal & speed multiplier (Trackpad untouched)
+/// 3. Side mouse buttons (3/4) mapped to Back / Forward (Cmd+[ / Cmd+])
+@MainActor
+final class InputHookManager {
+    private static let syntheticEventMarker: Int64 = 0x4D50_5459 // "MPTY"
+
+    private let engine = VietnameseEngine()
+    private let settings: SharedSettingsStore
+    private var eventTap: CFMachPort?
+    private var runLoopSource: CFRunLoopSource?
+
+    init(settings: SharedSettingsStore = .shared) {
+        self.settings = settings
+        syncFromSettings()
+    }
+
+    func syncFromSettings() {
+        engine.inputMethod = settings.inputMethod
+        engine.toneStyle = settings.toneStyle
+        engine.macrosEnabled = settings.macrosEnabled
+        engine.macros = settings.macros
+    }
+
+    static func hasAccessibilityPermission(prompt: Bool = false) -> Bool {
+        let key = "AXTrustedCheckOptionPrompt" as CFString
+        let options = [key: prompt] as CFDictionary
+        return AXIsProcessTrustedWithOptions(options)
+    }
+
+    @discardableResult
+    func start() -> Bool {
+        guard eventTap == nil else { return true }
+        guard Self.hasAccessibilityPermission(prompt: false) else {
+            return false
+        }
+
+        let mask: CGEventMask =
+            (1 << CGEventType.keyDown.rawValue) |
+            (1 << CGEventType.leftMouseDown.rawValue) |
+            (1 << CGEventType.rightMouseDown.rawValue) |
+            (1 << CGEventType.otherMouseDown.rawValue) |
+            (1 << CGEventType.scrollWheel.rawValue)
+
+        let refcon = Unmanaged.passUnretained(self).toOpaque()
+        guard let tap = CGEvent.tapCreate(
+            tap: .cgSessionEventTap,
+            place: .headInsertEventTap,
+            options: .defaultTap,
+            eventsOfInterest: mask,
+            callback: { _, type, event, userInfo in
+                guard let userInfo else { return Unmanaged.passUnretained(event) }
+                let manager = Unmanaged<InputHookManager>.fromOpaque(userInfo).takeUnretainedValue()
+                return manager.handleEvent(type: type, event: event)
+            },
+            userInfo: refcon
+        ) else {
+            return false
+        }
+
+        let source = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0)
+        CFRunLoopAddSource(CFRunLoopGetMain(), source, .commonModes)
+        CGEvent.tapEnable(tap: tap, enable: true)
+
+        self.eventTap = tap
+        self.runLoopSource = source
+        return true
+    }
+
+    func stop() {
+        if let tap = eventTap {
+            CGEvent.tapEnable(tap: tap, enable: false)
+        }
+        if let source = runLoopSource {
+            CFRunLoopRemoveSource(CFRunLoopGetMain(), source, .commonModes)
+        }
+        eventTap = nil
+        runLoopSource = nil
+        engine.reset()
+    }
+
+    private func handleEvent(type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
+        if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
+            if let tap = eventTap {
+                CGEvent.tapEnable(tap: tap, enable: true)
+            }
+            return Unmanaged.passUnretained(event)
+        }
+
+        if event.getIntegerValueField(.eventSourceUserData) == Self.syntheticEventMarker {
+            return Unmanaged.passUnretained(event)
+        }
+
+        // Mouse scroll wheel handling (external discrete mouse only)
+        if type == .scrollWheel {
+            return handleScrollEvent(event)
+        }
+
+        // Mouse side buttons (button 3 = Back, button 4 = Forward)
+        if type == .otherMouseDown {
+            engine.reset()
+            return handleOtherMouseDown(event)
+        }
+
+        if type == .leftMouseDown || type == .rightMouseDown {
+            engine.reset()
+            return Unmanaged.passUnretained(event)
+        }
+
+        guard type == .keyDown else {
+            return Unmanaged.passUnretained(event)
+        }
+
+        return handleKeyDown(event)
+    }
+
+    // MARK: - Mouse Handling
+
+    private func handleScrollEvent(_ event: CGEvent) -> Unmanaged<CGEvent>? {
+        let isContinuous = event.getIntegerValueField(.scrollWheelEventIsContinuous) != 0
+        let deltaY = event.getIntegerValueField(.scrollWheelEventDeltaAxis1)
+        let deltaX = event.getIntegerValueField(.scrollWheelEventDeltaAxis2)
+
+        let transformed = MouseScrollHelper.transform(
+            deltaY: deltaY,
+            deltaX: deltaX,
+            isContinuous: isContinuous,
+            reverseScroll: settings.reverseMouseScroll,
+            speedMultiplier: settings.mouseScrollSpeed
+        )
+
+        if transformed.shouldModify {
+            event.setIntegerValueField(.scrollWheelEventDeltaAxis1, value: transformed.deltaY)
+            event.setIntegerValueField(.scrollWheelEventDeltaAxis2, value: transformed.deltaX)
+        }
+
+        return Unmanaged.passUnretained(event)
+    }
+
+    private func handleOtherMouseDown(_ event: CGEvent) -> Unmanaged<CGEvent>? {
+        guard settings.mouseButtonBackForward else {
+            return Unmanaged.passUnretained(event)
+        }
+        let buttonNumber = event.getIntegerValueField(.mouseEventButtonNumber)
+        // Standard side buttons: 3 = Back (Cmd+[), 4 = Forward (Cmd+])
+        if buttonNumber == 3 {
+            sendCommandBracket(keyCode: 33) // '['
+            return nil
+        } else if buttonNumber == 4 {
+            sendCommandBracket(keyCode: 30) // ']'
+            return nil
+        }
+        return Unmanaged.passUnretained(event)
+    }
+
+    private func sendCommandBracket(keyCode: CGKeyCode) {
+        let source = CGEventSource(stateID: .hidSystemState)
+        if let down = CGEvent(keyboardEventSource: source, virtualKey: keyCode, keyDown: true),
+           let up = CGEvent(keyboardEventSource: source, virtualKey: keyCode, keyDown: false) {
+            down.flags = .maskCommand
+            up.flags = .maskCommand
+            down.setIntegerValueField(.eventSourceUserData, value: Self.syntheticEventMarker)
+            up.setIntegerValueField(.eventSourceUserData, value: Self.syntheticEventMarker)
+            down.post(tap: .cgSessionEventTap)
+            up.post(tap: .cgSessionEventTap)
+        }
+    }
+
+    // MARK: - Keyboard Handling
+
+    private func handleKeyDown(_ event: CGEvent) -> Unmanaged<CGEvent>? {
+        guard settings.isVietnameseEnabled else {
+            return Unmanaged.passUnretained(event)
+        }
+
+        let frontBundle = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
+        if settings.isAppExcluded(bundleIdentifier: frontBundle) {
+            engine.reset()
+            return Unmanaged.passUnretained(event)
+        }
+
+        let flags = event.flags
+        if flags.contains(.maskCommand) || flags.contains(.maskControl) || flags.contains(.maskAlternate) {
+            engine.reset()
+            return Unmanaged.passUnretained(event)
+        }
+
+        let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
+
+        if keyCode == 51 {
+            engine.processBackspace()
+            return Unmanaged.passUnretained(event)
+        }
+
+        if [36, 48, 53, 76, 123, 124, 125, 126].contains(keyCode) {
+            if keyCode == 36 || keyCode == 48 || keyCode == 76 {
+                let boundaryChar: Character = (keyCode == 48) ? "\t" : "\n"
+                let result = engine.processCharacter(boundaryChar)
+                if result.didTransform {
+                    sendReplacement(backspaceCount: result.backspaceCount, text: String(result.replacementText.dropLast()))
+                    return Unmanaged.passUnretained(event)
+                }
+            } else {
+                engine.reset()
+            }
+            return Unmanaged.passUnretained(event)
+        }
+
+        guard let unicodeString = extractString(from: event), unicodeString.count == 1,
+              let ch = unicodeString.first else {
+            engine.reset()
+            return Unmanaged.passUnretained(event)
+        }
+
+        let result = engine.processCharacter(ch)
+        guard result.didTransform else {
+            return Unmanaged.passUnretained(event)
+        }
+
+        sendReplacement(backspaceCount: result.backspaceCount, text: result.replacementText)
+        return nil
+    }
+
+    private func extractString(from event: CGEvent) -> String? {
+        var length = 0
+        var buffer = [UniChar](repeating: 0, count: 8)
+        event.keyboardGetUnicodeString(maxStringLength: 8, actualStringLength: &length, unicodeString: &buffer)
+        guard length > 0 else { return nil }
+        return String(utf16CodeUnits: buffer, count: length)
+    }
+
+    private func sendReplacement(backspaceCount: Int, text: String) {
+        let source = CGEventSource(stateID: .hidSystemState)
+
+        for _ in 0..<backspaceCount {
+            if let down = CGEvent(keyboardEventSource: source, virtualKey: 51, keyDown: true),
+               let up = CGEvent(keyboardEventSource: source, virtualKey: 51, keyDown: false) {
+                down.setIntegerValueField(.eventSourceUserData, value: Self.syntheticEventMarker)
+                up.setIntegerValueField(.eventSourceUserData, value: Self.syntheticEventMarker)
+                down.post(tap: .cgSessionEventTap)
+                up.post(tap: .cgSessionEventTap)
+            }
+        }
+
+        if !text.isEmpty {
+            let utf16 = Array(text.utf16)
+            if let down = CGEvent(keyboardEventSource: source, virtualKey: 0, keyDown: true),
+               let up = CGEvent(keyboardEventSource: source, virtualKey: 0, keyDown: false) {
+                down.setIntegerValueField(.eventSourceUserData, value: Self.syntheticEventMarker)
+                up.setIntegerValueField(.eventSourceUserData, value: Self.syntheticEventMarker)
+                down.keyboardSetUnicodeString(stringLength: utf16.count, unicodeString: utf16)
+                up.keyboardSetUnicodeString(stringLength: utf16.count, unicodeString: utf16)
+                down.post(tap: .cgSessionEventTap)
+                up.post(tap: .cgSessionEventTap)
+            }
+        }
+    }
+}

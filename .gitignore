@@ -1,0 +1,8 @@
+build/
+.build/
+PowerToysCore/.build/
+PowerToysCore/.swiftpm/
+*.xcodeproj/
+.DS_Store
+xcuserdata/
+DerivedData/

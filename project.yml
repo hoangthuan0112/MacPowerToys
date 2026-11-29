@@ -1,0 +1,51 @@
+name: MacPowerToys
+options:
+  bundleIdPrefix: com.macpowertoys
+  deploymentTarget:
+    macOS: "26.0"
+  xcodeVersion: "16.0"
+
+packages:
+  PowerToysCore:
+    path: PowerToysCore
+
+targets:
+  MacPowerToys:
+    type: application
+    platform: macOS
+    sources:
+      - path: PowerToysApp
+    info:
+      path: PowerToysApp/Info.plist
+    entitlements:
+      path: PowerToysApp/PowerToysApp.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.macpowertoys.app
+        SWIFT_VERSION: "6.0"
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGNING_REQUIRED: "NO"
+    dependencies:
+      - package: PowerToysCore
+      - target: PowerToysControlExtension
+        embed: true
+
+  PowerToysControlExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: PowerToysControlExtension
+    info:
+      path: PowerToysControlExtension/Info.plist
+    entitlements:
+      path: PowerToysControlExtension/PowerToysControlExtension.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.macpowertoys.app.control
+        SWIFT_VERSION: "6.0"
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGNING_REQUIRED: "NO"
+    dependencies:
+      - package: PowerToysCore
+      - sdk: WidgetKit.framework
+      - sdk: AppIntents.framework
