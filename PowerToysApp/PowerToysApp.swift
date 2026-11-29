@@ -244,59 +244,87 @@ private struct MenuPopoverPickerRow<Option: Hashable>: View {
     let options: [Option]
     let label: KeyPath<Option, String>
 
-    @State private var isHovered = false
+    @State private var isRowHovered = false
+    @State private var isMenuHovered = false
+    @State private var isPresented = false
+    @State private var closeTask: Task<Void, Never>?
 
     var body: some View {
-        ZStack {
-            HStack(spacing: 10) {
-                ZStack {
-                    Circle()
-                        .fill(tint)
-                        .frame(width: 24, height: 24)
-                    Image(systemName: systemImage)
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(.white)
-                }
-
-                Text(title)
-                    .font(.system(size: 13))
-
-                Spacer()
-
-                Text(selection[keyPath: label])
-                    .font(.system(size: 12.5))
-                    .foregroundStyle(.secondary)
-
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(.tertiary)
+        HStack(spacing: 10) {
+            ZStack {
+                Circle()
+                    .fill(tint)
+                    .frame(width: 24, height: 24)
+                Image(systemName: systemImage)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.white)
             }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 5)
-            .background(isHovered ? Color.primary.opacity(0.08) : Color.clear, in: RoundedRectangle(cornerRadius: 6))
-            .padding(.horizontal, 6)
 
-            Menu {
+            Text(title)
+                .font(.system(size: 13))
+
+            Spacer()
+
+            Text(selection[keyPath: label])
+                .font(.system(size: 12.5))
+                .foregroundStyle(.secondary)
+
+            Image(systemName: "chevron.right")
+                .font(.system(size: 10, weight: .semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 5)
+        .background((isRowHovered || isPresented) ? Color.primary.opacity(0.08) : Color.clear, in: RoundedRectangle(cornerRadius: 6))
+        .padding(.horizontal, 6)
+        .contentShape(Rectangle())
+        .onTapGesture {
+            isPresented.toggle()
+        }
+        .onHover { hovering in
+            isRowHovered = hovering
+            updatePresentation()
+        }
+        .popover(isPresented: $isPresented, arrowEdge: .trailing) {
+            VStack(alignment: .leading, spacing: 2) {
                 ForEach(options, id: \.self) { option in
-                    Button {
+                    MenuPopoverHoverRow {
                         selection = option
-                    } label: {
-                        HStack {
+                        isPresented = false
+                    } content: {
+                        HStack(spacing: 8) {
+                            Image(systemName: "checkmark")
+                                .font(.system(size: 11, weight: .semibold))
+                                .opacity(option == selection ? 1 : 0)
                             Text(option[keyPath: label])
-                            if option == selection {
-                                Image(systemName: "checkmark")
-                            }
+                                .font(.system(size: 13))
+                            Spacer(minLength: 8)
                         }
                     }
                 }
-            } label: {
-                Color.clear
             }
-            .menuStyle(.borderlessButton)
-            .menuIndicator(.hidden)
-            .opacity(0.02)
+            .padding(6)
+            .frame(minWidth: 200)
+            .onHover { hovering in
+                isMenuHovered = hovering
+                updatePresentation()
+            }
         }
-        .onHover { isHovered = $0 }
+    }
+
+    private func updatePresentation() {
+        closeTask?.cancel()
+        if isRowHovered || isMenuHovered {
+            isPresented = true
+        } else {
+            closeTask = Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(180))
+                guard !Task.isCancelled else { return }
+                if !isRowHovered && !isMenuHovered {
+                    isPresented = false
+                }
+            }
+        }
     }
 }
 
