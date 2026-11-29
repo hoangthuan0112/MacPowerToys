@@ -1,0 +1,8 @@
+[
+  { "id": "com.riotgames.LeagueofLegends.LeagueClient", "name": "League of Legends (Client)" },
+  { "id": "com.riotgames.LeagueofLegends.GameClient", "name": "League of Legends (In-Game)" },
+  { "id": "com.mojang.minecraftlauncher", "name": "Minecraft Launcher" },
+  { "id": "com.valvesoftware.steam", "name": "Steam" },
+  { "id": "com.blizzard.worldofwarcraft", "name": "World of Warcraft" },
+  { "id": "com.roblox.RobloxPlayer", "name": "Roblox" }
+]

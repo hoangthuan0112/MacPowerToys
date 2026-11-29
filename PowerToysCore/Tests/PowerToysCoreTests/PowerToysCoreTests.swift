@@ -281,4 +281,30 @@ struct PowerToysCoreTests {
         // Backspace then type invalid coda letter -> rawChars stays in sync
         #expect(simulate("toans<l ") == "toasl ")
     }
+
+    @Test("CommunitySync decodes JSON and merges apps/macros without overriding dismissed or existing items")
+    func communitySyncMergeAndDecode() throws {
+        let existingApps = [ExcludedApp(id: "com.apple.Terminal", name: "Terminal")]
+        let incomingApps = [
+            ExcludedApp(id: "com.apple.Terminal", name: "Terminal"),
+            ExcludedApp(id: "dev.warp.Warp-Stable", name: "Warp"),
+            ExcludedApp(id: "com.1password.1password", name: "1Password")
+        ]
+        let dismissed: Set<String> = ["com.1password.1password"]
+
+        let appMerge = CommunitySync.mergeApps(existing: existingApps, incoming: incomingApps, dismissedIDs: dismissed)
+        #expect(appMerge.addedCount == 1)
+        #expect(appMerge.merged.map(\.id) == ["com.apple.Terminal", "dev.warp.Warp-Stable"])
+
+        // Macro JSON without explicit "id" field must decode cleanly
+        let macroJSON = Data(#"[{"trigger":"dc","replacement":"được"},{"trigger":"ko","replacement":"không"}]"#.utf8)
+        let decodedMacros = try CommunitySync.decodeMacros(from: macroJSON)
+        #expect(decodedMacros.count == 2)
+
+        let existingMacros = [MacroEntry(trigger: "dc", replacement: "custom")]
+        let macroMerge = CommunitySync.mergeMacros(existing: existingMacros, incoming: decodedMacros)
+        #expect(macroMerge.addedCount == 1)
+        #expect(macroMerge.merged.first(where: { $0.trigger == "dc" })?.replacement == "custom")
+        #expect(macroMerge.merged.first(where: { $0.trigger == "ko" })?.replacement == "không")
+    }
 }

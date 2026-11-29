@@ -99,6 +99,17 @@ public struct MacroEntry: Codable, Identifiable, Equatable, Sendable {
         self.trigger = trigger
         self.replacement = replacement
     }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, trigger, replacement
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.decodeIfPresent(UUID.self, forKey: .id) ?? UUID()
+        self.trigger = try container.decode(String.self, forKey: .trigger)
+        self.replacement = try container.decode(String.self, forKey: .replacement)
+    }
 }
 
 public struct ExcludedApp: Codable, Identifiable, Equatable, Sendable {
@@ -134,6 +145,10 @@ public final class SharedSettingsStore: @unchecked Sendable {
         static let smoothScrollingEnabled = "powertoys.smoothScrollingEnabled"
         static let mouseScrollSpeed = "powertoys.mouseScrollSpeed"
         static let mouseButtonBackForward = "powertoys.mouseButtonBackForward"
+        static let dismissedExcludedAppIDs = "powertoys.dismissedExcludedAppIDs"
+        static let dismissedGameAppIDs = "powertoys.dismissedGameAppIDs"
+        static let autoSyncCommunityEnabled = "powertoys.autoSyncCommunityEnabled"
+        static let lastCommunitySyncDate = "powertoys.lastCommunitySyncDate"
     }
 
     private let defaults: UserDefaults
@@ -354,6 +369,31 @@ public final class SharedSettingsStore: @unchecked Sendable {
             defaults.set(newValue, forKey: Keys.mouseButtonBackForward)
             postDarwinNotification()
         }
+    }
+
+    // MARK: - Community Sync & Dismissed IDs
+
+    public var dismissedExcludedAppIDs: Set<String> {
+        get { Set(defaults.stringArray(forKey: Keys.dismissedExcludedAppIDs) ?? []) }
+        set { defaults.set(Array(newValue).sorted(), forKey: Keys.dismissedExcludedAppIDs) }
+    }
+
+    public var dismissedGameAppIDs: Set<String> {
+        get { Set(defaults.stringArray(forKey: Keys.dismissedGameAppIDs) ?? []) }
+        set { defaults.set(Array(newValue).sorted(), forKey: Keys.dismissedGameAppIDs) }
+    }
+
+    public var autoSyncCommunityEnabled: Bool {
+        get {
+            if defaults.object(forKey: Keys.autoSyncCommunityEnabled) == nil { return true }
+            return defaults.bool(forKey: Keys.autoSyncCommunityEnabled)
+        }
+        set { defaults.set(newValue, forKey: Keys.autoSyncCommunityEnabled) }
+    }
+
+    public var lastCommunitySyncDate: Date? {
+        get { defaults.object(forKey: Keys.lastCommunitySyncDate) as? Date }
+        set { defaults.set(newValue, forKey: Keys.lastCommunitySyncDate) }
     }
 
     public static let defaultMacros: [MacroEntry] = []

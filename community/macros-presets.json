@@ -1,0 +1,8 @@
+[
+  { "trigger": "dc", "replacement": "được" },
+  { "trigger": "k", "replacement": "không" },
+  { "trigger": "ko", "replacement": "không" },
+  { "trigger": "ntn", "replacement": "như thế nào" },
+  { "trigger": "tks", "replacement": "cảm ơn" },
+  { "trigger": "vn", "replacement": "Việt Nam" }
+]

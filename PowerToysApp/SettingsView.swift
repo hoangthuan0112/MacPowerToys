@@ -215,6 +215,27 @@ private struct MacrosSettingsTab: View {
             }
 
             Section("Danh sách gõ tắt") {
+                HStack(spacing: 8) {
+                    Button("Import JSON...") {
+                        appState.importMacrosFromFile()
+                    }
+                    Button("Export JSON...") {
+                        appState.exportMacrosToFile()
+                    }
+                    .disabled(appState.macros.isEmpty)
+                    Spacer()
+                    Button("Tải bộ mẫu cộng đồng") {
+                        Task { await appState.syncCommunityLists(includeMacroPresets: true) }
+                    }
+                    .disabled(appState.isSyncingCommunity)
+                }
+
+                if !appState.communitySyncStatus.isEmpty {
+                    Text(appState.communitySyncStatus)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
                 if appState.macros.isEmpty {
                     Text("Chưa có từ gõ tắt nào")
                         .foregroundStyle(.secondary)
@@ -253,6 +274,15 @@ private struct ExcludedAppsTab: View {
         Form {
             Section {
                 Toggle("Tự tắt Tiếng Việt trong Terminal tích hợp (VS Code, Cursor, Xcode...)", isOn: $appState.excludeIntegratedTerminals)
+                Toggle("Tự động đồng bộ danh sách cộng đồng từ GitHub (mỗi 24h)", isOn: $appState.autoSyncCommunityEnabled)
+            }
+
+            Section("Đồng bộ & Chia sẻ") {
+                CommunityListToolbar(
+                    appState: appState,
+                    onImport: { appState.importAppsFromFile(kind: .excluded) },
+                    onExport: { appState.exportAppsToFile(kind: .excluded) }
+                )
             }
 
             Section("Thêm ứng dụng loại trừ") {
@@ -264,10 +294,7 @@ private struct ExcludedAppsTab: View {
                     }
                     Spacer()
                     Button("Thêm") {
-                        let id = bundleID.trimmingCharacters(in: .whitespaces)
-                        guard !id.isEmpty, !appState.excludedApps.contains(where: { $0.id == id }) else { return }
-                        let name = appName.trimmingCharacters(in: .whitespaces)
-                        appState.excludedApps.append(ExcludedApp(id: id, name: name.isEmpty ? id : name))
+                        appState.addApp(id: bundleID, name: appName, kind: .excluded)
                         bundleID = ""
                         appName = ""
                     }
@@ -288,7 +315,7 @@ private struct ExcludedAppsTab: View {
                             }
                             Spacer()
                             Button(role: .destructive) {
-                                appState.excludedApps.removeAll { $0.id == app.id }
+                                appState.removeApp(id: app.id, kind: .excluded)
                             } label: {
                                 Image(systemName: "trash")
                             }
@@ -317,6 +344,14 @@ private struct GameModeTab: View {
                     .foregroundStyle(.secondary)
             }
 
+            Section("Đồng bộ & Chia sẻ") {
+                CommunityListToolbar(
+                    appState: appState,
+                    onImport: { appState.importAppsFromFile(kind: .game) },
+                    onExport: { appState.exportAppsToFile(kind: .game) }
+                )
+            }
+
             Section("Thêm ứng dụng Game") {
                 TextField("Bundle ID (vd: com.riotgames.LeagueofLegends.GameClient)", text: $bundleID)
                 TextField("Tên game (tùy chọn)", text: $appName)
@@ -326,10 +361,7 @@ private struct GameModeTab: View {
                     }
                     Spacer()
                     Button("Thêm") {
-                        let id = bundleID.trimmingCharacters(in: .whitespaces)
-                        guard !id.isEmpty, !appState.gameApps.contains(where: { $0.id == id }) else { return }
-                        let name = appName.trimmingCharacters(in: .whitespaces)
-                        appState.gameApps.append(ExcludedApp(id: id, name: name.isEmpty ? id : name))
+                        appState.addApp(id: bundleID, name: appName, kind: .game)
                         bundleID = ""
                         appName = ""
                     }
@@ -350,7 +382,7 @@ private struct GameModeTab: View {
                             }
                             Spacer()
                             Button(role: .destructive) {
-                                appState.gameApps.removeAll { $0.id == app.id }
+                                appState.removeApp(id: app.id, kind: .game)
                             } label: {
                                 Image(systemName: "trash")
                             }
@@ -361,5 +393,40 @@ private struct GameModeTab: View {
             }
         }
         .formStyle(.grouped)
+    }
+}
+
+private struct CommunityListToolbar: View {
+    @ObservedObject var appState: AppState
+    let onImport: () -> Void
+    let onExport: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+                Button {
+                    Task { await appState.syncCommunityLists(includeMacroPresets: false) }
+                } label: {
+                    if appState.isSyncingCommunity {
+                        ProgressView()
+                            .controlSize(.small)
+                    } else {
+                        Text("Đồng bộ từ GitHub")
+                    }
+                }
+                .disabled(appState.isSyncingCommunity)
+
+                Spacer()
+
+                Button("Import JSON...", action: onImport)
+                Button("Export JSON...", action: onExport)
+            }
+
+            if !appState.communitySyncStatus.isEmpty {
+                Text(appState.communitySyncStatus)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
     }
 }

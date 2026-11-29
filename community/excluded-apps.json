@@ -1,0 +1,17 @@
+[
+  { "id": "com.apple.Terminal", "name": "Terminal" },
+  { "id": "com.googlecode.iterm2", "name": "iTerm2" },
+  { "id": "dev.warp.Warp-Stable", "name": "Warp" },
+  { "id": "com.mitchellh.ghostty", "name": "Ghostty" },
+  { "id": "net.kovidgoyal.kitty", "name": "Kitty" },
+  { "id": "com.github.wez.wezterm", "name": "WezTerm" },
+  { "id": "co.zeit.hyper", "name": "Hyper" },
+  { "id": "org.alacritty", "name": "Alacritty" },
+  { "id": "com.apple.keychainaccess", "name": "Keychain Access" },
+  { "id": "com.1password.1password", "name": "1Password" },
+  { "id": "com.bitwarden.desktop", "name": "Bitwarden" },
+  { "id": "com.microsoft.rdc.macos", "name": "Windows App (Remote Desktop)" },
+  { "id": "com.parallels.desktop.console", "name": "Parallels Desktop" },
+  { "id": "com.vmware.fusion", "name": "VMware Fusion" },
+  { "id": "com.utmapp.UTM", "name": "UTM" }
+]
