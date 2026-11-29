@@ -535,6 +535,18 @@ public final class VietnameseEngine: @unchecked Sendable {
         if applyUoHorn() {
             return true
         }
+        // Check for "ua" sequence (not after 'q') -> "ưa" (e.g. chuaw -> chưa, cuawr -> cửa)
+        if units.count >= 2 {
+            for i in 0..<(units.count - 1) {
+                if units[i].base == "u" && units[i + 1].base == "a" && units[i].modifier == .none {
+                    let isQuOnset = (i == 1 && units[0].base == "q")
+                    if !isQuOnset {
+                        units[i].modifier = .horn
+                        return true
+                    }
+                }
+            }
+        }
         if let idx = units.lastIndex(where: { $0.base == "a" || $0.base == "o" || $0.base == "u" }),
            units[idx].modifier == .none {
             switch units[idx].base {
