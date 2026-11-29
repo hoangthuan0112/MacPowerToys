@@ -665,12 +665,17 @@ public final class VietnameseEngine: @unchecked Sendable {
         return false
     }
 
-    /// When user types a coda after `uơ` (e.g. `duow` + `ng`), promote `u` to `ư` -> `đương`.
+    /// When user types a coda or trailing vowel after `uơ` or `ưo` (e.g. `duow` + `ng`, `dduw` + `oc`),
+    /// promote to `ươ` -> `đương`, `được`.
     private func updateUoHornIfNeeded() {
         guard units.count >= 3 else { return }
         for i in 0..<(units.count - 2) {
-            if units[i].base == "u" && units[i + 1].base == "o" && units[i + 1].modifier == .horn {
-                units[i].modifier = .horn
+            if units[i].base == "u" && units[i + 1].base == "o" {
+                if units[i + 1].modifier == .horn {
+                    units[i].modifier = .horn
+                } else if units[i].modifier == .horn && units[i + 1].modifier == .none {
+                    units[i + 1].modifier = .horn
+                }
             }
         }
     }

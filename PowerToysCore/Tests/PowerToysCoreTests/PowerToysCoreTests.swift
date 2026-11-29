@@ -217,4 +217,31 @@ struct PowerToysCoreTests {
         #expect(engine.processString("majt ") == "mạt ")
         #expect(engine.processString("nguowif ") == "người ")
     }
+
+    @Test("Auto-promote 'ưo' + coda/trailing vowel to 'ươ' and reject 'ưo' + coda in validator")
+    func uoHornPromotion() {
+        let engine = VietnameseEngine(inputMethod: .telex)
+        #expect(engine.processString("dduwocj ") == "được ")
+        #expect(engine.processString("dduwojc ") == "được ")
+        #expect(engine.processString("dduwoj c") == "đựo c")
+        #expect(engine.processString("luwongj ") == "lượng ")
+        #expect(engine.processString("truwocs ") == "trước ")
+        #expect(engine.processString("tuwoi ") == "tươi ")
+        #expect(engine.processString("ruwouj ") == "rượu ")
+        #expect(engine.processString("muwonj ") == "mượn ")
+
+        // Validator must reject 'ưo' + coda (like 'đựoc')
+        #expect(VietnameseValidator.isValidSyllable(
+            bases: ["d", "u", "o", "c"],
+            modifiers: [.none, .horn, .none, .none],
+            isDStrokes: [true, false, false, false],
+            tone: .dot
+        ) == false)
+        #expect(VietnameseValidator.isValidSyllable(
+            bases: ["d", "u", "o", "c"],
+            modifiers: [.none, .horn, .horn, .none],
+            isDStrokes: [true, false, false, false],
+            tone: .dot
+        ) == true)
+    }
 }

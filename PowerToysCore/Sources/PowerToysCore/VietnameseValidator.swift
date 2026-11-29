@@ -37,7 +37,7 @@ enum VietnameseValidator {
     /// Vowels that can be followed by a consonant coda (like toán, tiên, đường, quăn).
     private static let vowelsAllowingCoda: Set<String> = [
         "a", "ă", "â", "e", "ê", "i", "o", "ô", "ơ", "u", "ư", "y",
-        "iê", "ie", "oa", "oă", "oe", "uă", "uâ", "ue", "uê", "uô", "uo", "uy", "uyê", "ươ", "ưo", "yê", "ye"
+        "iê", "ie", "oa", "oă", "oe", "uă", "uâ", "ue", "uê", "uô", "uo", "uy", "uyê", "ươ", "yê", "ye"
     ]
 
     static func isValidSyllable(
