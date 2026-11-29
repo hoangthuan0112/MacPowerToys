@@ -366,30 +366,45 @@ private struct ArrowlessSubmenuAnchor<PanelContent: View>: NSViewRepresentable {
     }
 
     func updateNSView(_ nsView: NSView, context: Context) {
-        if isPresented {
-            context.coordinator.show(anchorView: nsView, content: content())
-        } else {
-            context.coordinator.close()
+        let shouldPresent = isPresented
+        let builtContent = AnyView(content())
+        DispatchQueue.main.async {
+            if shouldPresent {
+                context.coordinator.show(anchorView: nsView, content: builtContent)
+            } else {
+                context.coordinator.close()
+            }
         }
     }
 
     static func dismantleNSView(_ nsView: NSView, coordinator: Coordinator) {
-        coordinator.close()
+        DispatchQueue.main.async {
+            coordinator.close()
+        }
     }
 
     @MainActor
     final class Coordinator {
         private var panel: NSPanel?
+        private var hostingView: NSHostingView<AnyView>?
 
-        func show<V: View>(anchorView: NSView, content: V) {
+        func show(anchorView: NSView, content: AnyView) {
             guard let parentWindow = anchorView.window else { return }
 
-            let hosting = NSHostingView(rootView: content)
+            let hosting: NSHostingView<AnyView>
+            if let existingHosting = hostingView {
+                existingHosting.rootView = content
+                hosting = existingHosting
+            } else {
+                let newHosting = NSHostingView(rootView: content)
+                hostingView = newHosting
+                hosting = newHosting
+            }
+
             let fitting = hosting.fittingSize
 
             let activePanel: NSPanel
             if let existing = panel {
-                existing.contentView = hosting
                 activePanel = existing
             } else {
                 let newPanel = NSPanel(
@@ -420,7 +435,10 @@ private struct ArrowlessSubmenuAnchor<PanelContent: View>: NSViewRepresentable {
                 y = screenFrame.minY + 4
             }
 
-            activePanel.setFrame(NSRect(x: x, y: y, width: fitting.width, height: fitting.height), display: true)
+            let targetFrame = NSRect(x: x, y: y, width: fitting.width, height: fitting.height)
+            if activePanel.frame != targetFrame {
+                activePanel.setFrame(targetFrame, display: true)
+            }
             if !activePanel.isVisible {
                 activePanel.orderFrontRegardless()
             }
@@ -429,6 +447,7 @@ private struct ArrowlessSubmenuAnchor<PanelContent: View>: NSViewRepresentable {
         func close() {
             panel?.orderOut(nil)
             panel = nil
+            hostingView = nil
         }
     }
 }
