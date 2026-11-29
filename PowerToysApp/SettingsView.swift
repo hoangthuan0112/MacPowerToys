@@ -246,6 +246,9 @@ private struct ExcludedAppsTab: View {
                 TextField("Bundle ID (vd: com.microsoft.VSCode)", text: $bundleID)
                 TextField("Tên hiển thị (tùy chọn)", text: $appName)
                 HStack {
+                    Button("Khôi phục mặc định") {
+                        appState.excludedApps = SharedSettingsStore.defaultExcludedApps
+                    }
                     Spacer()
                     Button("Thêm") {
                         let id = bundleID.trimmingCharacters(in: .whitespaces)

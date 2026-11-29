@@ -314,8 +314,24 @@ public final class SharedSettingsStore: @unchecked Sendable {
     ]
 
     public static let defaultExcludedApps: [ExcludedApp] = [
+        // Terminals & Shells
         ExcludedApp(id: "com.apple.Terminal", name: "Terminal"),
-        ExcludedApp(id: "com.googlecode.iterm2", name: "iTerm2")
+        ExcludedApp(id: "com.googlecode.iterm2", name: "iTerm2"),
+        ExcludedApp(id: "dev.warp.Warp-Stable", name: "Warp"),
+        ExcludedApp(id: "com.mitchellh.ghostty", name: "Ghostty"),
+        ExcludedApp(id: "net.kovidgoyal.kitty", name: "Kitty"),
+        ExcludedApp(id: "com.github.wez.wezterm", name: "WezTerm"),
+        // Password Managers & Security
+        ExcludedApp(id: "com.apple.keychainaccess", name: "Keychain Access"),
+        ExcludedApp(id: "com.1password.1password", name: "1Password"),
+        ExcludedApp(id: "com.bitwarden.desktop", name: "Bitwarden"),
+        // Remote Desktop & Virtual Machines
+        ExcludedApp(id: "com.microsoft.rdc.macos", name: "Windows App (Remote Desktop)"),
+        ExcludedApp(id: "com.parallels.desktop.console", name: "Parallels Desktop"),
+        ExcludedApp(id: "com.vmware.fusion", name: "VMware Fusion"),
+        ExcludedApp(id: "com.utmapp.UTM", name: "UTM"),
+        // Games
+        ExcludedApp(id: "com.riotgames.LeagueofLegends.LeagueClient", name: "League of Legends")
     ]
 
     private func postDarwinNotification() {
