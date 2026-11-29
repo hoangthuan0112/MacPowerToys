@@ -320,46 +320,40 @@ private struct MenuPopoverHoverRow<Content: View>: View {
 
 private enum MenuBarBadgeIcon {
     static func make(isVietnamese: Bool) -> NSImage {
-        let size = NSSize(width: 20, height: 15)
+        let size = NSSize(width: 22, height: 16)
         let image = NSImage(size: size, flipped: false) { rect in
-            let badgeRect = rect.insetBy(dx: 0.75, dy: 0.75)
-            let path = NSBezierPath(roundedRect: badgeRect, xRadius: 3.2, yRadius: 3.2)
-
-            let letter = (isVietnamese ? "V" : "E") as NSString
-            let font = NSFont.systemFont(ofSize: 10.5, weight: .semibold)
-
-            if isVietnamese {
-                NSColor.black.setFill()
-                path.fill()
-
-                let attrs: [NSAttributedString.Key: Any] = [
-                    .font: font,
-                    .foregroundColor: NSColor.black
-                ]
-                let textSize = letter.size(withAttributes: attrs)
-                let textOrigin = NSPoint(
-                    x: (rect.width - textSize.width) / 2,
-                    y: (rect.height - textSize.height) / 2 - 0.5
+            let config = NSImage.SymbolConfiguration(pointSize: 14.5, weight: .medium)
+            if let symbol = NSImage(systemSymbolName: "interface.window.and.pointer.arrow", accessibilityDescription: nil)?
+                .withSymbolConfiguration(config) {
+                let aspect = symbol.size.width / max(symbol.size.height, 1)
+                let drawH: CGFloat = 15
+                let drawW = drawH * aspect
+                let drawRect = NSRect(
+                    x: (rect.width - drawW) / 2,
+                    y: (rect.height - drawH) / 2,
+                    width: drawW,
+                    height: drawH
                 )
-                NSGraphicsContext.current?.compositingOperation = .destinationOut
-                letter.draw(at: textOrigin, withAttributes: attrs)
-                NSGraphicsContext.current?.compositingOperation = .sourceOver
-            } else {
-                NSColor.black.setStroke()
-                path.lineWidth = 1.25
-                path.stroke()
-
-                let attrs: [NSAttributedString.Key: Any] = [
-                    .font: font,
-                    .foregroundColor: NSColor.black
-                ]
-                let textSize = letter.size(withAttributes: attrs)
-                let textOrigin = NSPoint(
-                    x: (rect.width - textSize.width) / 2,
-                    y: (rect.height - textSize.height) / 2 - 0.5
-                )
-                letter.draw(at: textOrigin, withAttributes: attrs)
+                symbol.draw(in: drawRect, from: .zero, operation: .sourceOver, fraction: 1.0)
             }
+
+            // Draw key dots inside the lower-left area of the window (clear of the pointer arrow)
+            let dotAlpha: CGFloat = isVietnamese ? 0.95 : 0.45
+            NSColor.black.withAlphaComponent(dotAlpha).setFill()
+
+            let row1Y: CGFloat = 7.2
+            let row2Y: CGFloat = 4.9
+            let dotSize: CGFloat = 1.45
+
+            for col in 0..<3 {
+                let x = 4.2 + CGFloat(col) * 2.5
+                NSBezierPath(roundedRect: NSRect(x: x, y: row1Y, width: dotSize, height: dotSize), xRadius: 0.4, yRadius: 0.4).fill()
+            }
+
+            // Bottom row: 1 dot + mini spacebar pill
+            NSBezierPath(roundedRect: NSRect(x: 4.2, y: row2Y, width: dotSize, height: dotSize), xRadius: 0.4, yRadius: 0.4).fill()
+            NSBezierPath(roundedRect: NSRect(x: 6.7, y: row2Y, width: 3.9, height: dotSize), xRadius: 0.4, yRadius: 0.4).fill()
+
             return true
         }
         image.isTemplate = true
