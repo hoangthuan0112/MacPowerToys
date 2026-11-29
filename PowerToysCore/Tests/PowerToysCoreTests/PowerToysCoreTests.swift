@@ -135,4 +135,24 @@ struct PowerToysCoreTests {
         let tcvn3Out = VietnameseEngine(inputMethod: .telex, characterEncoding: .tcvn3)
         #expect(tcvn3Out.processString("ddas ") == "®¸ ")
     }
+
+    @Test("SmoothScrollAccumulator interpolates and converges to idle")
+    func smoothScrollAccumulator() {
+        var acc = SmoothScrollAccumulator(pixelsPerLine: 18.0, decayFactor: 0.25)
+        acc.enqueue(deltaY: -3, deltaX: 0, reverseScroll: true, speedMultiplier: 1.0)
+        #expect(acc.isIdle == false)
+        #expect(acc.pendingY == 54.0)
+
+        var totalEmitted: Int32 = 0
+        var steps = 0
+        while let step = acc.nextStep() {
+            totalEmitted += step.pixelY
+            steps += 1
+            if steps > 100 { break }
+        }
+
+        #expect(steps > 3)
+        #expect(totalEmitted == 54)
+        #expect(acc.isIdle == true)
+    }
 }

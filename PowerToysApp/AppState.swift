@@ -71,6 +71,12 @@ final class AppState: ObservableObject {
             ControlCenter.shared.reloadAllControls()
         }
     }
+    @Published var smoothScrollingEnabled: Bool {
+        didSet {
+            guard !isReloading else { return }
+            settings.smoothScrollingEnabled = smoothScrollingEnabled
+        }
+    }
     @Published var mouseScrollSpeed: Double {
         didSet {
             guard !isReloading else { return }
@@ -102,6 +108,7 @@ final class AppState: ObservableObject {
         self.macros = settings.macros
         self.excludedApps = settings.excludedApps
         self.reverseMouseScroll = settings.reverseMouseScroll
+        self.smoothScrollingEnabled = settings.smoothScrollingEnabled
         self.mouseScrollSpeed = settings.mouseScrollSpeed
         self.mouseButtonBackForward = settings.mouseButtonBackForward
         refreshAccessibilityAndHook()
@@ -145,6 +152,7 @@ final class AppState: ObservableObject {
         macros = settings.macros
         excludedApps = settings.excludedApps
         reverseMouseScroll = settings.reverseMouseScroll
+        smoothScrollingEnabled = settings.smoothScrollingEnabled
         mouseScrollSpeed = settings.mouseScrollSpeed
         mouseButtonBackForward = settings.mouseButtonBackForward
         hookManager.syncFromSettings()

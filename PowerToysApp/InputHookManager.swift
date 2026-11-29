@@ -13,6 +13,7 @@ final class InputHookManager {
 
     private let engine = VietnameseEngine()
     private let settings: SharedSettingsStore
+    private let smoothScroll = SmoothScrollAnimator(syntheticMarker: syntheticEventMarker)
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
 
@@ -84,6 +85,7 @@ final class InputHookManager {
         }
         eventTap = nil
         runLoopSource = nil
+        smoothScroll.stop()
         engine.reset()
     }
 
@@ -128,6 +130,21 @@ final class InputHookManager {
         let isContinuous = event.getIntegerValueField(.scrollWheelEventIsContinuous) != 0
         let deltaY = event.getIntegerValueField(.scrollWheelEventDeltaAxis1)
         let deltaX = event.getIntegerValueField(.scrollWheelEventDeltaAxis2)
+
+        // Never alter Trackpad / Magic Mouse continuous gestures
+        guard !isContinuous else {
+            return Unmanaged.passUnretained(event)
+        }
+
+        if settings.smoothScrollingEnabled {
+            smoothScroll.enqueue(
+                deltaY: deltaY,
+                deltaX: deltaX,
+                reverseScroll: settings.reverseMouseScroll,
+                speedMultiplier: settings.mouseScrollSpeed
+            )
+            return nil // Suppress discrete jump; animator emits smooth pixel steps
+        }
 
         let transformed = MouseScrollHelper.transform(
             deltaY: deltaY,
@@ -261,6 +278,66 @@ final class InputHookManager {
                 down.post(tap: .cgSessionEventTap)
                 up.post(tap: .cgSessionEventTap)
             }
+        }
+    }
+}
+
+@MainActor
+private final class SmoothScrollAnimator {
+    private var accumulator = SmoothScrollAccumulator()
+    private var timer: DispatchSourceTimer?
+    private let syntheticMarker: Int64
+
+    init(syntheticMarker: Int64) {
+        self.syntheticMarker = syntheticMarker
+    }
+
+    func enqueue(deltaY: Int64, deltaX: Int64, reverseScroll: Bool, speedMultiplier: Double) {
+        accumulator.enqueue(
+            deltaY: deltaY,
+            deltaX: deltaX,
+            reverseScroll: reverseScroll,
+            speedMultiplier: speedMultiplier
+        )
+        startTimerIfNeeded()
+    }
+
+    func stop() {
+        timer?.cancel()
+        timer = nil
+        accumulator.reset()
+    }
+
+    private func startTimerIfNeeded() {
+        guard timer == nil else { return }
+        let source = DispatchSource.makeTimerSource(queue: .main)
+        source.schedule(deadline: .now(), repeating: .milliseconds(8)) // ~120 Hz
+        source.setEventHandler { [weak self] in
+            self?.tick()
+        }
+        timer = source
+        source.resume()
+    }
+
+    private func tick() {
+        guard let step = accumulator.nextStep() else {
+            stop()
+            return
+        }
+
+        if let scrollEvent = CGEvent(
+            scrollWheelEvent2Source: nil,
+            units: .pixel,
+            wheelCount: 2,
+            wheel1: step.pixelY,
+            wheel2: step.pixelX,
+            wheel3: 0
+        ) {
+            scrollEvent.setIntegerValueField(.scrollWheelEventIsContinuous, value: 1)
+            scrollEvent.setIntegerValueField(.scrollWheelEventPointDeltaAxis1, value: Int64(step.pixelY))
+            scrollEvent.setIntegerValueField(.scrollWheelEventPointDeltaAxis2, value: Int64(step.pixelX))
+            scrollEvent.setIntegerValueField(.eventSourceUserData, value: syntheticMarker)
+            scrollEvent.post(tap: .cgSessionEventTap)
         }
     }
 }

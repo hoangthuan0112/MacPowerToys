@@ -167,6 +167,7 @@ private struct MouseSettingsTab: View {
     var body: some View {
         Form {
             Section("Cuộn chuột ngoài (External Mouse)") {
+                Toggle("Cuộn mượt chuột ngoài (Smooth Scrolling)", isOn: $appState.smoothScrollingEnabled)
                 Toggle("Đảo chiều cuộn chuột ngoài (giữ nguyên Trackpad)", isOn: $appState.reverseMouseScroll)
 
                 HStack {

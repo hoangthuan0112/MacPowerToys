@@ -46,3 +46,73 @@ public enum MouseScrollHelper {
         return MouseScrollTransform(deltaY: newY, deltaX: newX, shouldModify: changed)
     }
 }
+
+/// Pure accumulator for smooth scrolling interpolation of discrete mouse wheel ticks.
+public struct SmoothScrollAccumulator: Sendable {
+    public private(set) var pendingY: Double = 0
+    public private(set) var pendingX: Double = 0
+
+    private let pixelsPerLine: Double
+    private let decayFactor: Double
+
+    public init(pixelsPerLine: Double = 18.0, decayFactor: Double = 0.24) {
+        self.pixelsPerLine = pixelsPerLine
+        self.decayFactor = decayFactor
+    }
+
+    public var isIdle: Bool {
+        abs(pendingY) < 0.5 && abs(pendingX) < 0.5
+    }
+
+    public mutating func enqueue(
+        deltaY: Int64,
+        deltaX: Int64,
+        reverseScroll: Bool,
+        speedMultiplier: Double
+    ) {
+        let clampedSpeed = max(0.25, min(5.0, speedMultiplier))
+        let sign: Double = reverseScroll ? -1.0 : 1.0
+        pendingY += Double(deltaY) * sign * clampedSpeed * pixelsPerLine
+        pendingX += Double(deltaX) * sign * clampedSpeed * pixelsPerLine
+    }
+
+    /// Advances one animation frame and returns the integer pixel deltas to emit.
+    public mutating func nextStep() -> (pixelY: Int32, pixelX: Int32)? {
+        guard !isIdle else {
+            pendingY = 0
+            pendingX = 0
+            return nil
+        }
+
+        func stepAxis(_ pending: inout Double) -> Int32 {
+            guard abs(pending) >= 0.5 else {
+                pending = 0
+                return 0
+            }
+            var step = (pending * decayFactor).rounded()
+            if step == 0 {
+                step = pending > 0 ? 1 : -1
+            }
+            if abs(step) > abs(pending) {
+                step = pending.rounded()
+            }
+            pending -= step
+            if abs(pending) < 0.5 {
+                pending = 0
+            }
+            return Int32(step)
+        }
+
+        let py = stepAxis(&pendingY)
+        let px = stepAxis(&pendingX)
+        if py == 0 && px == 0 {
+            return nil
+        }
+        return (py, px)
+    }
+
+    public mutating func reset() {
+        pendingY = 0
+        pendingX = 0
+    }
+}

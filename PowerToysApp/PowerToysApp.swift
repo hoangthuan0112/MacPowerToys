@@ -79,6 +79,7 @@ private struct MenuBarPopoverView: View {
 
             // Section 2: Chuột
             PopoverSectionCard(title: "Chuột", systemImage: "computermouse.fill", accent: .orange) {
+                PopoverToggleRow(title: "Cuộn mượt (Smooth Scroll)", isOn: $appState.smoothScrollingEnabled)
                 PopoverToggleRow(title: "Đảo cuộn chuột ngoài", isOn: $appState.reverseMouseScroll)
                 PopoverToggleRow(title: "Nút hông (Back / Forward)", isOn: $appState.mouseButtonBackForward)
 

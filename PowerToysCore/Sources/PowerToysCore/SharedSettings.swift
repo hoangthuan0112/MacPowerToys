@@ -128,6 +128,7 @@ public final class SharedSettingsStore: @unchecked Sendable {
         static let macros = "powertoys.macros"
         static let excludedApps = "powertoys.excludedApps"
         static let reverseMouseScroll = "powertoys.reverseMouseScroll"
+        static let smoothScrollingEnabled = "powertoys.smoothScrollingEnabled"
         static let mouseScrollSpeed = "powertoys.mouseScrollSpeed"
         static let mouseButtonBackForward = "powertoys.mouseButtonBackForward"
     }
@@ -270,6 +271,17 @@ public final class SharedSettingsStore: @unchecked Sendable {
         }
         set {
             defaults.set(newValue, forKey: Keys.reverseMouseScroll)
+            postDarwinNotification()
+        }
+    }
+
+    public var smoothScrollingEnabled: Bool {
+        get {
+            if defaults.object(forKey: Keys.smoothScrollingEnabled) == nil { return true }
+            return defaults.bool(forKey: Keys.smoothScrollingEnabled)
+        }
+        set {
+            defaults.set(newValue, forKey: Keys.smoothScrollingEnabled)
             postDarwinNotification()
         }
     }
