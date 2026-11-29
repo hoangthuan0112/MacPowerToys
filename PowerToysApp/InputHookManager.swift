@@ -50,6 +50,7 @@ final class InputHookManager {
             (1 << CGEventType.leftMouseDown.rawValue) |
             (1 << CGEventType.rightMouseDown.rawValue) |
             (1 << CGEventType.otherMouseDown.rawValue) |
+            (1 << CGEventType.otherMouseUp.rawValue) |
             (1 << CGEventType.scrollWheel.rawValue)
 
         let refcon = Unmanaged.passUnretained(self).toOpaque()
@@ -108,9 +109,11 @@ final class InputHookManager {
         }
 
         // Mouse side buttons (button 3 = Back, button 4 = Forward)
-        if type == .otherMouseDown {
-            engine.reset()
-            return handleOtherMouseDown(event)
+        if type == .otherMouseDown || type == .otherMouseUp {
+            if type == .otherMouseDown {
+                engine.reset()
+            }
+            return handleOtherMouse(type: type, event: event)
         }
 
         if type == .leftMouseDown || type == .rightMouseDown {
@@ -163,20 +166,21 @@ final class InputHookManager {
         return Unmanaged.passUnretained(event)
     }
 
-    private func handleOtherMouseDown(_ event: CGEvent) -> Unmanaged<CGEvent>? {
-        guard settings.mouseButtonBackForward else {
+    private func handleOtherMouse(type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
+        let buttonNumber = event.getIntegerValueField(.mouseEventButtonNumber)
+        guard buttonNumber == 3 || buttonNumber == 4 else {
             return Unmanaged.passUnretained(event)
         }
-        let buttonNumber = event.getIntegerValueField(.mouseEventButtonNumber)
-        // Standard side buttons: 3 = Back (Cmd+[), 4 = Forward (Cmd+])
-        if buttonNumber == 3 {
-            sendCommandBracket(keyCode: 33) // '['
-            return nil
-        } else if buttonNumber == 4 {
-            sendCommandBracket(keyCode: 30) // ']'
+
+        // When disabled, suppress side buttons completely so browsers/apps don't navigate
+        guard settings.mouseButtonBackForward else {
             return nil
         }
-        return Unmanaged.passUnretained(event)
+
+        if type == .otherMouseDown {
+            sendCommandBracket(keyCode: buttonNumber == 3 ? 33 : 30) // '[' or ']'
+        }
+        return nil
     }
 
     private func sendCommandBracket(keyCode: CGKeyCode) {
