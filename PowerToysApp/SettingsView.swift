@@ -1,33 +1,81 @@
 import SwiftUI
 import PowerToysCore
 
+enum SettingsSection: String, CaseIterable, Identifiable {
+    case keyboard
+    case mouse
+    case macros
+    case excludedApps
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .keyboard: return "Bộ gõ Tiếng Việt"
+        case .mouse: return "Chuột"
+        case .macros: return "Gõ tắt (Macro)"
+        case .excludedApps: return "Loại trừ App"
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .keyboard: return "keyboard"
+        case .mouse: return "computermouse.fill"
+        case .macros: return "text.badge.plus"
+        case .excludedApps: return "app.badge.checkmark"
+        }
+    }
+
+    var badgeColor: Color {
+        switch self {
+        case .keyboard: return .blue
+        case .mouse: return .orange
+        case .macros: return .purple
+        case .excludedApps: return .green
+        }
+    }
+}
+
 struct SettingsView: View {
     @ObservedObject var appState: AppState
+    @State private var selectedSection: SettingsSection = .keyboard
 
     var body: some View {
-        TabView {
-            KeyboardSettingsTab(appState: appState)
-                .tabItem {
-                    Label("Bộ gõ", systemImage: "keyboard")
+        NavigationSplitView {
+            List(SettingsSection.allCases, selection: $selectedSection) { section in
+                Label {
+                    Text(section.title)
+                } icon: {
+                    Image(systemName: section.systemImage)
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .frame(width: 24, height: 24)
+                        .background(section.badgeColor.gradient, in: RoundedRectangle(cornerRadius: 6))
                 }
-
-            MouseSettingsTab(appState: appState)
-                .tabItem {
-                    Label("Chuột", systemImage: "computermouse")
+                .tag(section)
+            }
+            .listStyle(.sidebar)
+            .navigationSplitViewColumnWidth(min: 190, ideal: 210, max: 240)
+        } detail: {
+            Group {
+                switch selectedSection {
+                case .keyboard:
+                    KeyboardSettingsTab(appState: appState)
+                case .mouse:
+                    MouseSettingsTab(appState: appState)
+                case .macros:
+                    MacrosSettingsTab(appState: appState)
+                        .padding(20)
+                case .excludedApps:
+                    ExcludedAppsTab(appState: appState)
+                        .padding(20)
                 }
-
-            MacrosSettingsTab(appState: appState)
-                .tabItem {
-                    Label("Gõ tắt", systemImage: "text.badge.plus")
-                }
-
-            ExcludedAppsTab(appState: appState)
-                .tabItem {
-                    Label("Loại trừ App", systemImage: "app.badge.checkmark")
-                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .navigationTitle(selectedSection.title)
         }
-        .padding(16)
-        .frame(width: 520, height: 390)
+        .frame(minWidth: 660, idealWidth: 700, minHeight: 440, idealHeight: 480)
     }
 }
 
