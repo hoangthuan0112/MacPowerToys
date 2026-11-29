@@ -241,57 +241,99 @@ private struct MenuPopoverPickerRow<Option: Hashable>: View {
     let label: KeyPath<Option, String>
 
     @State private var isHovered = false
+    @State private var isExpanded = false
 
     var body: some View {
-        ZStack {
-            HStack(spacing: 10) {
-                ZStack {
-                    Circle()
-                        .fill(Color.primary.opacity(0.12))
-                        .frame(width: 24, height: 24)
-                    Image(systemName: systemImage)
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(.primary)
+        VStack(alignment: .leading, spacing: 2) {
+            Button {
+                withAnimation(.easeInOut(duration: 0.16)) {
+                    isExpanded.toggle()
                 }
+            } label: {
+                HStack(spacing: 10) {
+                    ZStack {
+                        Circle()
+                            .fill(isExpanded ? Color.accentColor : Color.primary.opacity(0.12))
+                            .frame(width: 24, height: 24)
+                        Image(systemName: systemImage)
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(isExpanded ? .white : .primary)
+                    }
 
-                Text(title)
-                    .font(.system(size: 13))
+                    Text(title)
+                        .font(.system(size: 13))
 
-                Spacer()
+                    Spacer()
 
-                Text(selection[keyPath: label])
-                    .font(.system(size: 12.5))
-                    .foregroundStyle(.secondary)
+                    Text(selection[keyPath: label])
+                        .font(.system(size: 12.5))
+                        .foregroundStyle(.secondary)
 
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(.tertiary)
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(.tertiary)
+                        .rotationEffect(.degrees(isExpanded ? 90 : 0))
+                }
+                .padding(.horizontal, 8)
+                .padding(.vertical, 5)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+                .background(isHovered ? Color.primary.opacity(0.08) : Color.clear, in: RoundedRectangle(cornerRadius: 6))
             }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 5)
-            .background(isHovered ? Color.primary.opacity(0.08) : Color.clear, in: RoundedRectangle(cornerRadius: 6))
+            .buttonStyle(.plain)
             .padding(.horizontal, 6)
+            .onHover { isHovered = $0 }
 
-            Menu {
-                ForEach(options, id: \.self) { option in
-                    Button {
-                        selection = option
-                    } label: {
-                        HStack {
-                            Text(option[keyPath: label])
-                            if option == selection {
-                                Image(systemName: "checkmark")
+            if isExpanded {
+                VStack(alignment: .leading, spacing: 1) {
+                    ForEach(options, id: \.self) { option in
+                        MenuPopoverOptionRow(
+                            title: option[keyPath: label],
+                            isSelected: option == selection
+                        ) {
+                            selection = option
+                            withAnimation(.easeInOut(duration: 0.14)) {
+                                isExpanded = false
                             }
                         }
                     }
                 }
-            } label: {
-                Color.clear
+                .padding(.leading, 34)
+                .padding(.trailing, 8)
+                .padding(.vertical, 2)
             }
-            .menuStyle(.borderlessButton)
-            .menuIndicator(.hidden)
-            .opacity(0.02)
         }
+    }
+}
+
+private struct MenuPopoverOptionRow: View {
+    let title: String
+    let isSelected: Bool
+    let action: () -> Void
+    @State private var isHovered = false
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                Image(systemName: "checkmark")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(Color.accentColor)
+                    .opacity(isSelected ? 1 : 0)
+                    .frame(width: 14)
+
+                Text(title)
+                    .font(.system(size: 12.5, weight: isSelected ? .medium : .regular))
+                    .foregroundStyle(isSelected ? .primary : .secondary)
+
+                Spacer()
+            }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+            .background(isHovered ? Color.primary.opacity(0.08) : Color.clear, in: RoundedRectangle(cornerRadius: 5))
+        }
+        .buttonStyle(.plain)
         .onHover { isHovered = $0 }
     }
 }
