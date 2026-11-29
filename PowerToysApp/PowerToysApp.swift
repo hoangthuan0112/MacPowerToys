@@ -277,31 +277,38 @@ private struct MenuPopoverPickerRow<Option: Hashable>: View {
             isRowHovered = hovering
             updatePresentation()
         }
-        .popover(isPresented: $isPresented, arrowEdge: .trailing) {
-            VStack(alignment: .leading, spacing: 2) {
-                ForEach(options, id: \.self) { option in
-                    MenuPopoverHoverRow {
-                        selection = option
-                        isPresented = false
-                    } content: {
-                        HStack(spacing: 8) {
-                            Image(systemName: "checkmark")
-                                .font(.system(size: 11, weight: .semibold))
-                                .opacity(option == selection ? 1 : 0)
-                            Text(option[keyPath: label])
-                                .font(.system(size: 13))
-                            Spacer(minLength: 8)
+        .background(
+            ArrowlessSubmenuAnchor(isPresented: $isPresented) {
+                VStack(alignment: .leading, spacing: 2) {
+                    ForEach(options, id: \.self) { option in
+                        MenuPopoverHoverRow {
+                            selection = option
+                            isPresented = false
+                        } content: {
+                            HStack(spacing: 8) {
+                                Image(systemName: "checkmark")
+                                    .font(.system(size: 11, weight: .semibold))
+                                    .opacity(option == selection ? 1 : 0)
+                                Text(option[keyPath: label])
+                                    .font(.system(size: 13))
+                                Spacer(minLength: 8)
+                            }
                         }
                     }
                 }
+                .padding(6)
+                .frame(minWidth: 205)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 10)
+                        .strokeBorder(.white.opacity(0.14), lineWidth: 0.75)
+                )
+                .onHover { hovering in
+                    isMenuHovered = hovering
+                    updatePresentation()
+                }
             }
-            .padding(6)
-            .frame(minWidth: 200)
-            .onHover { hovering in
-                isMenuHovered = hovering
-                updatePresentation()
-            }
-        }
+        )
     }
 
     private func updatePresentation() {
@@ -335,6 +342,86 @@ private struct MenuPopoverHoverRow<Content: View>: View {
         }
         .buttonStyle(.plain)
         .onHover { isHovered = $0 }
+    }
+}
+
+private struct ArrowlessSubmenuAnchor<PanelContent: View>: NSViewRepresentable {
+    @Binding var isPresented: Bool
+    @ViewBuilder let content: () -> PanelContent
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator()
+    }
+
+    func makeNSView(context: Context) -> NSView {
+        NSView()
+    }
+
+    func updateNSView(_ nsView: NSView, context: Context) {
+        if isPresented {
+            context.coordinator.show(anchorView: nsView, content: content())
+        } else {
+            context.coordinator.close()
+        }
+    }
+
+    static func dismantleNSView(_ nsView: NSView, coordinator: Coordinator) {
+        coordinator.close()
+    }
+
+    @MainActor
+    final class Coordinator {
+        private var panel: NSPanel?
+
+        func show<V: View>(anchorView: NSView, content: V) {
+            guard let parentWindow = anchorView.window else { return }
+
+            let hosting = NSHostingView(rootView: content)
+            let fitting = hosting.fittingSize
+
+            let activePanel: NSPanel
+            if let existing = panel {
+                existing.contentView = hosting
+                activePanel = existing
+            } else {
+                let newPanel = NSPanel(
+                    contentRect: NSRect(origin: .zero, size: fitting),
+                    styleMask: [.borderless, .nonactivatingPanel],
+                    backing: .buffered,
+                    defer: false
+                )
+                newPanel.isOpaque = false
+                newPanel.backgroundColor = .clear
+                newPanel.hasShadow = true
+                newPanel.level = .popUpMenu
+                newPanel.contentView = hosting
+                panel = newPanel
+                activePanel = newPanel
+            }
+
+            let rectInWindow = anchorView.convert(anchorView.bounds, to: nil)
+            let rectOnScreen = parentWindow.convertToScreen(rectInWindow)
+            let screenFrame = parentWindow.screen?.visibleFrame ?? NSScreen.main?.visibleFrame ?? .zero
+
+            var x = rectOnScreen.maxX + 4
+            if x + fitting.width > screenFrame.maxX {
+                x = rectOnScreen.minX - fitting.width - 4
+            }
+            var y = rectOnScreen.maxY - fitting.height
+            if y < screenFrame.minY {
+                y = screenFrame.minY + 4
+            }
+
+            activePanel.setFrame(NSRect(x: x, y: y, width: fitting.width, height: fitting.height), display: true)
+            if !activePanel.isVisible {
+                activePanel.orderFrontRegardless()
+            }
+        }
+
+        func close() {
+            panel?.orderOut(nil)
+            panel = nil
+        }
     }
 }
 
