@@ -13,7 +13,7 @@ struct PowerToysApp: App {
                 openWindow(id: "settings")
             }
         } label: {
-            Image(nsImage: MenuBarBadgeIcon.make(isVietnamese: appState.isVietnameseEnabled))
+            Image(systemName: "command")
                 .accessibilityLabel(appState.isVietnameseEnabled ? "MacPowerToys: Tiếng Việt" : "MacPowerToys: Tiếng Anh")
         }
         .menuBarExtraStyle(.window)
@@ -315,48 +315,5 @@ private struct MenuPopoverHoverRow<Content: View>: View {
         }
         .buttonStyle(.plain)
         .onHover { isHovered = $0 }
-    }
-}
-
-private enum MenuBarBadgeIcon {
-    static func make(isVietnamese: Bool) -> NSImage {
-        let size = NSSize(width: 22, height: 16)
-        let image = NSImage(size: size, flipped: false) { rect in
-            let config = NSImage.SymbolConfiguration(pointSize: 14.5, weight: .medium)
-            if let symbol = NSImage(systemSymbolName: "interface.window.and.pointer.arrow", accessibilityDescription: nil)?
-                .withSymbolConfiguration(config) {
-                let aspect = symbol.size.width / max(symbol.size.height, 1)
-                let drawH: CGFloat = 15
-                let drawW = drawH * aspect
-                let drawRect = NSRect(
-                    x: (rect.width - drawW) / 2,
-                    y: (rect.height - drawH) / 2,
-                    width: drawW,
-                    height: drawH
-                )
-                symbol.draw(in: drawRect, from: .zero, operation: .sourceOver, fraction: 1.0)
-            }
-
-            // Draw key dots inside the lower-left area of the window (clear of the pointer arrow)
-            let dotAlpha: CGFloat = isVietnamese ? 0.95 : 0.45
-            NSColor.black.withAlphaComponent(dotAlpha).setFill()
-
-            let row1Y: CGFloat = 7.2
-            let row2Y: CGFloat = 4.9
-            let dotSize: CGFloat = 1.45
-
-            for col in 0..<3 {
-                let x = 4.2 + CGFloat(col) * 2.5
-                NSBezierPath(roundedRect: NSRect(x: x, y: row1Y, width: dotSize, height: dotSize), xRadius: 0.4, yRadius: 0.4).fill()
-            }
-
-            // Bottom row: 1 dot + mini spacebar pill
-            NSBezierPath(roundedRect: NSRect(x: 4.2, y: row2Y, width: dotSize, height: dotSize), xRadius: 0.4, yRadius: 0.4).fill()
-            NSBezierPath(roundedRect: NSRect(x: 6.7, y: row2Y, width: 3.9, height: dotSize), xRadius: 0.4, yRadius: 0.4).fill()
-
-            return true
-        }
-        image.isTemplate = true
-        return image
     }
 }
