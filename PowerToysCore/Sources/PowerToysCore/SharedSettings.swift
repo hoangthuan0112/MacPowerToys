@@ -356,10 +356,7 @@ public final class SharedSettingsStore: @unchecked Sendable {
         }
     }
 
-    public static let defaultMacros: [MacroEntry] = [
-        MacroEntry(trigger: "vn", replacement: "Việt Nam"),
-        MacroEntry(trigger: "tks", replacement: "cảm ơn")
-    ]
+    public static let defaultMacros: [MacroEntry] = []
 
     public static let defaultExcludedApps: [ExcludedApp] = [
         // Terminals & Shells
