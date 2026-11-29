@@ -23,6 +23,8 @@ final class InputHookManager {
 
     func syncFromSettings() {
         engine.inputMethod = settings.inputMethod
+        engine.characterEncoding = settings.characterEncoding
+        engine.customMapping = settings.customKeyMapping
         engine.toneStyle = settings.toneStyle
         engine.macrosEnabled = settings.macrosEnabled
         engine.macros = settings.macros

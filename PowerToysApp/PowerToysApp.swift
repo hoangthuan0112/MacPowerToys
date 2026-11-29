@@ -8,16 +8,30 @@ struct PowerToysApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            Button(appState.isVietnameseEnabled ? "Tắt Tiếng Việt (Đang bật: V)" : "Bật Tiếng Việt (Đang tắt: E)") {
-                appState.isVietnameseEnabled.toggle()
-            }
-            .keyboardShortcut("v", modifiers: [.command, .shift])
+            Toggle("Gõ Tiếng Việt", isOn: $appState.isVietnameseEnabled)
+                .keyboardShortcut("v", modifiers: [.command, .shift])
+
+            Divider()
 
             Picker("Kiểu gõ", selection: $appState.inputMethod) {
                 ForEach(InputMethod.allCases, id: \.self) { method in
                     Text(method.displayName).tag(method)
                 }
             }
+            .pickerStyle(.inline)
+            .labelsHidden()
+
+            Divider()
+
+            Picker("Bảng mã", selection: $appState.characterEncoding) {
+                ForEach(CharacterEncoding.allCases, id: \.self) { encoding in
+                    Text(encoding.displayName).tag(encoding)
+                }
+            }
+            .pickerStyle(.inline)
+            .labelsHidden()
+
+            Divider()
 
             Toggle("Gõ tắt (Macro)", isOn: $appState.macrosEnabled)
 

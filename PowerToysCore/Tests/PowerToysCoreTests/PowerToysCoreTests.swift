@@ -92,4 +92,43 @@ struct PowerToysCoreTests {
         #expect(mouse.shouldModify == true)
         #expect(mouse.deltaY == 6)
     }
+
+    @Test("VIQR, Simple Telex, Mixed, and Custom input methods")
+    func extraInputMethods() {
+        let viqr = VietnameseEngine(inputMethod: .viqr)
+        #expect(viqr.processString("tie^'ng Vie^.t dd+ ") == "tiếng Việt đ+ ")
+        #expect(viqr.processString("ddu+o+ng` ") == "đường ")
+        #expect(viqr.processString("a(n ") == "ăn ")
+
+        let simpleTelex = VietnameseEngine(inputMethod: .simpleTelex)
+        #expect(simpleTelex.processString("w ") == "w ")
+        #expect(simpleTelex.processString("tieesng ") == "tiếng ")
+
+        let mixed = VietnameseEngine(inputMethod: .mixed)
+        #expect(mixed.processString("tieesng Vie6t5 ") == "tiếng Việt ")
+
+        let custom = VietnameseEngine(
+            inputMethod: .custom,
+            customMapping: CustomKeyMapping(acute: "1", circumflex: "a", dStroke: "d")
+        )
+        #expect(custom.processString("taan1 dd ") == "tấn đ ")
+    }
+
+    @Test("All 6 character encodings output correctly")
+    func characterEncodings() {
+        let nfd = VietnameseEngine(inputMethod: .telex, characterEncoding: .unicodeNFD)
+        #expect(nfd.processString("toans ") == "toa\u{0301}n ")
+
+        let cp1258 = VietnameseEngine(inputMethod: .telex, characterEncoding: .cp1258)
+        #expect(cp1258.processString("tieesng ") == "ti\u{00EA}\u{0301}ng ")
+
+        let viqrOut = VietnameseEngine(inputMethod: .telex, characterEncoding: .viqr)
+        #expect(viqrOut.processString("tieesng Vieejt ") == "tie^'ng Vie^.t ")
+
+        let vniOut = VietnameseEngine(inputMethod: .telex, characterEncoding: .vniWindows)
+        #expect(vniOut.processString("ddas ") == "ñaù ")
+
+        let tcvn3Out = VietnameseEngine(inputMethod: .telex, characterEncoding: .tcvn3)
+        #expect(tcvn3Out.processString("ddas ") == "®¸ ")
+    }
 }

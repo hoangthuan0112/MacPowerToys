@@ -23,6 +23,8 @@ public final class VietnameseEngine: @unchecked Sendable {
     }
 
     public var inputMethod: InputMethod
+    public var characterEncoding: CharacterEncoding
+    public var customMapping: CustomKeyMapping
     public var toneStyle: TonePlacementStyle
     public var macrosEnabled: Bool
     public var macros: [MacroEntry]
@@ -35,11 +37,15 @@ public final class VietnameseEngine: @unchecked Sendable {
 
     public init(
         inputMethod: InputMethod = .telex,
+        characterEncoding: CharacterEncoding = .unicode,
+        customMapping: CustomKeyMapping = CustomKeyMapping(),
         toneStyle: TonePlacementStyle = .modern,
         macrosEnabled: Bool = true,
         macros: [MacroEntry] = []
     ) {
         self.inputMethod = inputMethod
+        self.characterEncoding = characterEncoding
+        self.customMapping = customMapping
         self.toneStyle = toneStyle
         self.macrosEnabled = macrosEnabled
         self.macros = macros
@@ -70,20 +76,21 @@ public final class VietnameseEngine: @unchecked Sendable {
     /// Processes a single character typed by the user.
     /// Returns `.passThrough` when the original key event should pass through unmodified.
     public func processCharacter(_ ch: Character) -> EngineResult {
+        let lower = Character(String(ch).lowercased())
+
+        // Handle input-method-specific modifier & tone keys before boundary check
+        // (needed for VIQR punctuation triggers like '.', '?', "'", '`', '~', '^', '+', '(')
+        if !units.isEmpty {
+            if let result = tryApplyTransform(rawChar: ch, lowerChar: lower) {
+                return result
+            }
+        }
+
         // Word boundary (space, punctuation, enter, tab, etc.)
         if isWordBoundary(ch) {
             let macroResult = tryExpandMacro(boundary: ch)
             reset()
             return macroResult
-        }
-
-        let lower = Character(String(ch).lowercased())
-
-        // Handle input-method-specific modifier & tone keys when we already have a buffer
-        if !units.isEmpty {
-            if let result = tryApplyTransform(rawChar: ch, lowerChar: lower) {
-                return result
-            }
         }
 
         // Otherwise append literal ASCII letter or digit
@@ -92,8 +99,8 @@ public final class VietnameseEngine: @unchecked Sendable {
             return .passThrough
         }
 
-        // Special Telex case: standalone 'w' at word start or after consonant -> 'ư'
-        if inputMethod == .telex && lower == "w" && lastModifierUndoKey != "w" {
+        // Special Telex/Mixed case: standalone 'w' at word start or after consonant -> 'ư'
+        if (inputMethod == .telex || inputMethod == .mixed) && lower == "w" && lastModifierUndoKey != "w" {
             let hasVowel = units.contains { VietnameseTables.isVowel($0.base) }
             if !hasVowel {
                 let previous = displayedWord
@@ -142,10 +149,202 @@ public final class VietnameseEngine: @unchecked Sendable {
 
     private func tryApplyTransform(rawChar: Character, lowerChar: Character) -> EngineResult? {
         switch inputMethod {
-        case .telex:
+        case .telex, .simpleTelex:
             return tryTelexTransform(rawChar: rawChar, lowerChar: lowerChar)
         case .vni:
             return tryVNITransform(rawChar: rawChar, lowerChar: lowerChar)
+        case .viqr:
+            return tryVIQRTransform(rawChar: rawChar, lowerChar: lowerChar)
+        case .mixed:
+            return tryTelexTransform(rawChar: rawChar, lowerChar: lowerChar)
+                ?? tryVNITransform(rawChar: rawChar, lowerChar: lowerChar)
+        case .custom:
+            return tryCustomTransform(rawChar: rawChar, lowerChar: lowerChar)
+        }
+    }
+
+    private func tryVIQRTransform(rawChar: Character, lowerChar: Character) -> EngineResult? {
+        // 1. VIQR tone keys: ' (acute), ` (grave), ? (hook), ~ (tilde), . (dot), 0 (remove)
+        if let tone = viqrTone(for: lowerChar), !vowelIndices().isEmpty {
+            let previous = displayedWord
+            if tone == Tone.none {
+                guard currentTone != .none else { return nil }
+                currentTone = .none
+                lastToneTrigger = nil
+            } else if currentTone == tone && lastToneTrigger == lowerChar {
+                currentTone = .none
+                lastToneTrigger = nil
+                units.append(CharUnit(base: lowerChar, isUppercase: rawChar.isUppercase))
+            } else {
+                currentTone = tone
+                lastToneTrigger = lowerChar
+            }
+            let next = renderWord()
+            displayedWord = next
+            return diffResult(from: previous, to: next)
+        }
+
+        // 2. ^ -> circumflex (a, e, o)
+        if lowerChar == "^", let idx = units.lastIndex(where: { $0.base == "a" || $0.base == "e" || $0.base == "o" }) {
+            let previous = displayedWord
+            if units[idx].modifier == .circumflex {
+                units[idx].modifier = .none
+                units.append(CharUnit(base: "^", isUppercase: false))
+            } else {
+                units[idx].modifier = .circumflex
+            }
+            let next = renderWord()
+            displayedWord = next
+            return diffResult(from: previous, to: next)
+        }
+
+        // 3. + or * -> horn (o, u, uo)
+        if (lowerChar == "+" || lowerChar == "*"), applyHornOnlyWithKey(lowerChar) {
+            let previous = displayedWord
+            let next = renderWord()
+            displayedWord = next
+            return diffResult(from: previous, to: next)
+        }
+
+        // 4. ( -> breve (a)
+        if lowerChar == "(", let idx = units.lastIndex(where: { $0.base == "a" }) {
+            let previous = displayedWord
+            if units[idx].modifier == .breve {
+                units[idx].modifier = .none
+                units.append(CharUnit(base: "(", isUppercase: false))
+            } else {
+                units[idx].modifier = .breve
+            }
+            let next = renderWord()
+            displayedWord = next
+            return diffResult(from: previous, to: next)
+        }
+
+        // 5. dd -> đ
+        if lowerChar == "d", let idx = units.lastIndex(where: { $0.base == "d" }) {
+            let previous = displayedWord
+            if units[idx].isDStroke {
+                units[idx].isDStroke = false
+                units.append(CharUnit(base: "d", isUppercase: rawChar.isUppercase))
+            } else {
+                units[idx].isDStroke = true
+            }
+            let next = renderWord()
+            displayedWord = next
+            return diffResult(from: previous, to: next)
+        }
+
+        return nil
+    }
+
+    private func tryCustomTransform(rawChar: Character, lowerChar: Character) -> EngineResult? {
+        let keyStr = String(lowerChar)
+        let toneMap: [(String, Tone)] = [
+            (customMapping.acute.lowercased(), .acute),
+            (customMapping.grave.lowercased(), .grave),
+            (customMapping.hook.lowercased(), .hook),
+            (customMapping.tilde.lowercased(), .tilde),
+            (customMapping.dot.lowercased(), .dot),
+            (customMapping.removeTone.lowercased(), .none)
+        ]
+
+        if let (_, tone) = toneMap.first(where: { !$0.0.isEmpty && $0.0 == keyStr }), !vowelIndices().isEmpty {
+            let previous = displayedWord
+            if tone == Tone.none {
+                guard currentTone != .none else { return nil }
+                currentTone = .none
+                lastToneTrigger = nil
+            } else if currentTone == tone && lastToneTrigger == lowerChar {
+                currentTone = .none
+                lastToneTrigger = nil
+                units.append(CharUnit(base: lowerChar, isUppercase: rawChar.isUppercase))
+            } else {
+                currentTone = tone
+                lastToneTrigger = lowerChar
+            }
+            let next = renderWord()
+            displayedWord = next
+            return diffResult(from: previous, to: next)
+        }
+
+        if !customMapping.circumflex.isEmpty && customMapping.circumflex.lowercased() == keyStr,
+           let idx = units.lastIndex(where: { $0.base == "a" || $0.base == "e" || $0.base == "o" }) {
+            let previous = displayedWord
+            if units[idx].modifier == .circumflex {
+                units[idx].modifier = .none
+                units.append(CharUnit(base: lowerChar, isUppercase: rawChar.isUppercase))
+            } else {
+                units[idx].modifier = .circumflex
+            }
+            let next = renderWord()
+            displayedWord = next
+            return diffResult(from: previous, to: next)
+        }
+
+        if !customMapping.horn.isEmpty && customMapping.horn.lowercased() == keyStr,
+           applyHornOnlyWithKey(lowerChar) {
+            let previous = displayedWord
+            let next = renderWord()
+            displayedWord = next
+            return diffResult(from: previous, to: next)
+        }
+
+        if !customMapping.breve.isEmpty && customMapping.breve.lowercased() == keyStr,
+           let idx = units.lastIndex(where: { $0.base == "a" }) {
+            let previous = displayedWord
+            if units[idx].modifier == .breve {
+                units[idx].modifier = .none
+                units.append(CharUnit(base: lowerChar, isUppercase: rawChar.isUppercase))
+            } else {
+                units[idx].modifier = .breve
+            }
+            let next = renderWord()
+            displayedWord = next
+            return diffResult(from: previous, to: next)
+        }
+
+        if !customMapping.dStroke.isEmpty && customMapping.dStroke.lowercased() == keyStr,
+           let idx = units.lastIndex(where: { $0.base == "d" }) {
+            let previous = displayedWord
+            if units[idx].isDStroke {
+                units[idx].isDStroke = false
+                units.append(CharUnit(base: lowerChar, isUppercase: rawChar.isUppercase))
+            } else {
+                units[idx].isDStroke = true
+            }
+            let next = renderWord()
+            displayedWord = next
+            return diffResult(from: previous, to: next)
+        }
+
+        return nil
+    }
+
+    private func applyHornOnlyWithKey(_ triggerKey: Character) -> Bool {
+        if applyUoHorn() {
+            return true
+        }
+        if let idx = units.lastIndex(where: { $0.base == "o" || $0.base == "u" }) {
+            if units[idx].modifier == .horn {
+                units[idx].modifier = .none
+                units.append(CharUnit(base: triggerKey, isUppercase: false))
+            } else {
+                units[idx].modifier = .horn
+            }
+            return true
+        }
+        return false
+    }
+
+    private func viqrTone(for lower: Character) -> Tone? {
+        switch lower {
+        case "'": return .acute
+        case "`": return .grave
+        case "?": return .hook
+        case "~": return .tilde
+        case ".": return .dot
+        case "0": return Tone.none
+        default: return nil
         }
     }
 
@@ -398,12 +597,13 @@ public final class VietnameseEngine: @unchecked Sendable {
         var result = ""
         for (i, unit) in units.enumerated() {
             let tone = (i == toneIdx) ? currentTone : .none
-            let mapped = VietnameseTables.character(
+            let mapped = EncodingConverter.convertCharacter(
                 base: unit.base,
                 modifier: unit.modifier,
                 tone: tone,
                 isUppercase: unit.isUppercase,
-                isDStroke: unit.isDStroke
+                isDStroke: unit.isDStroke,
+                encoding: characterEncoding
             )
             result.append(mapped)
         }

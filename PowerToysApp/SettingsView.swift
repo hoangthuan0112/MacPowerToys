@@ -91,11 +91,35 @@ private struct KeyboardSettingsTab: View {
                     Text(method.displayName).tag(method)
                 }
             }
-            .pickerStyle(.segmented)
+
+            Picker("Bảng mã", selection: $appState.characterEncoding) {
+                ForEach(CharacterEncoding.allCases, id: \.self) { encoding in
+                    Text(encoding.displayName).tag(encoding)
+                }
+            }
 
             Picker("Đặt dấu", selection: $appState.toneStyle) {
                 ForEach(TonePlacementStyle.allCases, id: \.self) { style in
                     Text(style.displayName).tag(style)
+                }
+            }
+
+            if appState.inputMethod == .custom {
+                Section("Phím tự định nghĩa") {
+                    HStack {
+                        CustomKeyField(title: "Sắc", text: $appState.customKeyMapping.acute)
+                        CustomKeyField(title: "Huyền", text: $appState.customKeyMapping.grave)
+                        CustomKeyField(title: "Hỏi", text: $appState.customKeyMapping.hook)
+                        CustomKeyField(title: "Ngã", text: $appState.customKeyMapping.tilde)
+                        CustomKeyField(title: "Nặng", text: $appState.customKeyMapping.dot)
+                        CustomKeyField(title: "Xóa", text: $appState.customKeyMapping.removeTone)
+                    }
+                    HStack {
+                        CustomKeyField(title: "Mũ (^)", text: $appState.customKeyMapping.circumflex)
+                        CustomKeyField(title: "Móc", text: $appState.customKeyMapping.horn)
+                        CustomKeyField(title: "Trăng", text: $appState.customKeyMapping.breve)
+                        CustomKeyField(title: "Đ", text: $appState.customKeyMapping.dStroke)
+                    }
                 }
             }
 
@@ -114,6 +138,26 @@ private struct KeyboardSettingsTab: View {
             }
         }
         .formStyle(.grouped)
+    }
+}
+
+private struct CustomKeyField: View {
+    let title: String
+    @Binding var text: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+            TextField("", text: Binding(
+                get: { text },
+                set: { text = String($0.prefix(1)) }
+            ))
+            .textFieldStyle(.roundedBorder)
+            .multilineTextAlignment(.center)
+            .frame(width: 40)
+        }
     }
 }
 

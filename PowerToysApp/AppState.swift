@@ -21,6 +21,20 @@ final class AppState: ObservableObject {
             ControlCenter.shared.reloadAllControls()
         }
     }
+    @Published var characterEncoding: CharacterEncoding {
+        didSet {
+            guard !isReloading else { return }
+            settings.characterEncoding = characterEncoding
+            hookManager.syncFromSettings()
+        }
+    }
+    @Published var customKeyMapping: CustomKeyMapping {
+        didSet {
+            guard !isReloading else { return }
+            settings.customKeyMapping = customKeyMapping
+            hookManager.syncFromSettings()
+        }
+    }
     @Published var toneStyle: TonePlacementStyle {
         didSet {
             guard !isReloading else { return }
@@ -81,6 +95,8 @@ final class AppState: ObservableObject {
     init() {
         self.isVietnameseEnabled = settings.isVietnameseEnabled
         self.inputMethod = settings.inputMethod
+        self.characterEncoding = settings.characterEncoding
+        self.customKeyMapping = settings.customKeyMapping
         self.toneStyle = settings.toneStyle
         self.macrosEnabled = settings.macrosEnabled
         self.macros = settings.macros
@@ -122,6 +138,8 @@ final class AppState: ObservableObject {
         defer { isReloading = false }
         isVietnameseEnabled = settings.isVietnameseEnabled
         inputMethod = settings.inputMethod
+        characterEncoding = settings.characterEncoding
+        customKeyMapping = settings.customKeyMapping
         toneStyle = settings.toneStyle
         macrosEnabled = settings.macrosEnabled
         macros = settings.macros

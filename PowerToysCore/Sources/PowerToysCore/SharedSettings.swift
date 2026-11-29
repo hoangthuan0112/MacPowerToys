@@ -3,12 +3,77 @@ import Foundation
 public enum InputMethod: String, Codable, CaseIterable, Sendable {
     case telex
     case vni
+    case viqr
+    case simpleTelex
+    case mixed
+    case custom
 
     public var displayName: String {
         switch self {
-        case .telex: return "Telex"
-        case .vni: return "VNI"
+        case .telex: return "Gõ Telex"
+        case .vni: return "Gõ VNI"
+        case .viqr: return "Gõ VIQR"
+        case .simpleTelex: return "Gõ Telex đơn giản"
+        case .mixed: return "Gõ trộn Telex + VNI"
+        case .custom: return "Gõ theo tự định nghĩa"
         }
+    }
+}
+
+public enum CharacterEncoding: String, Codable, CaseIterable, Sendable {
+    case unicode
+    case vniWindows
+    case tcvn3
+    case viqr
+    case unicodeNFD
+    case cp1258
+
+    public var displayName: String {
+        switch self {
+        case .unicode: return "Mã Unicode"
+        case .vniWindows: return "Mã VNI"
+        case .tcvn3: return "Mã TCVN3"
+        case .viqr: return "Mã VIQR"
+        case .unicodeNFD: return "Mã Unicode Tổ hợp"
+        case .cp1258: return "Mã Việt Nam CP1258"
+        }
+    }
+}
+
+public struct CustomKeyMapping: Codable, Equatable, Sendable {
+    public var acute: String
+    public var grave: String
+    public var hook: String
+    public var tilde: String
+    public var dot: String
+    public var removeTone: String
+    public var circumflex: String
+    public var horn: String
+    public var breve: String
+    public var dStroke: String
+
+    public init(
+        acute: String = "s",
+        grave: String = "f",
+        hook: String = "r",
+        tilde: String = "x",
+        dot: String = "j",
+        removeTone: String = "z",
+        circumflex: String = "6",
+        horn: String = "7",
+        breve: String = "8",
+        dStroke: String = "9"
+    ) {
+        self.acute = acute
+        self.grave = grave
+        self.hook = hook
+        self.tilde = tilde
+        self.dot = dot
+        self.removeTone = removeTone
+        self.circumflex = circumflex
+        self.horn = horn
+        self.breve = breve
+        self.dStroke = dStroke
     }
 }
 
@@ -56,6 +121,8 @@ public final class SharedSettingsStore: @unchecked Sendable {
     private enum Keys {
         static let isVietnameseEnabled = "powertoys.isVietnameseEnabled"
         static let inputMethod = "powertoys.inputMethod"
+        static let characterEncoding = "powertoys.characterEncoding"
+        static let customKeyMapping = "powertoys.customKeyMapping"
         static let toneStyle = "powertoys.toneStyle"
         static let macrosEnabled = "powertoys.macrosEnabled"
         static let macros = "powertoys.macros"
@@ -99,6 +166,36 @@ public final class SharedSettingsStore: @unchecked Sendable {
         set {
             defaults.set(newValue.rawValue, forKey: Keys.inputMethod)
             postDarwinNotification()
+        }
+    }
+
+    public var characterEncoding: CharacterEncoding {
+        get {
+            guard let raw = defaults.string(forKey: Keys.characterEncoding),
+                  let encoding = CharacterEncoding(rawValue: raw) else {
+                return .unicode
+            }
+            return encoding
+        }
+        set {
+            defaults.set(newValue.rawValue, forKey: Keys.characterEncoding)
+            postDarwinNotification()
+        }
+    }
+
+    public var customKeyMapping: CustomKeyMapping {
+        get {
+            guard let data = defaults.data(forKey: Keys.customKeyMapping),
+                  let decoded = try? JSONDecoder().decode(CustomKeyMapping.self, from: data) else {
+                return CustomKeyMapping()
+            }
+            return decoded
+        }
+        set {
+            if let data = try? JSONEncoder().encode(newValue) {
+                defaults.set(data, forKey: Keys.customKeyMapping)
+                postDarwinNotification()
+            }
         }
     }
 
