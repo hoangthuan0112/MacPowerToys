@@ -24,6 +24,8 @@ final class InputHookManager {
     private var enabledManualAXPids: Set<pid_t> = []
     private var cachedExcludedBundleIDs: Set<String> = []
     private var cachedGameBundleIDs: Set<String> = []
+    private var spotlightGuardUntil: CFAbsoluteTime = 0
+    private var spotlightCaretMoved = false
 
     init(settings: SharedSettingsStore = .shared) {
         self.settings = settings
@@ -127,6 +129,7 @@ final class InputHookManager {
 
         if type == .leftMouseDown || type == .rightMouseDown {
             engine.reset()
+            noteSpotlightMouseDown()
             return Unmanaged.passUnretained(event)
         }
 
@@ -134,6 +137,7 @@ final class InputHookManager {
             return Unmanaged.passUnretained(event)
         }
 
+        noteSpotlightKeyDown(event)
         return handleKeyDown(event)
     }
 
@@ -255,7 +259,7 @@ final class InputHookManager {
             if gameMode.isChatting {
                 gameMode.reset()
             }
-            if isExcludedApp || frontBundle == "com.apple.Spotlight" || isFocusInsideSpotlight() {
+            if isExcludedApp {
                 engine.reset()
                 return Unmanaged.passUnretained(event)
             } else if settings.excludeIntegratedTerminals,
@@ -308,7 +312,14 @@ final class InputHookManager {
             bundleIdentifier: frontBundle,
             targetPID: targetPID
         )
-        sendReplacement(backspaceCount: result.backspaceCount + extraBackspaces, text: result.replacementText)
+        let clearSpotlightSuggestion = result.backspaceCount > 0 && spotlightSuggestionMayConsumeBackspace()
+        sendReplacement(
+            // While Spotlight floats above a browser, the target app is still the browser:
+            // don't apply the browser's address-bar heuristic inside Spotlight.
+            backspaceCount: result.backspaceCount + (clearSpotlightSuggestion ? 0 : extraBackspaces),
+            text: result.replacementText,
+            forwardDeleteFirst: clearSpotlightSuggestion
+        )
         return nil
     }
 
@@ -355,20 +366,70 @@ final class InputHookManager {
         return false
     }
 
-    private func isFocusInsideSpotlight() -> Bool {
-        let systemWide = AXUIElementCreateSystemWide()
-        var focusedRef: CFTypeRef?
-        guard AXUIElementCopyAttributeValue(systemWide, kAXFocusedUIElementAttribute as CFString, &focusedRef) == .success,
-              let focusedRef,
-              CFGetTypeID(focusedRef) == AXUIElementGetTypeID() else {
+    // MARK: - Spotlight inline completion
+    //
+    // Spotlight's search field (hosted by the Siri process, bundle `com.apple.campo` on recent macOS)
+    // draws its inline completion as an overlay, not as selected text, and the first Backspace only
+    // dismisses that overlay — so "de" + "e" became "deê". Sending Forward Delete first dismisses the
+    // overlay too and is a no-op on real text while the caret is at the end of the field.
+    //
+    // Measured constraints (see the Spotlight probes): keystrokes typed into Spotlight still carry the
+    // previous app as target PID and frontmost app, and querying Spotlight's AX tree while typing makes
+    // it time out or drop focus under fast typing. So detection uses only WindowServer state plus
+    // the keys/clicks this tap already sees — no AX round-trip on the hot path.
+
+    private static let spotlightHostBundleIDs = ["com.apple.campo", "com.apple.Spotlight"]
+    /// The Spotlight window lingers on screen ~0.8 s after it is dismissed.
+    private static let spotlightDismissGuard: CFTimeInterval = 1.0
+
+    private func spotlightSuggestionMayConsumeBackspace() -> Bool {
+        guard !spotlightCaretMoved, CFAbsoluteTimeGetCurrent() >= spotlightGuardUntil else {
             return false
         }
-        let focused = unsafeBitCast(focusedRef, to: AXUIElement.self)
-        var focusedPID: pid_t = 0
-        guard AXUIElementGetPid(focused, &focusedPID) == .success, focusedPID > 0 else {
+        return isSpotlightWindowOnScreen()
+    }
+
+    private func isSpotlightWindowOnScreen() -> Bool {
+        let hostPIDs = Set(Self.spotlightHostBundleIDs.flatMap {
+            NSRunningApplication.runningApplications(withBundleIdentifier: $0).map(\.processIdentifier)
+        })
+        guard !hostPIDs.isEmpty,
+              let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID)
+                as? [[String: Any]] else {
             return false
         }
-        return NSRunningApplication(processIdentifier: focusedPID)?.bundleIdentifier == "com.apple.Spotlight"
+        return windows.contains { window in
+            let ownerPID = (window[kCGWindowOwnerPID as String] as? Int).map(pid_t.init) ?? 0
+            let layer = window[kCGWindowLayer as String] as? Int ?? 0
+            return layer > 0 && hostPIDs.contains(ownerPID)
+        }
+    }
+
+    private func noteSpotlightKeyDown(_ event: CGEvent) {
+        let keyCode = Int(event.getIntegerValueField(.keyboardEventKeycode))
+        switch keyCode {
+        case kVK_Space where event.flags.contains(.maskCommand):
+            // Cmd+Space toggles Spotlight: closing if it is visible, opening (fresh caret at end) otherwise.
+            if isSpotlightWindowOnScreen() {
+                spotlightGuardUntil = CFAbsoluteTimeGetCurrent() + Self.spotlightDismissGuard
+            } else {
+                spotlightCaretMoved = false
+                spotlightGuardUntil = 0
+            }
+        case kVK_Escape, kVK_Return, kVK_ANSI_KeypadEnter:
+            spotlightGuardUntil = CFAbsoluteTimeGetCurrent() + Self.spotlightDismissGuard
+        case kVK_LeftArrow, kVK_RightArrow, kVK_Home, kVK_End:
+            // Caret may no longer be at the end; Forward Delete would eat the next character.
+            spotlightCaretMoved = true
+        default:
+            break
+        }
+    }
+
+    private func noteSpotlightMouseDown() {
+        // A click either moves the caret inside Spotlight or dismisses it.
+        spotlightCaretMoved = true
+        spotlightGuardUntil = CFAbsoluteTimeGetCurrent() + Self.spotlightDismissGuard
     }
 
     private func isIDEWithIntegratedTerminal(bundleIdentifier: String?) -> Bool {
@@ -525,8 +586,17 @@ final class InputHookManager {
         return 0
     }
 
-    private func sendReplacement(backspaceCount: Int, text: String) {
+    private func sendReplacement(backspaceCount: Int, text: String, forwardDeleteFirst: Bool = false) {
         let source = CGEventSource(stateID: .hidSystemState)
+
+        if forwardDeleteFirst,
+           let down = CGEvent(keyboardEventSource: source, virtualKey: CGKeyCode(kVK_ForwardDelete), keyDown: true),
+           let up = CGEvent(keyboardEventSource: source, virtualKey: CGKeyCode(kVK_ForwardDelete), keyDown: false) {
+            down.setIntegerValueField(.eventSourceUserData, value: Self.syntheticEventMarker)
+            up.setIntegerValueField(.eventSourceUserData, value: Self.syntheticEventMarker)
+            down.post(tap: .cgSessionEventTap)
+            up.post(tap: .cgSessionEventTap)
+        }
 
         for _ in 0..<backspaceCount {
             if let down = CGEvent(keyboardEventSource: source, virtualKey: 51, keyDown: true),
