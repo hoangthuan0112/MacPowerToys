@@ -53,9 +53,7 @@ private struct MenuBarPopoverView: View {
 
             // Section 1: Bộ gõ Tiếng Việt
             PopoverSectionCard(title: "Bộ gõ Tiếng Việt", systemImage: "keyboard", accent: .blue) {
-                Toggle("Gõ Tiếng Việt", isOn: $appState.isVietnameseEnabled)
-                    .toggleStyle(.switch)
-                    .controlSize(.small)
+                PopoverToggleRow(title: "Gõ Tiếng Việt", isOn: $appState.isVietnameseEnabled)
                     .keyboardShortcut("v", modifiers: [.command, .shift])
 
                 Divider()
@@ -88,20 +86,13 @@ private struct MenuBarPopoverView: View {
 
                 Divider()
 
-                Toggle("Gõ tắt (Macro)", isOn: $appState.macrosEnabled)
-                    .toggleStyle(.switch)
-                    .controlSize(.small)
+                PopoverToggleRow(title: "Gõ tắt (Macro)", isOn: $appState.macrosEnabled)
             }
 
             // Section 2: Chuột
             PopoverSectionCard(title: "Chuột", systemImage: "computermouse.fill", accent: .orange) {
-                Toggle("Đảo cuộn chuột ngoài", isOn: $appState.reverseMouseScroll)
-                    .toggleStyle(.switch)
-                    .controlSize(.small)
-
-                Toggle("Nút hông (Back / Forward)", isOn: $appState.mouseButtonBackForward)
-                    .toggleStyle(.switch)
-                    .controlSize(.small)
+                PopoverToggleRow(title: "Đảo cuộn chuột ngoài", isOn: $appState.reverseMouseScroll)
+                PopoverToggleRow(title: "Nút hông (Back / Forward)", isOn: $appState.mouseButtonBackForward)
 
                 Divider()
 
@@ -171,6 +162,23 @@ private struct PopoverSectionCard<Content: View>: View {
             }
             .padding(10)
             .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 10))
+        }
+    }
+}
+
+private struct PopoverToggleRow: View {
+    let title: String
+    @Binding var isOn: Bool
+
+    var body: some View {
+        HStack {
+            Text(title)
+                .font(.system(size: 12.5))
+            Spacer()
+            Toggle("", isOn: $isOn)
+                .labelsHidden()
+                .toggleStyle(.switch)
+                .controlSize(.small)
         }
     }
 }
