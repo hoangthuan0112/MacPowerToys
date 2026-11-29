@@ -23,10 +23,10 @@ struct PowerToysCoreTests {
     @Test("Telex double-key undo for English words")
     func telexUndo() {
         let engine = VietnameseEngine(inputMethod: .telex)
-        #expect(engine.processString("pass ") == "pas ")
-        #expect(engine.processString("boss ") == "bos ")
-        #expect(engine.processString("aaa ") == "aa ")
-        #expect(engine.processString("ddd ") == "dd ")
+        #expect(engine.processString("pass ") == "pass ")
+        #expect(engine.processString("boss ") == "boss ")
+        #expect(engine.processString("aaa ") == "aaa ")
+        #expect(engine.processString("ddd ") == "ddd ")
         #expect(engine.processString("toansz ") == "toan ")
     }
 
@@ -182,5 +182,39 @@ struct PowerToysCoreTests {
         gm.handleKeyCode(36)
         #expect(gm.shouldAllowVietnamese(for: "com.apple.Safari", gameModeEnabled: true, isGameApp: false) == true)
         #expect(gm.shouldAllowVietnamese(for: lol, gameModeEnabled: true, isGameApp: true) == false)
+    }
+
+    @Test("English & non-Vietnamese words are never corrupted with invalid Vietnamese accents")
+    func englishAndInvalidSyllableProtection() {
+        let engine = VietnameseEngine(inputMethod: .telex)
+
+        // User's exact reported cases
+        #expect(engine.processString("contr ") == "contr ")
+        #expect(engine.processString("contro ") == "contro ")
+        #expect(engine.processString("control ") == "control ")
+
+        // Common English / programming words
+        #expect(engine.processString("windows ") == "windows ")
+        #expect(engine.processString("export ") == "export ")
+        #expect(engine.processString("import ") == "import ")
+        #expect(engine.processString("return ") == "return ")
+        #expect(engine.processString("github ") == "github ")
+        #expect(engine.processString("swift ") == "swift ")
+        #expect(engine.processString("print ") == "print ")
+        #expect(engine.processString("struct ") == "struct ")
+        #expect(engine.processString("string ") == "string ")
+        #expect(engine.processString("button ") == "button ")
+        #expect(engine.processString("center ") == "center ")
+        #expect(engine.processString("case ") == "case ")
+        #expect(engine.processString("server ") == "server ")
+        #expect(engine.processString("array ") == "array ")
+        #expect(engine.processString("firefox ") == "firefox ")
+
+        // Ensure real complex Vietnamese words still work 100%
+        #expect(engine.processString("giuowngf ") == "giường ")
+        #expect(engine.processString("nghieeng ") == "nghiêng ")
+        #expect(engine.processString("khachs ") == "khách ")
+        #expect(engine.processString("majt ") == "mạt ")
+        #expect(engine.processString("nguowif ") == "người ")
     }
 }

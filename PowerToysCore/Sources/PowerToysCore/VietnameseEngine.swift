@@ -30,6 +30,8 @@ public final class VietnameseEngine: @unchecked Sendable {
     public var macros: [MacroEntry]
 
     private var units: [CharUnit] = []
+    private var rawChars: [Character] = []
+    private var isNonVietnamese: Bool = false
     private var currentTone: Tone = .none
     private var displayedWord: String = ""
     private var lastToneTrigger: Character?
@@ -53,6 +55,8 @@ public final class VietnameseEngine: @unchecked Sendable {
 
     public func reset() {
         units.removeAll()
+        rawChars.removeAll()
+        isNonVietnamese = false
         currentTone = .none
         displayedWord = ""
         lastToneTrigger = nil
@@ -60,6 +64,17 @@ public final class VietnameseEngine: @unchecked Sendable {
     }
 
     public func processBackspace() {
+        if !rawChars.isEmpty {
+            rawChars.removeLast()
+        }
+        if isNonVietnamese {
+            if rawChars.isEmpty {
+                reset()
+            } else {
+                displayedWord = String(rawChars)
+            }
+            return
+        }
         guard !units.isEmpty else {
             reset()
             return
@@ -80,8 +95,31 @@ public final class VietnameseEngine: @unchecked Sendable {
 
         // Handle input-method-specific modifier & tone keys before boundary check
         // (needed for VIQR punctuation triggers like '.', '?', "'", '`', '~', '^', '+', '(')
-        if !units.isEmpty {
+        if !isNonVietnamese && !units.isEmpty && isCurrentBufferValidVietnamese() {
+            let savedUnits = units
+            let savedTone = currentTone
+            let savedDisplayed = displayedWord
+            let savedLastTone = lastToneTrigger
+            let savedLastModUndo = lastModifierUndoKey
+
             if let result = tryApplyTransform(rawChar: ch, lowerChar: lower) {
+                rawChars.append(ch)
+                if !isCurrentBufferValidVietnamese() {
+                    // Transform resulted in an invalid Vietnamese syllable (e.g. "contr" -> "cỏnt")
+                    // Restore to literal keystrokes and mark word as non-Vietnamese.
+                    units = savedUnits
+                    currentTone = savedTone
+                    lastToneTrigger = savedLastTone
+                    lastModifierUndoKey = savedLastModUndo
+                    isNonVietnamese = true
+                    let rawString = String(rawChars)
+                    displayedWord = rawString
+                    let diff = diffResult(from: savedDisplayed, to: rawString)
+                    if diff.backspaceCount == 0 && diff.replacementText == String(ch) {
+                        return .passThrough
+                    }
+                    return diff
+                }
                 return result
             }
         }
@@ -99,15 +137,29 @@ public final class VietnameseEngine: @unchecked Sendable {
             return .passThrough
         }
 
+        rawChars.append(ch)
+
+        if isNonVietnamese {
+            displayedWord.append(ch)
+            return .passThrough
+        }
+
         // Special Telex/Mixed case: standalone 'w' at word start or after consonant -> 'ư'
         if (inputMethod == .telex || inputMethod == .mixed) && lower == "w" && lastModifierUndoKey != "w" {
             let hasVowel = units.contains { VietnameseTables.isVowel($0.base) }
             if !hasVowel {
                 let previous = displayedWord
                 units.append(CharUnit(base: "u", isUppercase: ch.isUppercase, modifier: .horn))
-                let next = renderWord()
-                displayedWord = next
-                return diffResult(from: previous, to: next)
+                if isCurrentBufferValidVietnamese() {
+                    let next = renderWord()
+                    displayedWord = next
+                    return diffResult(from: previous, to: next)
+                } else {
+                    units.removeLast()
+                    isNonVietnamese = true
+                    displayedWord = String(rawChars)
+                    return .passThrough
+                }
             }
         }
 
@@ -116,6 +168,18 @@ public final class VietnameseEngine: @unchecked Sendable {
         let previous = displayedWord
         units.append(CharUnit(base: lower, isUppercase: ch.isUppercase))
         updateUoHornIfNeeded()
+
+        if !isCurrentBufferValidVietnamese() {
+            isNonVietnamese = true
+            let rawString = String(rawChars)
+            displayedWord = rawString
+            let diff = diffResult(from: previous, to: rawString)
+            if diff.backspaceCount == 0 && diff.replacementText == String(ch) {
+                return .passThrough
+            }
+            return diff
+        }
+
         let next = renderWord()
         displayedWord = next
 
@@ -124,6 +188,15 @@ public final class VietnameseEngine: @unchecked Sendable {
             return .passThrough
         }
         return diff
+    }
+
+    private func isCurrentBufferValidVietnamese() -> Bool {
+        VietnameseValidator.isValidSyllable(
+            bases: units.map(\.base),
+            modifiers: units.map(\.modifier),
+            isDStrokes: units.map(\.isDStroke),
+            tone: currentTone
+        )
     }
 
     /// Convenience helper for testing whole strings.
