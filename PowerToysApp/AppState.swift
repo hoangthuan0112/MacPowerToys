@@ -62,6 +62,18 @@ final class AppState: ObservableObject {
             settings.excludedApps = excludedApps
         }
     }
+    @Published var gameModeEnabled: Bool {
+        didSet {
+            guard !isReloading else { return }
+            settings.gameModeEnabled = gameModeEnabled
+        }
+    }
+    @Published var gameApps: [ExcludedApp] {
+        didSet {
+            guard !isReloading else { return }
+            settings.gameApps = gameApps
+        }
+    }
 
     // Mouse settings
     @Published var reverseMouseScroll: Bool {
@@ -107,6 +119,8 @@ final class AppState: ObservableObject {
         self.macrosEnabled = settings.macrosEnabled
         self.macros = settings.macros
         self.excludedApps = settings.excludedApps
+        self.gameModeEnabled = settings.gameModeEnabled
+        self.gameApps = settings.gameApps
         self.reverseMouseScroll = settings.reverseMouseScroll
         self.smoothScrollingEnabled = settings.smoothScrollingEnabled
         self.mouseScrollSpeed = settings.mouseScrollSpeed
@@ -151,6 +165,8 @@ final class AppState: ObservableObject {
         macrosEnabled = settings.macrosEnabled
         macros = settings.macros
         excludedApps = settings.excludedApps
+        gameModeEnabled = settings.gameModeEnabled
+        gameApps = settings.gameApps
         reverseMouseScroll = settings.reverseMouseScroll
         smoothScrollingEnabled = settings.smoothScrollingEnabled
         mouseScrollSpeed = settings.mouseScrollSpeed

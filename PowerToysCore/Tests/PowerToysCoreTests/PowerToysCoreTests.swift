@@ -155,4 +155,32 @@ struct PowerToysCoreTests {
         #expect(totalEmitted == 54)
         #expect(acc.isIdle == true)
     }
+
+    @Test("GameModeState toggles Vietnamese on Enter and disables on Esc or app switch")
+    func gameModeState() {
+        var gm = GameModeState()
+        let lol = "com.riotgames.LeagueofLegends.GameClient"
+
+        // Gameplay -> Vietnamese off
+        #expect(gm.shouldAllowVietnamese(for: lol, gameModeEnabled: true, isGameApp: true) == false)
+
+        // Press Enter -> chat opens -> Vietnamese on
+        gm.handleKeyCode(36)
+        #expect(gm.shouldAllowVietnamese(for: lol, gameModeEnabled: true, isGameApp: true) == true)
+
+        // Press Enter -> message sent -> Vietnamese off
+        gm.handleKeyCode(36)
+        #expect(gm.shouldAllowVietnamese(for: lol, gameModeEnabled: true, isGameApp: true) == false)
+
+        // Press Numpad Enter -> chat opens, Esc -> closes
+        gm.handleKeyCode(76)
+        #expect(gm.shouldAllowVietnamese(for: lol, gameModeEnabled: true, isGameApp: true) == true)
+        gm.handleKeyCode(53)
+        #expect(gm.shouldAllowVietnamese(for: lol, gameModeEnabled: true, isGameApp: true) == false)
+
+        // Switching to another app resets chat state
+        gm.handleKeyCode(36)
+        #expect(gm.shouldAllowVietnamese(for: "com.apple.Safari", gameModeEnabled: true, isGameApp: false) == true)
+        #expect(gm.shouldAllowVietnamese(for: lol, gameModeEnabled: true, isGameApp: true) == false)
+    }
 }

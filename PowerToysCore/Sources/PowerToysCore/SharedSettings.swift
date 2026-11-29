@@ -127,6 +127,8 @@ public final class SharedSettingsStore: @unchecked Sendable {
         static let macrosEnabled = "powertoys.macrosEnabled"
         static let macros = "powertoys.macros"
         static let excludedApps = "powertoys.excludedApps"
+        static let gameModeEnabled = "powertoys.gameModeEnabled"
+        static let gameApps = "powertoys.gameApps"
         static let reverseMouseScroll = "powertoys.reverseMouseScroll"
         static let smoothScrollingEnabled = "powertoys.smoothScrollingEnabled"
         static let mouseScrollSpeed = "powertoys.mouseScrollSpeed"
@@ -262,6 +264,40 @@ public final class SharedSettingsStore: @unchecked Sendable {
         return excludedApps.contains { $0.id == bundleIdentifier }
     }
 
+    // MARK: - Game Mode
+
+    public var gameModeEnabled: Bool {
+        get {
+            if defaults.object(forKey: Keys.gameModeEnabled) == nil { return true }
+            return defaults.bool(forKey: Keys.gameModeEnabled)
+        }
+        set {
+            defaults.set(newValue, forKey: Keys.gameModeEnabled)
+            postDarwinNotification()
+        }
+    }
+
+    public var gameApps: [ExcludedApp] {
+        get {
+            guard let data = defaults.data(forKey: Keys.gameApps),
+                  let decoded = try? JSONDecoder().decode([ExcludedApp].self, from: data) else {
+                return Self.defaultGameApps
+            }
+            return decoded
+        }
+        set {
+            if let data = try? JSONEncoder().encode(newValue) {
+                defaults.set(data, forKey: Keys.gameApps)
+                postDarwinNotification()
+            }
+        }
+    }
+
+    public func isGameApp(bundleIdentifier: String?) -> Bool {
+        guard let bundleIdentifier, !bundleIdentifier.isEmpty else { return false }
+        return gameApps.contains { $0.id == bundleIdentifier }
+    }
+
     // MARK: - Mouse Settings
 
     public var reverseMouseScroll: Bool {
@@ -329,9 +365,12 @@ public final class SharedSettingsStore: @unchecked Sendable {
         ExcludedApp(id: "com.microsoft.rdc.macos", name: "Windows App (Remote Desktop)"),
         ExcludedApp(id: "com.parallels.desktop.console", name: "Parallels Desktop"),
         ExcludedApp(id: "com.vmware.fusion", name: "VMware Fusion"),
-        ExcludedApp(id: "com.utmapp.UTM", name: "UTM"),
-        // Games
-        ExcludedApp(id: "com.riotgames.LeagueofLegends.LeagueClient", name: "League of Legends")
+        ExcludedApp(id: "com.utmapp.UTM", name: "UTM")
+    ]
+
+    public static let defaultGameApps: [ExcludedApp] = [
+        ExcludedApp(id: "com.riotgames.LeagueofLegends.LeagueClient", name: "League of Legends (Client)"),
+        ExcludedApp(id: "com.riotgames.LeagueofLegends.GameClient", name: "League of Legends (In-Game)")
     ]
 
     private func postDarwinNotification() {

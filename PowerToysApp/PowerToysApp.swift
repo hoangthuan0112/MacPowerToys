@@ -109,8 +109,8 @@ private struct MenuBarPopoverView: View {
                 )
             }
 
-            // Row 3: Chuột (3 compact tiles like Focus / Mirroring)
-            HStack(spacing: 10) {
+            // Row 3: Chuột & Game Mode (4 compact tiles)
+            HStack(spacing: 8) {
                 ControlCompactTile(
                     title: "Cuộn mượt",
                     systemImage: "computermouse.fill",
@@ -136,6 +136,15 @@ private struct MenuBarPopoverView: View {
                     isOn: appState.mouseButtonBackForward
                 ) {
                     appState.mouseButtonBackForward.toggle()
+                }
+
+                ControlCompactTile(
+                    title: "Game",
+                    systemImage: "gamecontroller.fill",
+                    activeColor: .pink,
+                    isOn: appState.gameModeEnabled
+                ) {
+                    appState.gameModeEnabled.toggle()
                 }
             }
 

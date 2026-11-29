@@ -6,6 +6,7 @@ enum SettingsSection: String, CaseIterable, Identifiable {
     case mouse
     case macros
     case excludedApps
+    case gameMode
 
     var id: String { rawValue }
 
@@ -15,6 +16,7 @@ enum SettingsSection: String, CaseIterable, Identifiable {
         case .mouse: return "Chuột"
         case .macros: return "Gõ tắt (Macro)"
         case .excludedApps: return "Loại trừ App"
+        case .gameMode: return "Game Mode"
         }
     }
 
@@ -24,6 +26,7 @@ enum SettingsSection: String, CaseIterable, Identifiable {
         case .mouse: return "computermouse.fill"
         case .macros: return "text.badge.plus"
         case .excludedApps: return "app.badge.checkmark"
+        case .gameMode: return "gamecontroller.fill"
         }
     }
 
@@ -33,6 +36,7 @@ enum SettingsSection: String, CaseIterable, Identifiable {
         case .mouse: return .orange
         case .macros: return .purple
         case .excludedApps: return .green
+        case .gameMode: return .pink
         }
     }
 }
@@ -68,6 +72,8 @@ struct SettingsView: View {
                     MacrosSettingsTab(appState: appState)
                 case .excludedApps:
                     ExcludedAppsTab(appState: appState)
+                case .gameMode:
+                    GameModeTab(appState: appState)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -139,6 +145,67 @@ private struct KeyboardSettingsTab: View {
     }
 }
 
+private struct GameModeTab: View {
+    @ObservedObject var appState: AppState
+    @State private var bundleID = ""
+    @State private var appName = ""
+
+    var body: some View {
+        Form {
+            Section {
+                Toggle("Bật Game Mode (tự bật Tiếng Việt khi nhấn Enter mở chat)", isOn: $appState.gameModeEnabled)
+                Text("Khi đang chơi các game bên dưới, bộ gõ tự tắt để phím skill (W, R, D, F...) hoạt động bình thường. Nhấn Enter để bật Tiếng Việt khi chat, và Enter hoặc Esc để tắt lại.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section("Thêm ứng dụng Game") {
+                TextField("Bundle ID (vd: com.riotgames.LeagueofLegends.GameClient)", text: $bundleID)
+                TextField("Tên game (tùy chọn)", text: $appName)
+                HStack {
+                    Button("Khôi phục mặc định") {
+                        appState.gameApps = SharedSettingsStore.defaultGameApps
+                    }
+                    Spacer()
+                    Button("Thêm") {
+                        let id = bundleID.trimmingCharacters(in: .whitespaces)
+                        guard !id.isEmpty, !appState.gameApps.contains(where: { $0.id == id }) else { return }
+                        let name = appName.trimmingCharacters(in: .whitespaces)
+                        appState.gameApps.append(ExcludedApp(id: id, name: name.isEmpty ? id : name))
+                        bundleID = ""
+                        appName = ""
+                    }
+                    .disabled(bundleID.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+            }
+
+            Section("Danh sách Game áp dụng") {
+                if appState.gameApps.isEmpty {
+                    Text("Chưa có game nào được thêm")
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(appState.gameApps) { app in
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(app.name).fontWeight(.medium)
+                                Text(app.id).font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Button(role: .destructive) {
+                                appState.gameApps.removeAll { $0.id == app.id }
+                            } label: {
+                                Image(systemName: "trash")
+                            }
+                            .buttonStyle(.borderless)
+                        }
+                    }
+                }
+            }
+        }
+        .formStyle(.grouped)
+    }
+}
+
 private struct CustomKeyField: View {
     let title: String
     @Binding var text: String
@@ -176,6 +243,67 @@ private struct MouseSettingsTab: View {
 
             Section("Nút phụ trên chuột") {
                 Toggle("Gán nút hông (Back / Forward) thành Cmd+[ và Cmd+]", isOn: $appState.mouseButtonBackForward)
+            }
+        }
+        .formStyle(.grouped)
+    }
+}
+
+private struct GameModeTab: View {
+    @ObservedObject var appState: AppState
+    @State private var bundleID = ""
+    @State private var appName = ""
+
+    var body: some View {
+        Form {
+            Section {
+                Toggle("Bật Game Mode (tự bật Tiếng Việt khi nhấn Enter mở chat)", isOn: $appState.gameModeEnabled)
+                Text("Khi đang chơi các game bên dưới, bộ gõ tự tắt để phím skill (W, R, D, F...) hoạt động bình thường. Nhấn Enter để bật Tiếng Việt khi chat, và Enter hoặc Esc để tắt lại.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section("Thêm ứng dụng Game") {
+                TextField("Bundle ID (vd: com.riotgames.LeagueofLegends.GameClient)", text: $bundleID)
+                TextField("Tên game (tùy chọn)", text: $appName)
+                HStack {
+                    Button("Khôi phục mặc định") {
+                        appState.gameApps = SharedSettingsStore.defaultGameApps
+                    }
+                    Spacer()
+                    Button("Thêm") {
+                        let id = bundleID.trimmingCharacters(in: .whitespaces)
+                        guard !id.isEmpty, !appState.gameApps.contains(where: { $0.id == id }) else { return }
+                        let name = appName.trimmingCharacters(in: .whitespaces)
+                        appState.gameApps.append(ExcludedApp(id: id, name: name.isEmpty ? id : name))
+                        bundleID = ""
+                        appName = ""
+                    }
+                    .disabled(bundleID.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+            }
+
+            Section("Danh sách Game áp dụng") {
+                if appState.gameApps.isEmpty {
+                    Text("Chưa có game nào được thêm")
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(appState.gameApps) { app in
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(app.name).fontWeight(.medium)
+                                Text(app.id).font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Button(role: .destructive) {
+                                appState.gameApps.removeAll { $0.id == app.id }
+                            } label: {
+                                Image(systemName: "trash")
+                            }
+                            .buttonStyle(.borderless)
+                        }
+                    }
+                }
             }
         }
         .formStyle(.grouped)
@@ -235,6 +363,67 @@ private struct MacrosSettingsTab: View {
     }
 }
 
+private struct GameModeTab: View {
+    @ObservedObject var appState: AppState
+    @State private var bundleID = ""
+    @State private var appName = ""
+
+    var body: some View {
+        Form {
+            Section {
+                Toggle("Bật Game Mode (tự bật Tiếng Việt khi nhấn Enter mở chat)", isOn: $appState.gameModeEnabled)
+                Text("Khi đang chơi các game bên dưới, bộ gõ tự tắt để phím skill (W, R, D, F...) hoạt động bình thường. Nhấn Enter để bật Tiếng Việt khi chat, và Enter hoặc Esc để tắt lại.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section("Thêm ứng dụng Game") {
+                TextField("Bundle ID (vd: com.riotgames.LeagueofLegends.GameClient)", text: $bundleID)
+                TextField("Tên game (tùy chọn)", text: $appName)
+                HStack {
+                    Button("Khôi phục mặc định") {
+                        appState.gameApps = SharedSettingsStore.defaultGameApps
+                    }
+                    Spacer()
+                    Button("Thêm") {
+                        let id = bundleID.trimmingCharacters(in: .whitespaces)
+                        guard !id.isEmpty, !appState.gameApps.contains(where: { $0.id == id }) else { return }
+                        let name = appName.trimmingCharacters(in: .whitespaces)
+                        appState.gameApps.append(ExcludedApp(id: id, name: name.isEmpty ? id : name))
+                        bundleID = ""
+                        appName = ""
+                    }
+                    .disabled(bundleID.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+            }
+
+            Section("Danh sách Game áp dụng") {
+                if appState.gameApps.isEmpty {
+                    Text("Chưa có game nào được thêm")
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(appState.gameApps) { app in
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(app.name).fontWeight(.medium)
+                                Text(app.id).font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Button(role: .destructive) {
+                                appState.gameApps.removeAll { $0.id == app.id }
+                            } label: {
+                                Image(systemName: "trash")
+                            }
+                            .buttonStyle(.borderless)
+                        }
+                    }
+                }
+            }
+        }
+        .formStyle(.grouped)
+    }
+}
+
 private struct ExcludedAppsTab: View {
     @ObservedObject var appState: AppState
     @State private var bundleID = ""
@@ -276,6 +465,67 @@ private struct ExcludedAppsTab: View {
                             Spacer()
                             Button(role: .destructive) {
                                 appState.excludedApps.removeAll { $0.id == app.id }
+                            } label: {
+                                Image(systemName: "trash")
+                            }
+                            .buttonStyle(.borderless)
+                        }
+                    }
+                }
+            }
+        }
+        .formStyle(.grouped)
+    }
+}
+
+private struct GameModeTab: View {
+    @ObservedObject var appState: AppState
+    @State private var bundleID = ""
+    @State private var appName = ""
+
+    var body: some View {
+        Form {
+            Section {
+                Toggle("Bật Game Mode (tự bật Tiếng Việt khi nhấn Enter mở chat)", isOn: $appState.gameModeEnabled)
+                Text("Khi đang chơi các game bên dưới, bộ gõ tự tắt để phím skill (W, R, D, F...) hoạt động bình thường. Nhấn Enter để bật Tiếng Việt khi chat, và Enter hoặc Esc để tắt lại.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section("Thêm ứng dụng Game") {
+                TextField("Bundle ID (vd: com.riotgames.LeagueofLegends.GameClient)", text: $bundleID)
+                TextField("Tên game (tùy chọn)", text: $appName)
+                HStack {
+                    Button("Khôi phục mặc định") {
+                        appState.gameApps = SharedSettingsStore.defaultGameApps
+                    }
+                    Spacer()
+                    Button("Thêm") {
+                        let id = bundleID.trimmingCharacters(in: .whitespaces)
+                        guard !id.isEmpty, !appState.gameApps.contains(where: { $0.id == id }) else { return }
+                        let name = appName.trimmingCharacters(in: .whitespaces)
+                        appState.gameApps.append(ExcludedApp(id: id, name: name.isEmpty ? id : name))
+                        bundleID = ""
+                        appName = ""
+                    }
+                    .disabled(bundleID.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+            }
+
+            Section("Danh sách Game áp dụng") {
+                if appState.gameApps.isEmpty {
+                    Text("Chưa có game nào được thêm")
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(appState.gameApps) { app in
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(app.name).fontWeight(.medium)
+                                Text(app.id).font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Button(role: .destructive) {
+                                appState.gameApps.removeAll { $0.id == app.id }
                             } label: {
                                 Image(systemName: "trash")
                             }

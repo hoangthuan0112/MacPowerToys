@@ -14,6 +14,7 @@ final class InputHookManager {
     private let engine = VietnameseEngine()
     private let settings: SharedSettingsStore
     private let smoothScroll = SmoothScrollAnimator(syntheticMarker: syntheticEventMarker)
+    private var gameMode = GameModeState()
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
 
@@ -199,7 +200,32 @@ final class InputHookManager {
         }
 
         let frontBundle = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
-        if settings.isAppExcluded(bundleIdentifier: frontBundle) {
+        let isGameApp = settings.isGameApp(bundleIdentifier: frontBundle)
+        let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
+
+        if settings.gameModeEnabled && isGameApp {
+            let allowBeforeKey = gameMode.shouldAllowVietnamese(
+                for: frontBundle,
+                gameModeEnabled: true,
+                isGameApp: true
+            )
+            if keyCode == 36 || keyCode == 76 || keyCode == 53 {
+                if allowBeforeKey && (keyCode == 36 || keyCode == 76) {
+                    let result = engine.processCharacter("\n")
+                    if result.didTransform {
+                        sendReplacement(backspaceCount: result.backspaceCount, text: String(result.replacementText.dropLast()))
+                    }
+                } else {
+                    engine.reset()
+                }
+                gameMode.handleKeyCode(keyCode)
+                return Unmanaged.passUnretained(event)
+            }
+            if !allowBeforeKey {
+                engine.reset()
+                return Unmanaged.passUnretained(event)
+            }
+        } else if settings.isAppExcluded(bundleIdentifier: frontBundle) {
             engine.reset()
             return Unmanaged.passUnretained(event)
         }
@@ -209,8 +235,6 @@ final class InputHookManager {
             engine.reset()
             return Unmanaged.passUnretained(event)
         }
-
-        let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
 
         if keyCode == 51 {
             engine.processBackspace()
