@@ -18,18 +18,12 @@ struct PowerToysApp: App {
                     Text(method.displayName).tag(method)
                 }
             }
-            .pickerStyle(.inline)
-            .labelsHidden()
-
-            Divider()
 
             Picker("Bảng mã", selection: $appState.characterEncoding) {
                 ForEach(CharacterEncoding.allCases, id: \.self) { encoding in
                     Text(encoding.displayName).tag(encoding)
                 }
             }
-            .pickerStyle(.inline)
-            .labelsHidden()
 
             Divider()
 
