@@ -66,10 +66,8 @@ struct SettingsView: View {
                     MouseSettingsTab(appState: appState)
                 case .macros:
                     MacrosSettingsTab(appState: appState)
-                        .padding(20)
                 case .excludedApps:
                     ExcludedAppsTab(appState: appState)
-                        .padding(20)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -190,43 +188,50 @@ private struct MacrosSettingsTab: View {
     @State private var newReplacement = ""
 
     var body: some View {
-        VStack(spacing: 12) {
-            HStack {
+        Form {
+            Section("Thêm từ gõ tắt") {
                 TextField("Từ viết tắt (vd: vn)", text: $newTrigger)
-                    .textFieldStyle(.roundedBorder)
                 TextField("Thay thế bằng (vd: Việt Nam)", text: $newReplacement)
-                    .textFieldStyle(.roundedBorder)
-                Button("Thêm") {
-                    let trigger = newTrigger.trimmingCharacters(in: .whitespaces)
-                    let replacement = newReplacement.trimmingCharacters(in: .whitespaces)
-                    guard !trigger.isEmpty, !replacement.isEmpty else { return }
-                    appState.macros.append(MacroEntry(trigger: trigger, replacement: replacement))
-                    newTrigger = ""
-                    newReplacement = ""
+                HStack {
+                    Spacer()
+                    Button("Thêm") {
+                        let trigger = newTrigger.trimmingCharacters(in: .whitespaces)
+                        let replacement = newReplacement.trimmingCharacters(in: .whitespaces)
+                        guard !trigger.isEmpty, !replacement.isEmpty else { return }
+                        appState.macros.append(MacroEntry(trigger: trigger, replacement: replacement))
+                        newTrigger = ""
+                        newReplacement = ""
+                    }
+                    .disabled(newTrigger.trimmingCharacters(in: .whitespaces).isEmpty || newReplacement.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
-                .disabled(newTrigger.trimmingCharacters(in: .whitespaces).isEmpty || newReplacement.trimmingCharacters(in: .whitespaces).isEmpty)
             }
 
-            List {
-                ForEach(appState.macros) { macro in
-                    HStack {
-                        Text(macro.trigger)
-                            .fontWeight(.semibold)
-                            .frame(width: 90, alignment: .leading)
-                        Image(systemName: "arrow.right")
-                            .foregroundStyle(.secondary)
-                        Text(macro.replacement)
-                        Spacer()
-                        Button(role: .destructive) {
-                            appState.macros.removeAll { $0.id == macro.id }
-                        } label: {
-                            Image(systemName: "trash")
+            Section("Danh sách gõ tắt") {
+                if appState.macros.isEmpty {
+                    Text("Chưa có từ gõ tắt nào")
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(appState.macros) { macro in
+                        HStack {
+                            Text(macro.trigger)
+                                .fontWeight(.semibold)
+                                .frame(width: 90, alignment: .leading)
+                            Image(systemName: "arrow.right")
+                                .foregroundStyle(.secondary)
+                            Text(macro.replacement)
+                            Spacer()
+                            Button(role: .destructive) {
+                                appState.macros.removeAll { $0.id == macro.id }
+                            } label: {
+                                Image(systemName: "trash")
+                            }
+                            .buttonStyle(.borderless)
                         }
-                        .buttonStyle(.borderless)
                     }
                 }
             }
         }
+        .formStyle(.grouped)
     }
 }
 
@@ -236,41 +241,47 @@ private struct ExcludedAppsTab: View {
     @State private var appName = ""
 
     var body: some View {
-        VStack(spacing: 12) {
-            HStack {
+        Form {
+            Section("Thêm ứng dụng loại trừ") {
                 TextField("Bundle ID (vd: com.microsoft.VSCode)", text: $bundleID)
-                    .textFieldStyle(.roundedBorder)
-                TextField("Tên app", text: $appName)
-                    .textFieldStyle(.roundedBorder)
-                    .frame(width: 120)
-                Button("Thêm") {
-                    let id = bundleID.trimmingCharacters(in: .whitespaces)
-                    guard !id.isEmpty, !appState.excludedApps.contains(where: { $0.id == id }) else { return }
-                    let name = appName.trimmingCharacters(in: .whitespaces)
-                    appState.excludedApps.append(ExcludedApp(id: id, name: name.isEmpty ? id : name))
-                    bundleID = ""
-                    appName = ""
+                TextField("Tên hiển thị (tùy chọn)", text: $appName)
+                HStack {
+                    Spacer()
+                    Button("Thêm") {
+                        let id = bundleID.trimmingCharacters(in: .whitespaces)
+                        guard !id.isEmpty, !appState.excludedApps.contains(where: { $0.id == id }) else { return }
+                        let name = appName.trimmingCharacters(in: .whitespaces)
+                        appState.excludedApps.append(ExcludedApp(id: id, name: name.isEmpty ? id : name))
+                        bundleID = ""
+                        appName = ""
+                    }
+                    .disabled(bundleID.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
-                .disabled(bundleID.trimmingCharacters(in: .whitespaces).isEmpty)
             }
 
-            List {
-                ForEach(appState.excludedApps) { app in
-                    HStack {
-                        VStack(alignment: .leading) {
-                            Text(app.name).fontWeight(.medium)
-                            Text(app.id).font(.caption).foregroundStyle(.secondary)
+            Section("Ứng dụng đang loại trừ") {
+                if appState.excludedApps.isEmpty {
+                    Text("Chưa có ứng dụng nào bị loại trừ")
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(appState.excludedApps) { app in
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(app.name).fontWeight(.medium)
+                                Text(app.id).font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Button(role: .destructive) {
+                                appState.excludedApps.removeAll { $0.id == app.id }
+                            } label: {
+                                Image(systemName: "trash")
+                            }
+                            .buttonStyle(.borderless)
                         }
-                        Spacer()
-                        Button(role: .destructive) {
-                            appState.excludedApps.removeAll { $0.id == app.id }
-                        } label: {
-                            Image(systemName: "trash")
-                        }
-                        .buttonStyle(.borderless)
                     }
                 }
             }
         }
+        .formStyle(.grouped)
     }
 }
