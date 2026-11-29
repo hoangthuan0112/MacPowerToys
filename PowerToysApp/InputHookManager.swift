@@ -255,7 +255,7 @@ final class InputHookManager {
             if gameMode.isChatting {
                 gameMode.reset()
             }
-            if isExcludedApp {
+            if isExcludedApp || frontBundle == "com.apple.Spotlight" || isFocusInsideSpotlight() {
                 engine.reset()
                 return Unmanaged.passUnretained(event)
             } else if settings.excludeIntegratedTerminals,
@@ -305,7 +305,8 @@ final class InputHookManager {
 
         let extraBackspaces = browserAutocompleteExtraBackspace(
             backspaceCount: result.backspaceCount,
-            bundleIdentifier: frontBundle
+            bundleIdentifier: frontBundle,
+            targetPID: targetPID
         )
         sendReplacement(backspaceCount: result.backspaceCount + extraBackspaces, text: result.replacementText)
         return nil
@@ -352,6 +353,22 @@ final class InputHookManager {
         }
 
         return false
+    }
+
+    private func isFocusInsideSpotlight() -> Bool {
+        let systemWide = AXUIElementCreateSystemWide()
+        var focusedRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(systemWide, kAXFocusedUIElementAttribute as CFString, &focusedRef) == .success,
+              let focusedRef,
+              CFGetTypeID(focusedRef) == AXUIElementGetTypeID() else {
+            return false
+        }
+        let focused = unsafeBitCast(focusedRef, to: AXUIElement.self)
+        var focusedPID: pid_t = 0
+        guard AXUIElementGetPid(focused, &focusedPID) == .success, focusedPID > 0 else {
+            return false
+        }
+        return NSRunningApplication(processIdentifier: focusedPID)?.bundleIdentifier == "com.apple.Spotlight"
     }
 
     private func isIDEWithIntegratedTerminal(bundleIdentifier: String?) -> Bool {
@@ -462,11 +479,20 @@ final class InputHookManager {
 
     /// On browser address bars (Chrome/Safari/Arc/Edge) with inline autocomplete,
     /// the highlighted suggestion consumes the first Backspace before deleting the typed character.
-    private func browserAutocompleteExtraBackspace(backspaceCount: Int, bundleIdentifier: String?) -> Int {
+    private func browserAutocompleteExtraBackspace(
+        backspaceCount: Int,
+        bundleIdentifier: String?,
+        targetPID: pid_t
+    ) -> Int {
         guard backspaceCount > 0,
               let bundleIdentifier,
-              Self.browserBundleIDs.contains(bundleIdentifier),
-              let pid = NSWorkspace.shared.frontmostApplication?.processIdentifier else {
+              Self.browserBundleIDs.contains(bundleIdentifier) else {
+            return 0
+        }
+        let pid = targetPID > 0
+            ? targetPID
+            : (NSWorkspace.shared.frontmostApplication?.processIdentifier ?? 0)
+        guard pid > 0 else {
             return 0
         }
 
