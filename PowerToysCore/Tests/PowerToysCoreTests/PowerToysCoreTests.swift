@@ -244,4 +244,41 @@ struct PowerToysCoreTests {
             tone: .dot
         ) == true)
     }
+
+    @Test("Backspace syncs rawChars and restores word history across word boundary")
+    func backspaceAndWordHistory() {
+        let engine = VietnameseEngine(inputMethod: .telex)
+
+        // Helper to simulate typing + backspace ('<')
+        func simulate(_ seq: String) -> String {
+            engine.reset()
+            var out = ""
+            for ch in seq {
+                if ch == "<" {
+                    engine.processBackspace()
+                    if !out.isEmpty { out.removeLast() }
+                    continue
+                }
+                let res = engine.processCharacter(ch)
+                if !res.didTransform {
+                    out.append(ch)
+                } else {
+                    if res.backspaceCount > 0 {
+                        out.removeLast(min(res.backspaceCount, out.count))
+                    }
+                    out.append(res.replacementText)
+                }
+            }
+            return out
+        }
+
+        // Backspace across space -> edit tone of previous word
+        #expect(simulate("tieesng <f ") == "tiềng ")
+        // Multiple spaces then backspace back into word
+        #expect(simulate("toan  <<s ") == "toán ")
+        // Backspace inside accented word then continue typing
+        #expect(simulate("tieens<t ") == "tiết ")
+        // Backspace then type invalid coda letter -> rawChars stays in sync
+        #expect(simulate("toans<l ") == "toasl ")
+    }
 }

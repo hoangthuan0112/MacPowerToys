@@ -277,7 +277,11 @@ final class InputHookManager {
             return Unmanaged.passUnretained(event)
         }
 
-        sendReplacement(backspaceCount: result.backspaceCount, text: result.replacementText)
+        let extraBackspaces = browserAutocompleteExtraBackspace(
+            backspaceCount: result.backspaceCount,
+            bundleIdentifier: frontBundle
+        )
+        sendReplacement(backspaceCount: result.backspaceCount + extraBackspaces, text: result.replacementText)
         return nil
     }
 
@@ -354,6 +358,55 @@ final class InputHookManager {
         return false
     }
 
+    private static let browserBundleIDs: Set<String> = [
+        "com.google.Chrome",
+        "com.apple.Safari",
+        "company.thebrowser.Browser",
+        "com.microsoft.edgemac",
+        "org.mozilla.firefox",
+        "com.brave.Browser",
+        "com.operasoftware.Opera"
+    ]
+
+    /// On browser address bars (Chrome/Safari/Arc/Edge) with inline autocomplete,
+    /// the highlighted suggestion consumes the first Backspace before deleting the typed character.
+    private func browserAutocompleteExtraBackspace(backspaceCount: Int, bundleIdentifier: String?) -> Int {
+        guard backspaceCount > 0,
+              let bundleIdentifier,
+              Self.browserBundleIDs.contains(bundleIdentifier),
+              let pid = NSWorkspace.shared.frontmostApplication?.processIdentifier else {
+            return 0
+        }
+
+        let appElement = AXUIElementCreateApplication(pid)
+        var focusedRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(appElement, kAXFocusedUIElementAttribute as CFString, &focusedRef) == .success,
+              let focusedRef else {
+            return 0
+        }
+        let focused = focusedRef as! AXUIElement
+
+        var roleRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(focused, kAXRoleAttribute as CFString, &roleRef) == .success,
+              let role = roleRef as? String,
+              role == (kAXTextFieldRole as String) || role == (kAXComboBoxRole as String) else {
+            return 0
+        }
+
+        var rangeRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(focused, kAXSelectedTextRangeAttribute as CFString, &rangeRef) == .success,
+              let rangeRef,
+              CFGetTypeID(rangeRef) == AXValueGetTypeID() else {
+            return 0
+        }
+
+        var cfRange = CFRange(location: 0, length: 0)
+        if AXValueGetValue(rangeRef as! AXValue, .cfRange, &cfRange), cfRange.length > 0 {
+            return 1
+        }
+        return 0
+    }
+
     private func sendReplacement(backspaceCount: Int, text: String) {
         let source = CGEventSource(stateID: .hidSystemState)
 
@@ -367,17 +420,22 @@ final class InputHookManager {
             }
         }
 
-        for scalar in text.unicodeScalars {
-            var utf16 = Array(String(scalar).utf16)
+        // Batch UTF-16 code units (up to 16 per CGEvent) to prevent event reordering in Electron/browsers
+        let utf16 = Array(text.utf16)
+        var offset = 0
+        while offset < utf16.count {
+            let end = min(offset + 16, utf16.count)
+            var chunk = Array(utf16[offset..<end])
             if let down = CGEvent(keyboardEventSource: source, virtualKey: 0, keyDown: true),
                let up = CGEvent(keyboardEventSource: source, virtualKey: 0, keyDown: false) {
                 down.setIntegerValueField(.eventSourceUserData, value: Self.syntheticEventMarker)
                 up.setIntegerValueField(.eventSourceUserData, value: Self.syntheticEventMarker)
-                down.keyboardSetUnicodeString(stringLength: utf16.count, unicodeString: &utf16)
-                up.keyboardSetUnicodeString(stringLength: utf16.count, unicodeString: &utf16)
+                down.keyboardSetUnicodeString(stringLength: chunk.count, unicodeString: &chunk)
+                up.keyboardSetUnicodeString(stringLength: chunk.count, unicodeString: &chunk)
                 down.post(tap: .cgSessionEventTap)
                 up.post(tap: .cgSessionEventTap)
             }
+            offset = end
         }
     }
 }

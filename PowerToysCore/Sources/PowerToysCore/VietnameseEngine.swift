@@ -20,6 +20,19 @@ public final class VietnameseEngine: @unchecked Sendable {
         var isUppercase: Bool
         var modifier: VowelModifier = .none
         var isDStroke: Bool = false
+        var modifierTrigger: Character?
+        var dStrokeTrigger: Character?
+    }
+
+    private struct WordSnapshot {
+        var units: [CharUnit]
+        var rawChars: [Character]
+        var isNonVietnamese: Bool
+        var currentTone: Tone
+        var displayedWord: String
+        var lastToneTrigger: Character?
+        var lastModifierUndoKey: Character?
+        var trailingBoundaries: Int
     }
 
     public var inputMethod: InputMethod
@@ -36,6 +49,7 @@ public final class VietnameseEngine: @unchecked Sendable {
     private var displayedWord: String = ""
     private var lastToneTrigger: Character?
     private var lastModifierUndoKey: Character?
+    private var history: [WordSnapshot] = []
 
     public init(
         inputMethod: InputMethod = .telex,
@@ -54,6 +68,11 @@ public final class VietnameseEngine: @unchecked Sendable {
     }
 
     public func reset() {
+        clearCurrentWord()
+        history.removeAll()
+    }
+
+    private func clearCurrentWord() {
         units.removeAll()
         rawChars.removeAll()
         isNonVietnamese = false
@@ -63,28 +82,89 @@ public final class VietnameseEngine: @unchecked Sendable {
         lastModifierUndoKey = nil
     }
 
-    public func processBackspace() {
-        if !rawChars.isEmpty {
-            rawChars.removeLast()
+    private func pushHistoryOnBoundary() {
+        if !units.isEmpty || !rawChars.isEmpty {
+            let snap = WordSnapshot(
+                units: units,
+                rawChars: rawChars,
+                isNonVietnamese: isNonVietnamese,
+                currentTone: currentTone,
+                displayedWord: displayedWord,
+                lastToneTrigger: lastToneTrigger,
+                lastModifierUndoKey: lastModifierUndoKey,
+                trailingBoundaries: 1
+            )
+            history.append(snap)
+            if history.count > 5 {
+                history.removeFirst(history.count - 5)
+            }
+        } else if !history.isEmpty {
+            history[history.count - 1].trailingBoundaries += 1
         }
+        clearCurrentWord()
+    }
+
+    private func rebuildRawCharsFromState() {
+        var rebuilt: [Character] = []
+        for unit in units {
+            let baseChar: Character = unit.isUppercase
+                ? Character(String(unit.base).uppercased())
+                : unit.base
+            rebuilt.append(baseChar)
+            if unit.isDStroke, let trigger = unit.dStrokeTrigger {
+                rebuilt.append(trigger)
+            }
+            if unit.modifier != .none, let trigger = unit.modifierTrigger {
+                rebuilt.append(trigger)
+            }
+        }
+        if currentTone != .none, let toneTrigger = lastToneTrigger {
+            rebuilt.append(toneTrigger)
+        }
+        rawChars = rebuilt
+    }
+
+    public func processBackspace() {
+        // If current word is empty, step back through trailing boundaries into previous word
+        if units.isEmpty && rawChars.isEmpty {
+            guard !history.isEmpty else { return }
+            history[history.count - 1].trailingBoundaries -= 1
+            if history[history.count - 1].trailingBoundaries <= 0 {
+                let snap = history.removeLast()
+                units = snap.units
+                rawChars = snap.rawChars
+                isNonVietnamese = snap.isNonVietnamese
+                currentTone = snap.currentTone
+                displayedWord = snap.displayedWord
+                lastToneTrigger = snap.lastToneTrigger
+                lastModifierUndoKey = snap.lastModifierUndoKey
+            }
+            return
+        }
+
         if isNonVietnamese {
+            if !rawChars.isEmpty {
+                rawChars.removeLast()
+            }
             if rawChars.isEmpty {
-                reset()
+                clearCurrentWord()
             } else {
                 displayedWord = String(rawChars)
             }
             return
         }
+
         guard !units.isEmpty else {
-            reset()
+            clearCurrentWord()
             return
         }
         units.removeLast()
-        lastToneTrigger = nil
         lastModifierUndoKey = nil
         if vowelIndices().isEmpty {
             currentTone = .none
+            lastToneTrigger = nil
         }
+        rebuildRawCharsFromState()
         displayedWord = renderWord()
     }
 
@@ -127,7 +207,11 @@ public final class VietnameseEngine: @unchecked Sendable {
         // Word boundary (space, punctuation, enter, tab, etc.)
         if isWordBoundary(ch) {
             let macroResult = tryExpandMacro(boundary: ch)
-            reset()
+            if macroResult.didTransform {
+                reset()
+            } else {
+                pushHistoryOnBoundary()
+            }
             return macroResult
         }
 
@@ -461,10 +545,12 @@ public final class VietnameseEngine: @unchecked Sendable {
                 let previous = displayedWord
                 if units[idx].isDStroke {
                     units[idx].isDStroke = false
+                    units[idx].dStrokeTrigger = nil
                     units.append(CharUnit(base: "d", isUppercase: rawChar.isUppercase))
                     lastModifierUndoKey = "d"
                 } else if lastModifierUndoKey != "d" {
                     units[idx].isDStroke = true
+                    units[idx].dStrokeTrigger = lowerChar
                 } else {
                     return nil
                 }
@@ -480,6 +566,7 @@ public final class VietnameseEngine: @unchecked Sendable {
                 let previous = displayedWord
                 if units[idx].modifier == .circumflex {
                     units[idx].modifier = .none
+                    units[idx].modifierTrigger = nil
                     units.append(CharUnit(base: lowerChar, isUppercase: rawChar.isUppercase))
                     lastModifierUndoKey = lowerChar
                     let next = renderWord()
@@ -487,6 +574,7 @@ public final class VietnameseEngine: @unchecked Sendable {
                     return diffResult(from: previous, to: next)
                 } else if units[idx].modifier == .none && lastModifierUndoKey != lowerChar {
                     units[idx].modifier = .circumflex
+                    units[idx].modifierTrigger = lowerChar
                     let next = renderWord()
                     displayedWord = next
                     return diffResult(from: previous, to: next)
@@ -509,6 +597,7 @@ public final class VietnameseEngine: @unchecked Sendable {
                 let previous = displayedWord
                 for i in units.indices where units[i].modifier == .breve || units[i].modifier == .horn {
                     units[i].modifier = .none
+                    units[i].modifierTrigger = nil
                 }
                 units.append(CharUnit(base: "w", isUppercase: rawChar.isUppercase))
                 lastModifierUndoKey = "w"
@@ -605,7 +694,7 @@ public final class VietnameseEngine: @unchecked Sendable {
 
     private func applyHornOrBreve() -> Bool {
         // Check for "uo" sequence -> apply horn appropriately
-        if applyUoHorn() {
+        if applyUoHorn(triggerKey: "w") {
             return true
         }
         // Check for "ua" sequence (not after 'q') -> "ưa" (e.g. chuaw -> chưa, cuawr -> cửa)
@@ -615,6 +704,7 @@ public final class VietnameseEngine: @unchecked Sendable {
                     let isQuOnset = (i == 1 && units[0].base == "q")
                     if !isQuOnset {
                         units[i].modifier = .horn
+                        units[i].modifierTrigger = "w"
                         return true
                     }
                 }
@@ -625,9 +715,11 @@ public final class VietnameseEngine: @unchecked Sendable {
             switch units[idx].base {
             case "a":
                 units[idx].modifier = .breve
+                units[idx].modifierTrigger = "w"
                 return true
             case "o", "u":
                 units[idx].modifier = .horn
+                units[idx].modifierTrigger = "w"
                 return true
             default:
                 return false
@@ -637,28 +729,31 @@ public final class VietnameseEngine: @unchecked Sendable {
     }
 
     private func applyHornOnly() -> Bool {
-        if applyUoHorn() {
+        if applyUoHorn(triggerKey: "7") {
             return true
         }
         if let idx = units.lastIndex(where: { $0.base == "o" || $0.base == "u" }) {
             if units[idx].modifier == .horn {
                 units[idx].modifier = .none
+                units[idx].modifierTrigger = nil
                 units.append(CharUnit(base: "7", isUppercase: false))
             } else {
                 units[idx].modifier = .horn
+                units[idx].modifierTrigger = "7"
             }
             return true
         }
         return false
     }
 
-    private func applyUoHorn() -> Bool {
+    private func applyUoHorn(triggerKey: Character = "w") -> Bool {
         guard units.count >= 2 else { return false }
         for i in 0..<(units.count - 1) {
             if units[i].base == "u" && units[i + 1].base == "o" && units[i + 1].modifier == .none {
                 let hasCoda = (i + 2) < units.count
                 units[i].modifier = hasCoda ? .horn : .none
                 units[i + 1].modifier = .horn
+                units[i + 1].modifierTrigger = triggerKey
                 return true
             }
         }
