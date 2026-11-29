@@ -58,31 +58,19 @@ private struct MenuBarPopoverView: View {
 
                 Divider()
 
-                HStack {
-                    Text("Kiểu gõ")
-                        .font(.system(size: 12.5))
-                    Spacer()
-                    Picker("", selection: $appState.inputMethod) {
-                        ForEach(InputMethod.allCases, id: \.self) { method in
-                            Text(method.displayName).tag(method)
-                        }
-                    }
-                    .labelsHidden()
-                    .frame(maxWidth: 165)
-                }
+                PopoverPickerRow(
+                    title: "Kiểu gõ",
+                    selection: $appState.inputMethod,
+                    options: InputMethod.allCases,
+                    label: \.displayName
+                )
 
-                HStack {
-                    Text("Bảng mã")
-                        .font(.system(size: 12.5))
-                    Spacer()
-                    Picker("", selection: $appState.characterEncoding) {
-                        ForEach(CharacterEncoding.allCases, id: \.self) { encoding in
-                            Text(encoding.displayName).tag(encoding)
-                        }
-                    }
-                    .labelsHidden()
-                    .frame(maxWidth: 165)
-                }
+                PopoverPickerRow(
+                    title: "Bảng mã",
+                    selection: $appState.characterEncoding,
+                    options: CharacterEncoding.allCases,
+                    label: \.displayName
+                )
 
                 Divider()
 
@@ -179,6 +167,46 @@ private struct PopoverToggleRow: View {
                 .labelsHidden()
                 .toggleStyle(.switch)
                 .controlSize(.small)
+        }
+    }
+}
+
+private struct PopoverPickerRow<Option: Hashable>: View {
+    let title: String
+    @Binding var selection: Option
+    let options: [Option]
+    let label: KeyPath<Option, String>
+
+    var body: some View {
+        HStack {
+            Text(title)
+                .font(.system(size: 12.5))
+            Spacer()
+            Menu {
+                ForEach(options, id: \.self) { option in
+                    Button {
+                        selection = option
+                    } label: {
+                        HStack {
+                            Text(option[keyPath: label])
+                            if option == selection {
+                                Image(systemName: "checkmark")
+                            }
+                        }
+                    }
+                }
+            } label: {
+                HStack(spacing: 4) {
+                    Text(selection[keyPath: label])
+                        .font(.system(size: 12.5))
+                        .foregroundStyle(.secondary)
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.system(size: 9.5, weight: .semibold))
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .menuStyle(.borderlessButton)
+            .fixedSize()
         }
     }
 }
