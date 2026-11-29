@@ -251,6 +251,10 @@ private struct ExcludedAppsTab: View {
 
     var body: some View {
         Form {
+            Section {
+                Toggle("Tự tắt Tiếng Việt trong Terminal tích hợp (VS Code, Cursor, Xcode...)", isOn: $appState.excludeIntegratedTerminals)
+            }
+
             Section("Thêm ứng dụng loại trừ") {
                 TextField("Bundle ID (vd: com.microsoft.VSCode)", text: $bundleID)
                 TextField("Tên hiển thị (tùy chọn)", text: $appName)

@@ -62,6 +62,12 @@ final class AppState: ObservableObject {
             settings.excludedApps = excludedApps
         }
     }
+    @Published var excludeIntegratedTerminals: Bool {
+        didSet {
+            guard !isReloading else { return }
+            settings.excludeIntegratedTerminals = excludeIntegratedTerminals
+        }
+    }
     @Published var gameModeEnabled: Bool {
         didSet {
             guard !isReloading else { return }
@@ -119,6 +125,7 @@ final class AppState: ObservableObject {
         self.macrosEnabled = settings.macrosEnabled
         self.macros = settings.macros
         self.excludedApps = settings.excludedApps
+        self.excludeIntegratedTerminals = settings.excludeIntegratedTerminals
         self.gameModeEnabled = settings.gameModeEnabled
         self.gameApps = settings.gameApps
         self.reverseMouseScroll = settings.reverseMouseScroll
@@ -165,6 +172,7 @@ final class AppState: ObservableObject {
         macrosEnabled = settings.macrosEnabled
         macros = settings.macros
         excludedApps = settings.excludedApps
+        excludeIntegratedTerminals = settings.excludeIntegratedTerminals
         gameModeEnabled = settings.gameModeEnabled
         gameApps = settings.gameApps
         reverseMouseScroll = settings.reverseMouseScroll

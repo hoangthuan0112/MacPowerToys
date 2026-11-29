@@ -127,6 +127,7 @@ public final class SharedSettingsStore: @unchecked Sendable {
         static let macrosEnabled = "powertoys.macrosEnabled"
         static let macros = "powertoys.macros"
         static let excludedApps = "powertoys.excludedApps"
+        static let excludeIntegratedTerminals = "powertoys.excludeIntegratedTerminals"
         static let gameModeEnabled = "powertoys.gameModeEnabled"
         static let gameApps = "powertoys.gameApps"
         static let reverseMouseScroll = "powertoys.reverseMouseScroll"
@@ -262,6 +263,17 @@ public final class SharedSettingsStore: @unchecked Sendable {
     public func isAppExcluded(bundleIdentifier: String?) -> Bool {
         guard let bundleIdentifier, !bundleIdentifier.isEmpty else { return false }
         return excludedApps.contains { $0.id == bundleIdentifier }
+    }
+
+    public var excludeIntegratedTerminals: Bool {
+        get {
+            if defaults.object(forKey: Keys.excludeIntegratedTerminals) == nil { return true }
+            return defaults.bool(forKey: Keys.excludeIntegratedTerminals)
+        }
+        set {
+            defaults.set(newValue, forKey: Keys.excludeIntegratedTerminals)
+            postDarwinNotification()
+        }
     }
 
     // MARK: - Game Mode

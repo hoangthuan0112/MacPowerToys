@@ -17,6 +17,8 @@ final class InputHookManager {
     private var gameMode = GameModeState()
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
+    private var cachedTerminalCheckTime: CFAbsoluteTime = 0
+    private var cachedIsIntegratedTerminal: Bool = false
 
     init(settings: SharedSettingsStore = .shared) {
         self.settings = settings
@@ -232,6 +234,11 @@ final class InputHookManager {
         } else if settings.isAppExcluded(bundleIdentifier: frontBundle) {
             engine.reset()
             return Unmanaged.passUnretained(event)
+        } else if settings.excludeIntegratedTerminals,
+                  let pid = NSWorkspace.shared.frontmostApplication?.processIdentifier,
+                  isFocusInsideIntegratedTerminal(pid: pid) {
+            engine.reset()
+            return Unmanaged.passUnretained(event)
         }
 
         let flags = event.flags
@@ -280,6 +287,71 @@ final class InputHookManager {
         event.keyboardGetUnicodeString(maxStringLength: 8, actualStringLength: &length, unicodeString: &buffer)
         guard length > 0 else { return nil }
         return String(utf16CodeUnits: buffer, count: length)
+    }
+
+    private func isFocusInsideIntegratedTerminal(pid: pid_t) -> Bool {
+        let now = CFAbsoluteTimeGetCurrent()
+        if now - cachedTerminalCheckTime < 0.15 {
+            return cachedIsIntegratedTerminal
+        }
+        cachedTerminalCheckTime = now
+
+        let appElement = AXUIElementCreateApplication(pid)
+        var focusedRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(appElement, kAXFocusedUIElementAttribute as CFString, &focusedRef) == .success,
+              let focusedRef else {
+            cachedIsIntegratedTerminal = false
+            return false
+        }
+
+        var current: AXUIElement? = (focusedRef as! AXUIElement)
+        for _ in 0..<5 {
+            guard let element = current else { break }
+            if elementMatchesTerminal(element) {
+                cachedIsIntegratedTerminal = true
+                return true
+            }
+            var parentRef: CFTypeRef?
+            if AXUIElementCopyAttributeValue(element, kAXParentAttribute as CFString, &parentRef) == .success,
+               let parentRef {
+                current = (parentRef as! AXUIElement)
+            } else {
+                current = nil
+            }
+        }
+
+        cachedIsIntegratedTerminal = false
+        return false
+    }
+
+    private func elementMatchesTerminal(_ element: AXUIElement) -> Bool {
+        let attributes = [
+            kAXDescriptionAttribute,
+            kAXTitleAttribute,
+            kAXRoleDescriptionAttribute,
+            kAXIdentifierAttribute,
+            "AXDOMClassList"
+        ]
+        for attr in attributes {
+            var valueRef: CFTypeRef?
+            guard AXUIElementCopyAttributeValue(element, attr as CFString, &valueRef) == .success,
+                  let valueRef else { continue }
+
+            if let str = valueRef as? String {
+                let lower = str.lowercased()
+                if lower.contains("xterm") || lower.contains("terminal") {
+                    return true
+                }
+            } else if let list = valueRef as? [String] {
+                for item in list {
+                    let lower = item.lowercased()
+                    if lower.contains("xterm") || lower.contains("terminal") {
+                        return true
+                    }
+                }
+            }
+        }
+        return false
     }
 
     private func sendReplacement(backspaceCount: Int, text: String) {
