@@ -208,6 +208,30 @@ private struct MenuBarPopoverView: View {
         }
         .padding(14)
         .frame(width: 344)
+        .presentationBackground(.clear)
+        .background(TransparentPopoverWindowModifier())
+    }
+}
+
+private struct TransparentPopoverWindowModifier: NSViewRepresentable {
+    func makeNSView(context: Context) -> NSView {
+        let view = NSView()
+        DispatchQueue.main.async {
+            if let window = view.window {
+                window.isOpaque = false
+                window.backgroundColor = .clear
+            }
+        }
+        return view
+    }
+
+    func updateNSView(_ nsView: NSView, context: Context) {
+        DispatchQueue.main.async {
+            if let window = nsView.window {
+                window.isOpaque = false
+                window.backgroundColor = .clear
+            }
+        }
     }
 }
 
