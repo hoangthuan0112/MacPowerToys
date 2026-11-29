@@ -145,22 +145,6 @@ private struct MenuBarPopoverView: View {
                     tint: .orange,
                     isOn: $appState.mouseButtonBackForward
                 )
-
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack {
-                        Text("Tốc độ cuộn")
-                            .font(.system(size: 12))
-                            .foregroundStyle(.secondary)
-                        Spacer()
-                        Text(String(format: "%.2fx", appState.mouseScrollSpeed))
-                            .font(.system(size: 12, design: .monospaced))
-                            .foregroundStyle(.secondary)
-                    }
-                    Slider(value: $appState.mouseScrollSpeed, in: 0.25...3.0, step: 0.25)
-                        .controlSize(.small)
-                }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 6)
             }
             .padding(.bottom, 4)
 
