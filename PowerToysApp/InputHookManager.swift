@@ -19,6 +19,7 @@ final class InputHookManager {
     private var runLoopSource: CFRunLoopSource?
     private var cachedTerminalCheckTime: CFAbsoluteTime = 0
     private var cachedIsIntegratedTerminal: Bool = false
+    private var enabledManualAXPids: Set<pid_t> = []
 
     init(settings: SharedSettingsStore = .shared) {
         self.settings = settings
@@ -301,6 +302,13 @@ final class InputHookManager {
         cachedTerminalCheckTime = now
 
         let appElement = AXUIElementCreateApplication(pid)
+        if !enabledManualAXPids.contains(pid) {
+            enabledManualAXPids.insert(pid)
+            // Electron/Chromium apps (VS Code, Cursor, Antigravity) only expose xterm.js AX tree
+            // when AXManualAccessibility is enabled.
+            AXUIElementSetAttributeValue(appElement, "AXManualAccessibility" as CFString, kCFBooleanTrue)
+        }
+
         var focusedRef: CFTypeRef?
         guard AXUIElementCopyAttributeValue(appElement, kAXFocusedUIElementAttribute as CFString, &focusedRef) == .success,
               let focusedRef else {
@@ -309,7 +317,7 @@ final class InputHookManager {
         }
 
         var current: AXUIElement? = (focusedRef as! AXUIElement)
-        for _ in 0..<5 {
+        for _ in 0..<12 {
             guard let element = current else { break }
             if elementMatchesTerminal(element) {
                 cachedIsIntegratedTerminal = true
@@ -329,12 +337,21 @@ final class InputHookManager {
     }
 
     private func elementMatchesTerminal(_ element: AXUIElement) -> Bool {
+        // Ignore top-level window/app titles so editing a file named "terminal.swift" doesn't trigger
+        var roleRef: CFTypeRef?
+        if AXUIElementCopyAttributeValue(element, kAXRoleAttribute as CFString, &roleRef) == .success,
+           let role = roleRef as? String,
+           role == (kAXWindowRole as String) || role == (kAXApplicationRole as String) {
+            return false
+        }
+
         let attributes = [
             kAXDescriptionAttribute,
             kAXTitleAttribute,
             kAXRoleDescriptionAttribute,
             kAXIdentifierAttribute,
-            "AXDOMClassList"
+            "AXDOMClassList",
+            "AXDOMIdentifier"
         ]
         for attr in attributes {
             var valueRef: CFTypeRef?
