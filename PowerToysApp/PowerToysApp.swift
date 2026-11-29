@@ -30,83 +30,71 @@ private struct MenuBarPopoverView: View {
     let openSettings: () -> Void
 
     var body: some View {
-        VStack(spacing: 10) {
-            if !appState.hasAccessibilityPermission {
-                Button {
-                    appState.refreshAccessibilityAndHook(prompt: true)
-                } label: {
-                    HStack(spacing: 8) {
-                        Image(systemName: "exclamationmark.triangle.fill")
-                            .foregroundStyle(.orange)
-                        Text("Cần cấp quyền Trợ năng (Accessibility)")
-                            .font(.system(size: 12, weight: .medium))
-                        Spacer()
-                        Text("Cấp quyền")
-                            .font(.system(size: 11, weight: .semibold))
-                            .foregroundStyle(.orange)
+        VStack(spacing: 0) {
+            Form {
+                if !appState.hasAccessibilityPermission {
+                    Section {
+                        HStack {
+                            Image(systemName: "exclamationmark.triangle.fill")
+                                .foregroundStyle(.orange)
+                            Text("Cần cấp quyền Trợ năng")
+                            Spacer()
+                            Button("Cấp quyền...") {
+                                appState.refreshAccessibilityAndHook(prompt: true)
+                            }
+                        }
                     }
-                    .padding(10)
-                    .background(.orange.opacity(0.14), in: RoundedRectangle(cornerRadius: 10))
                 }
-                .buttonStyle(.plain)
-            }
 
-            // Section 1: Bộ gõ Tiếng Việt
-            PopoverSectionCard(title: "Bộ gõ Tiếng Việt", systemImage: "keyboard", accent: .blue) {
-                PopoverToggleRow(title: "Gõ Tiếng Việt", isOn: $appState.isVietnameseEnabled)
-                    .keyboardShortcut("v", modifiers: [.command, .shift])
+                Section {
+                    Toggle("Gõ Tiếng Việt", isOn: $appState.isVietnameseEnabled)
+                        .keyboardShortcut("v", modifiers: [.command, .shift])
 
-                Divider()
+                    Picker("Kiểu gõ", selection: $appState.inputMethod) {
+                        ForEach(InputMethod.allCases, id: \.self) { method in
+                            Text(method.displayName).tag(method)
+                        }
+                    }
 
-                PopoverPickerRow(
-                    title: "Kiểu gõ",
-                    selection: $appState.inputMethod,
-                    options: InputMethod.allCases,
-                    label: \.displayName
-                )
+                    Picker("Bảng mã", selection: $appState.characterEncoding) {
+                        ForEach(CharacterEncoding.allCases, id: \.self) { encoding in
+                            Text(encoding.displayName).tag(encoding)
+                        }
+                    }
 
-                PopoverPickerRow(
-                    title: "Bảng mã",
-                    selection: $appState.characterEncoding,
-                    options: CharacterEncoding.allCases,
-                    label: \.displayName
-                )
+                    Toggle("Gõ tắt (Macro)", isOn: $appState.macrosEnabled)
+                } header: {
+                    Label("Bộ gõ Tiếng Việt", systemImage: "keyboard")
+                }
 
-                Divider()
+                Section {
+                    Toggle("Cuộn mượt (Smooth Scroll)", isOn: $appState.smoothScrollingEnabled)
+                    Toggle("Đảo cuộn chuột ngoài", isOn: $appState.reverseMouseScroll)
+                    Toggle("Nút hông (Back / Forward)", isOn: $appState.mouseButtonBackForward)
 
-                PopoverToggleRow(title: "Gõ tắt (Macro)", isOn: $appState.macrosEnabled)
-            }
-
-            // Section 2: Chuột
-            PopoverSectionCard(title: "Chuột", systemImage: "computermouse.fill", accent: .orange) {
-                PopoverToggleRow(title: "Cuộn mượt (Smooth Scroll)", isOn: $appState.smoothScrollingEnabled)
-                PopoverToggleRow(title: "Đảo cuộn chuột ngoài", isOn: $appState.reverseMouseScroll)
-                PopoverToggleRow(title: "Nút hông (Back / Forward)", isOn: $appState.mouseButtonBackForward)
-
-                Divider()
-
-                VStack(alignment: .leading, spacing: 4) {
                     HStack {
                         Text("Tốc độ cuộn")
-                            .font(.system(size: 12))
-                            .foregroundStyle(.secondary)
                         Spacer()
                         Text(String(format: "%.2fx", appState.mouseScrollSpeed))
-                            .font(.system(size: 11.5, weight: .medium, design: .monospaced))
                             .foregroundStyle(.secondary)
+                            .monospacedDigit()
+                        Slider(value: $appState.mouseScrollSpeed, in: 0.25...3.0, step: 0.25)
+                            .frame(width: 110)
                     }
-                    Slider(value: $appState.mouseScrollSpeed, in: 0.25...3.0, step: 0.25)
-                        .controlSize(.small)
+                } header: {
+                    Label("Chuột", systemImage: "computermouse.fill")
                 }
             }
+            .formStyle(.grouped)
+            .scrollContentBackground(.hidden)
 
-            // Footer
+            Divider()
+
             HStack {
                 Button {
                     openSettings()
                 } label: {
                     Label("Cài đặt...", systemImage: "gearshape")
-                        .font(.system(size: 12.5))
                 }
                 .buttonStyle(.plain)
                 .keyboardShortcut(",", modifiers: .command)
@@ -117,101 +105,13 @@ private struct MenuBarPopoverView: View {
                     NSApplication.shared.terminate(nil)
                 }
                 .buttonStyle(.plain)
-                .font(.system(size: 12.5))
                 .foregroundStyle(.secondary)
                 .keyboardShortcut("q", modifiers: .command)
             }
-            .padding(.horizontal, 4)
-            .padding(.top, 2)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
         }
-        .padding(12)
-        .frame(width: 310)
-    }
-}
-
-private struct PopoverSectionCard<Content: View>: View {
-    let title: String
-    let systemImage: String
-    let accent: Color
-    @ViewBuilder let content: Content
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 6) {
-                Image(systemName: systemImage)
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(accent)
-                Text(title)
-                    .font(.system(size: 11.5, weight: .semibold))
-                    .foregroundStyle(.secondary)
-            }
-
-            VStack(alignment: .leading, spacing: 8) {
-                content
-            }
-            .padding(10)
-            .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 10))
-        }
-    }
-}
-
-private struct PopoverToggleRow: View {
-    let title: String
-    @Binding var isOn: Bool
-
-    var body: some View {
-        HStack {
-            Text(title)
-                .font(.system(size: 12.5))
-            Spacer()
-            Toggle("", isOn: $isOn)
-                .labelsHidden()
-                .toggleStyle(.switch)
-                .controlSize(.small)
-        }
-    }
-}
-
-private struct PopoverPickerRow<Option: Hashable>: View {
-    let title: String
-    @Binding var selection: Option
-    let options: [Option]
-    let label: KeyPath<Option, String>
-
-    var body: some View {
-        HStack {
-            Text(title)
-                .font(.system(size: 12.5))
-            Spacer()
-            Menu {
-                ForEach(options, id: \.self) { option in
-                    Button {
-                        selection = option
-                    } label: {
-                        HStack {
-                            Text(option[keyPath: label])
-                            if option == selection {
-                                Image(systemName: "checkmark")
-                            }
-                        }
-                    }
-                }
-            } label: {
-                HStack(spacing: 6) {
-                    Text(selection[keyPath: label])
-                        .font(.system(size: 12.5))
-                        .foregroundStyle(.primary)
-                    Image(systemName: "chevron.up.chevron.down")
-                        .font(.system(size: 9, weight: .semibold))
-                        .foregroundStyle(.secondary)
-                        .frame(width: 18, height: 18)
-                        .background(.quaternary, in: Circle())
-                }
-            }
-            .menuStyle(.borderlessButton)
-            .menuIndicator(.hidden)
-            .fixedSize()
-        }
+        .frame(width: 350, height: appState.hasAccessibilityPermission ? 445 : 505)
     }
 }
 
