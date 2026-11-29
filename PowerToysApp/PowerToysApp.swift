@@ -9,6 +9,7 @@ struct PowerToysApp: App {
     var body: some Scene {
         MenuBarExtra {
             MenuBarPopoverView(appState: appState) {
+                NSApp.setActivationPolicy(.regular)
                 NSApp.activate(ignoringOtherApps: true)
                 openWindow(id: "settings")
             }
@@ -20,6 +21,17 @@ struct PowerToysApp: App {
 
         Window("Cài đặt MacPowerToys", id: "settings") {
             SettingsView(appState: appState)
+                .onAppear {
+                    NSApp.setActivationPolicy(.regular)
+                }
+                .onReceive(NotificationCenter.default.publisher(for: NSWindow.willCloseNotification)) { notification in
+                    if let window = notification.object as? NSWindow,
+                       window.title == "Cài đặt MacPowerToys" {
+                        DispatchQueue.main.async {
+                            NSApp.setActivationPolicy(.accessory)
+                        }
+                    }
+                }
         }
         .windowResizability(.contentSize)
     }
