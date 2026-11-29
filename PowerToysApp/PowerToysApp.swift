@@ -8,60 +8,170 @@ struct PowerToysApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            Toggle("Gõ Tiếng Việt", isOn: $appState.isVietnameseEnabled)
-                .keyboardShortcut("v", modifiers: [.command, .shift])
-
-            Divider()
-
-            Picker("Kiểu gõ", selection: $appState.inputMethod) {
-                ForEach(InputMethod.allCases, id: \.self) { method in
-                    Text(method.displayName).tag(method)
-                }
-            }
-
-            Picker("Bảng mã", selection: $appState.characterEncoding) {
-                ForEach(CharacterEncoding.allCases, id: \.self) { encoding in
-                    Text(encoding.displayName).tag(encoding)
-                }
-            }
-
-            Divider()
-
-            Toggle("Gõ tắt (Macro)", isOn: $appState.macrosEnabled)
-
-            Divider()
-
-            Toggle("Đảo cuộn chuột ngoài", isOn: $appState.reverseMouseScroll)
-            Toggle("Nút hông chuột (Back/Forward)", isOn: $appState.mouseButtonBackForward)
-
-            if !appState.hasAccessibilityPermission {
-                Divider()
-                Button("⚠️ Cấp quyền Trợ năng (Accessibility)...") {
-                    appState.refreshAccessibilityAndHook(prompt: true)
-                }
-            }
-
-            Divider()
-
-            Button("Cài đặt MacPowerToys...") {
+            MenuBarPopoverView(appState: appState) {
                 NSApp.activate(ignoringOtherApps: true)
                 openWindow(id: "settings")
             }
-            .keyboardShortcut(",", modifiers: .command)
-
-            Button("Thoát MacPowerToys") {
-                NSApplication.shared.terminate(nil)
-            }
-            .keyboardShortcut("q", modifiers: .command)
         } label: {
             Image(nsImage: MenuBarBadgeIcon.make(isVietnamese: appState.isVietnameseEnabled))
                 .accessibilityLabel(appState.isVietnameseEnabled ? "MacPowerToys: Tiếng Việt" : "MacPowerToys: Tiếng Anh")
         }
+        .menuBarExtraStyle(.window)
 
         Window("Cài đặt MacPowerToys", id: "settings") {
             SettingsView(appState: appState)
         }
         .windowResizability(.contentSize)
+    }
+}
+
+private struct MenuBarPopoverView: View {
+    @ObservedObject var appState: AppState
+    let openSettings: () -> Void
+
+    var body: some View {
+        VStack(spacing: 10) {
+            if !appState.hasAccessibilityPermission {
+                Button {
+                    appState.refreshAccessibilityAndHook(prompt: true)
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundStyle(.orange)
+                        Text("Cần cấp quyền Trợ năng (Accessibility)")
+                            .font(.system(size: 12, weight: .medium))
+                        Spacer()
+                        Text("Cấp quyền")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(.orange)
+                    }
+                    .padding(10)
+                    .background(.orange.opacity(0.14), in: RoundedRectangle(cornerRadius: 10))
+                }
+                .buttonStyle(.plain)
+            }
+
+            // Section 1: Bộ gõ Tiếng Việt
+            PopoverSectionCard(title: "Bộ gõ Tiếng Việt", systemImage: "keyboard", accent: .blue) {
+                Toggle("Gõ Tiếng Việt", isOn: $appState.isVietnameseEnabled)
+                    .toggleStyle(.switch)
+                    .controlSize(.small)
+                    .keyboardShortcut("v", modifiers: [.command, .shift])
+
+                Divider()
+
+                HStack {
+                    Text("Kiểu gõ")
+                        .font(.system(size: 12.5))
+                    Spacer()
+                    Picker("", selection: $appState.inputMethod) {
+                        ForEach(InputMethod.allCases, id: \.self) { method in
+                            Text(method.displayName).tag(method)
+                        }
+                    }
+                    .labelsHidden()
+                    .frame(maxWidth: 165)
+                }
+
+                HStack {
+                    Text("Bảng mã")
+                        .font(.system(size: 12.5))
+                    Spacer()
+                    Picker("", selection: $appState.characterEncoding) {
+                        ForEach(CharacterEncoding.allCases, id: \.self) { encoding in
+                            Text(encoding.displayName).tag(encoding)
+                        }
+                    }
+                    .labelsHidden()
+                    .frame(maxWidth: 165)
+                }
+
+                Divider()
+
+                Toggle("Gõ tắt (Macro)", isOn: $appState.macrosEnabled)
+                    .toggleStyle(.switch)
+                    .controlSize(.small)
+            }
+
+            // Section 2: Chuột
+            PopoverSectionCard(title: "Chuột", systemImage: "computermouse.fill", accent: .orange) {
+                Toggle("Đảo cuộn chuột ngoài", isOn: $appState.reverseMouseScroll)
+                    .toggleStyle(.switch)
+                    .controlSize(.small)
+
+                Toggle("Nút hông (Back / Forward)", isOn: $appState.mouseButtonBackForward)
+                    .toggleStyle(.switch)
+                    .controlSize(.small)
+
+                Divider()
+
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack {
+                        Text("Tốc độ cuộn")
+                            .font(.system(size: 12))
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Text(String(format: "%.2fx", appState.mouseScrollSpeed))
+                            .font(.system(size: 11.5, weight: .medium, design: .monospaced))
+                            .foregroundStyle(.secondary)
+                    }
+                    Slider(value: $appState.mouseScrollSpeed, in: 0.25...3.0, step: 0.25)
+                        .controlSize(.small)
+                }
+            }
+
+            // Footer
+            HStack {
+                Button {
+                    openSettings()
+                } label: {
+                    Label("Cài đặt...", systemImage: "gearshape")
+                        .font(.system(size: 12.5))
+                }
+                .buttonStyle(.plain)
+                .keyboardShortcut(",", modifiers: .command)
+
+                Spacer()
+
+                Button("Thoát") {
+                    NSApplication.shared.terminate(nil)
+                }
+                .buttonStyle(.plain)
+                .font(.system(size: 12.5))
+                .foregroundStyle(.secondary)
+                .keyboardShortcut("q", modifiers: .command)
+            }
+            .padding(.horizontal, 4)
+            .padding(.top, 2)
+        }
+        .padding(12)
+        .frame(width: 310)
+    }
+}
+
+private struct PopoverSectionCard<Content: View>: View {
+    let title: String
+    let systemImage: String
+    let accent: Color
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 6) {
+                Image(systemName: systemImage)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(accent)
+                Text(title)
+                    .font(.system(size: 11.5, weight: .semibold))
+                    .foregroundStyle(.secondary)
+            }
+
+            VStack(alignment: .leading, spacing: 8) {
+                content
+            }
+            .padding(10)
+            .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 10))
+        }
     }
 }
 
