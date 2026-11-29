@@ -44,14 +44,14 @@ struct SettingsView: View {
     var body: some View {
         NavigationSplitView {
             List(SettingsSection.allCases, selection: $selectedSection) { section in
-                Label {
-                    Text(section.title)
-                } icon: {
+                HStack(spacing: 8) {
                     Image(systemName: section.systemImage)
-                        .font(.system(size: 12, weight: .semibold))
+                        .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(.white)
-                        .frame(width: 24, height: 24)
-                        .background(section.badgeColor.gradient, in: RoundedRectangle(cornerRadius: 6))
+                        .frame(width: 20, height: 20)
+                        .background(section.badgeColor.gradient, in: RoundedRectangle(cornerRadius: 5))
+                    Text(section.title)
+                        .font(.system(size: 13))
                 }
                 .tag(section)
             }
