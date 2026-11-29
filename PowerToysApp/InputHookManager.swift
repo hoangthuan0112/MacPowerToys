@@ -18,8 +18,11 @@ final class InputHookManager {
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
     private var cachedTerminalCheckTime: CFAbsoluteTime = 0
+    private var cachedTerminalPID: pid_t = 0
     private var cachedIsIntegratedTerminal: Bool = false
     private var enabledManualAXPids: Set<pid_t> = []
+    private var cachedExcludedBundleIDs: Set<String> = []
+    private var cachedGameBundleIDs: Set<String> = []
 
     init(settings: SharedSettingsStore = .shared) {
         self.settings = settings
@@ -33,6 +36,8 @@ final class InputHookManager {
         engine.toneStyle = settings.toneStyle
         engine.macrosEnabled = settings.macrosEnabled
         engine.macros = settings.macros
+        cachedExcludedBundleIDs = Set(settings.excludedApps.map(\.id))
+        cachedGameBundleIDs = Set(settings.gameApps.map(\.id))
     }
 
     static func hasAccessibilityPermission(prompt: Bool = false) -> Bool {
@@ -206,8 +211,11 @@ final class InputHookManager {
             return Unmanaged.passUnretained(event)
         }
 
-        let frontBundle = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
-        let isGameApp = settings.isGameApp(bundleIdentifier: frontBundle)
+        let targetApp = resolveTargetApplication(for: event)
+        let frontBundle = targetApp?.bundleIdentifier
+        let targetPID = targetApp?.processIdentifier ?? 0
+        let isGameApp = frontBundle.map { cachedGameBundleIDs.contains($0) } ?? false
+        let isExcludedApp = frontBundle.map { cachedExcludedBundleIDs.contains($0) } ?? false
         let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
 
         if settings.gameModeEnabled && isGameApp {
@@ -232,14 +240,20 @@ final class InputHookManager {
                 engine.reset()
                 return Unmanaged.passUnretained(event)
             }
-        } else if settings.isAppExcluded(bundleIdentifier: frontBundle) {
-            engine.reset()
-            return Unmanaged.passUnretained(event)
-        } else if settings.excludeIntegratedTerminals,
-                  let pid = NSWorkspace.shared.frontmostApplication?.processIdentifier,
-                  isFocusInsideIntegratedTerminal(pid: pid) {
-            engine.reset()
-            return Unmanaged.passUnretained(event)
+        } else {
+            if gameMode.isChatting {
+                gameMode.reset()
+            }
+            if isExcludedApp {
+                engine.reset()
+                return Unmanaged.passUnretained(event)
+            } else if settings.excludeIntegratedTerminals,
+                      targetPID > 0,
+                      isIDEWithIntegratedTerminal(bundleIdentifier: frontBundle),
+                      isFocusInsideIntegratedTerminal(pid: targetPID) {
+                engine.reset()
+                return Unmanaged.passUnretained(event)
+            }
         }
 
         let flags = event.flags
@@ -294,11 +308,34 @@ final class InputHookManager {
         return String(utf16CodeUnits: buffer, count: length)
     }
 
+    private func resolveTargetApplication(for event: CGEvent) -> NSRunningApplication? {
+        let targetPID = pid_t(event.getIntegerValueField(.eventTargetUnixProcessID))
+        if targetPID > 0, let app = NSRunningApplication(processIdentifier: targetPID) {
+            return app
+        }
+        return NSWorkspace.shared.frontmostApplication
+    }
+
+    private func isIDEWithIntegratedTerminal(bundleIdentifier: String?) -> Bool {
+        guard let lower = bundleIdentifier?.lowercased() else { return false }
+        return lower.contains("vscode")
+            || lower.contains("cursor")
+            || lower.contains("antigravity")
+            || lower.contains("windsurf")
+            || lower.contains("zed")
+            || lower.contains("xcode")
+            || lower.contains("jetbrains")
+            || lower.contains("sublime")
+            || lower.contains("positron")
+            || lower.contains("nova")
+    }
+
     private func isFocusInsideIntegratedTerminal(pid: pid_t) -> Bool {
         let now = CFAbsoluteTimeGetCurrent()
-        if now - cachedTerminalCheckTime < 0.15 {
+        if pid == cachedTerminalPID && (now - cachedTerminalCheckTime < 0.25) {
             return cachedIsIntegratedTerminal
         }
+        cachedTerminalPID = pid
         cachedTerminalCheckTime = now
 
         let appElement = AXUIElementCreateApplication(pid)

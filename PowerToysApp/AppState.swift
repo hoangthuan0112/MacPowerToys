@@ -61,6 +61,7 @@ final class AppState: ObservableObject {
         didSet {
             guard !isReloading else { return }
             settings.excludedApps = excludedApps
+            hookManager.syncFromSettings()
         }
     }
     @Published var excludeIntegratedTerminals: Bool {
@@ -79,6 +80,7 @@ final class AppState: ObservableObject {
         didSet {
             guard !isReloading else { return }
             settings.gameApps = gameApps
+            hookManager.syncFromSettings()
         }
     }
 
