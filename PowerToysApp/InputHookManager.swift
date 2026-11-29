@@ -1,5 +1,6 @@
 import AppKit
 import ApplicationServices
+import Carbon.HIToolbox
 import Foundation
 import PowerToysCore
 
@@ -211,9 +212,19 @@ final class InputHookManager {
             return Unmanaged.passUnretained(event)
         }
 
+        if IsSecureEventInputEnabled() {
+            engine.reset()
+            return Unmanaged.passUnretained(event)
+        }
+
         let targetApp = resolveTargetApplication(for: event)
         let frontBundle = targetApp?.bundleIdentifier
         let targetPID = targetApp?.processIdentifier ?? 0
+
+        if targetPID > 0 && isFocusInsideSecureTextField(pid: targetPID) {
+            engine.reset()
+            return Unmanaged.passUnretained(event)
+        }
         let isGameApp = frontBundle.map { cachedGameBundleIDs.contains($0) } ?? false
         let isExcludedApp = frontBundle.map { cachedExcludedBundleIDs.contains($0) } ?? false
         let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
@@ -314,6 +325,33 @@ final class InputHookManager {
             return app
         }
         return NSWorkspace.shared.frontmostApplication
+    }
+
+    private func isFocusInsideSecureTextField(pid: pid_t) -> Bool {
+        let appElement = AXUIElementCreateApplication(pid)
+        var focusedRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(appElement, kAXFocusedUIElementAttribute as CFString, &focusedRef) == .success,
+              let focusedRef,
+              CFGetTypeID(focusedRef) == AXUIElementGetTypeID() else {
+            return false
+        }
+        let focused = unsafeBitCast(focusedRef, to: AXUIElement.self)
+
+        var subroleRef: CFTypeRef?
+        if AXUIElementCopyAttributeValue(focused, kAXSubroleAttribute as CFString, &subroleRef) == .success,
+           let subrole = subroleRef as? String,
+           subrole == (kAXSecureTextFieldSubrole as String) {
+            return true
+        }
+
+        var roleRef: CFTypeRef?
+        if AXUIElementCopyAttributeValue(focused, kAXRoleAttribute as CFString, &roleRef) == .success,
+           let role = roleRef as? String,
+           role == "AXSecureTextField" {
+            return true
+        }
+
+        return false
     }
 
     private func isIDEWithIntegratedTerminal(bundleIdentifier: String?) -> Bool {
