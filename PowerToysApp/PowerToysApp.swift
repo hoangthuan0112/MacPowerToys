@@ -46,7 +46,7 @@ struct PowerToysApp: App {
             }
             .keyboardShortcut("q", modifiers: .command)
         } label: {
-            Image(systemName: appState.isVietnameseEnabled ? "v.square.fill" : "e.square")
+            Image(nsImage: MenuBarBadgeIcon.make(isVietnamese: appState.isVietnameseEnabled))
                 .accessibilityLabel(appState.isVietnameseEnabled ? "MacPowerToys: Tiếng Việt" : "MacPowerToys: Tiếng Anh")
         }
 
@@ -54,5 +54,54 @@ struct PowerToysApp: App {
             SettingsView(appState: appState)
         }
         .windowResizability(.contentSize)
+    }
+}
+
+private enum MenuBarBadgeIcon {
+    static func make(isVietnamese: Bool) -> NSImage {
+        let size = NSSize(width: 20, height: 15)
+        let image = NSImage(size: size, flipped: false) { rect in
+            let badgeRect = rect.insetBy(dx: 0.75, dy: 0.75)
+            let path = NSBezierPath(roundedRect: badgeRect, xRadius: 3.2, yRadius: 3.2)
+
+            let letter = (isVietnamese ? "V" : "E") as NSString
+            let font = NSFont.systemFont(ofSize: 10.5, weight: .semibold)
+
+            if isVietnamese {
+                NSColor.black.setFill()
+                path.fill()
+
+                let attrs: [NSAttributedString.Key: Any] = [
+                    .font: font,
+                    .foregroundColor: NSColor.black
+                ]
+                let textSize = letter.size(withAttributes: attrs)
+                let textOrigin = NSPoint(
+                    x: (rect.width - textSize.width) / 2,
+                    y: (rect.height - textSize.height) / 2 - 0.5
+                )
+                NSGraphicsContext.current?.compositingOperation = .destinationOut
+                letter.draw(at: textOrigin, withAttributes: attrs)
+                NSGraphicsContext.current?.compositingOperation = .sourceOver
+            } else {
+                NSColor.black.setStroke()
+                path.lineWidth = 1.25
+                path.stroke()
+
+                let attrs: [NSAttributedString.Key: Any] = [
+                    .font: font,
+                    .foregroundColor: NSColor.black
+                ]
+                let textSize = letter.size(withAttributes: attrs)
+                let textOrigin = NSPoint(
+                    x: (rect.width - textSize.width) / 2,
+                    y: (rect.height - textSize.height) / 2 - 0.5
+                )
+                letter.draw(at: textOrigin, withAttributes: attrs)
+            }
+            return true
+        }
+        image.isTemplate = true
+        return image
     }
 }

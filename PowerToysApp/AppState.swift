@@ -76,6 +76,7 @@ final class AppState: ObservableObject {
     private let hookManager = InputHookManager()
     private var darwinObserverRegistered = false
     private var isReloading = false
+    private var permissionTimer: Timer?
 
     init() {
         self.isVietnameseEnabled = settings.isVietnameseEnabled
@@ -95,9 +96,24 @@ final class AppState: ObservableObject {
         let trusted = InputHookManager.hasAccessibilityPermission(prompt: prompt)
         hasAccessibilityPermission = trusted
         if trusted {
+            permissionTimer?.invalidate()
+            permissionTimer = nil
             _ = hookManager.start()
         } else {
             hookManager.stop()
+            startPermissionPollingIfNeeded()
+        }
+    }
+
+    private func startPermissionPollingIfNeeded() {
+        guard permissionTimer == nil else { return }
+        permissionTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                if InputHookManager.hasAccessibilityPermission(prompt: false) {
+                    self.refreshAccessibilityAndHook(prompt: false)
+                }
+            }
         }
     }
 

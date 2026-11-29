@@ -248,14 +248,14 @@ final class InputHookManager {
             }
         }
 
-        if !text.isEmpty {
-            let utf16 = Array(text.utf16)
+        for scalar in text.unicodeScalars {
+            var utf16 = Array(String(scalar).utf16)
             if let down = CGEvent(keyboardEventSource: source, virtualKey: 0, keyDown: true),
                let up = CGEvent(keyboardEventSource: source, virtualKey: 0, keyDown: false) {
                 down.setIntegerValueField(.eventSourceUserData, value: Self.syntheticEventMarker)
                 up.setIntegerValueField(.eventSourceUserData, value: Self.syntheticEventMarker)
-                down.keyboardSetUnicodeString(stringLength: utf16.count, unicodeString: utf16)
-                up.keyboardSetUnicodeString(stringLength: utf16.count, unicodeString: utf16)
+                down.keyboardSetUnicodeString(stringLength: utf16.count, unicodeString: &utf16)
+                up.keyboardSetUnicodeString(stringLength: utf16.count, unicodeString: &utf16)
                 down.post(tap: .cgSessionEventTap)
                 up.post(tap: .cgSessionEventTap)
             }
