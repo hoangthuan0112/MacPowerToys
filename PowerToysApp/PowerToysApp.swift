@@ -278,10 +278,10 @@ private struct ControlCapsuleTile: View {
             .padding(.horizontal, 10)
             .padding(.vertical, 9)
             .frame(maxWidth: .infinity)
-            .background(.regularMaterial, in: Capsule())
+            .background(Color.white.opacity(0.08), in: Capsule())
             .overlay(
                 Capsule()
-                    .strokeBorder(.white.opacity(isOn ? 0.22 : 0.12), lineWidth: 0.75)
+                    .strokeBorder(.white.opacity(isOn ? 0.24 : 0.14), lineWidth: 0.75)
             )
         }
         .buttonStyle(.plain)
@@ -298,24 +298,11 @@ private struct ControlMenuTile<Option: Hashable>: View {
     let label: KeyPath<Option, String>
 
     var body: some View {
-        Menu {
-            ForEach(options, id: \.self) { option in
-                Button {
-                    selection = option
-                } label: {
-                    HStack {
-                        Text(option[keyPath: label])
-                        if option == selection {
-                            Image(systemName: "checkmark")
-                        }
-                    }
-                }
-            }
-        } label: {
+        ZStack {
             HStack(spacing: 8) {
                 ZStack {
                     Circle()
-                        .fill(tint.opacity(0.22))
+                        .fill(tint.opacity(0.24))
                         .frame(width: 28, height: 28)
                     Image(systemName: systemImage)
                         .font(.system(size: 12, weight: .semibold))
@@ -335,14 +322,34 @@ private struct ControlMenuTile<Option: Hashable>: View {
             .padding(.horizontal, 10)
             .padding(.vertical, 8)
             .frame(maxWidth: .infinity)
-            .background(.regularMaterial, in: Capsule())
+            .background(Color.white.opacity(0.08), in: Capsule())
             .overlay(
                 Capsule()
-                    .strokeBorder(.white.opacity(0.12), lineWidth: 0.75)
+                    .strokeBorder(.white.opacity(0.14), lineWidth: 0.75)
             )
+
+            Menu {
+                ForEach(options, id: \.self) { option in
+                    Button {
+                        selection = option
+                    } label: {
+                        HStack {
+                            Text(option[keyPath: label])
+                            if option == selection {
+                                Image(systemName: "checkmark")
+                            }
+                        }
+                    }
+                }
+            } label: {
+                Color.clear
+            }
+            .menuStyle(.borderlessButton)
+            .menuIndicator(.hidden)
+            .opacity(0.02)
         }
-        .menuStyle(.borderlessButton)
-        .menuIndicator(.hidden)
+        .frame(maxWidth: .infinity)
+        .frame(height: 46)
     }
 }
 
