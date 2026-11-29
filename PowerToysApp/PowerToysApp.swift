@@ -212,10 +212,14 @@ private struct MenuPopoverToggleRow: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: systemImage)
-                .font(.system(size: 13.5, weight: .medium))
-                .foregroundStyle(isOn ? .primary : .secondary)
-                .frame(width: 18)
+            ZStack {
+                Circle()
+                    .fill(isOn ? Color.accentColor : Color.primary.opacity(0.10))
+                    .frame(width: 24, height: 24)
+                Image(systemName: systemImage)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(isOn ? .white : .secondary)
+            }
 
             Text(title)
                 .font(.system(size: 13))
@@ -247,10 +251,14 @@ private struct MenuPopoverPickerRow<Option: Hashable>: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: systemImage)
-                .font(.system(size: 13.5, weight: .medium))
-                .foregroundStyle(.secondary)
-                .frame(width: 18)
+            ZStack {
+                Circle()
+                    .fill(Color.primary.opacity(0.12))
+                    .frame(width: 24, height: 24)
+                Image(systemName: systemImage)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.primary)
+            }
 
             Text(title)
                 .font(.system(size: 13))
