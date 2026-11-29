@@ -118,11 +118,13 @@ final class AppState: ObservableObject {
     }
 
     @Published var hasAccessibilityPermission: Bool = false
+    @Published var connectedExternalMice: [ConnectedMouseDevice] = []
     @Published var isSyncingCommunity: Bool = false
     @Published var communitySyncStatus: String = ""
 
     private let settings = SharedSettingsStore.shared
     private let hookManager = InputHookManager()
+    private let hidMonitor = HIDDeviceMonitor()
     private var darwinObserverRegistered = false
     private var isReloading = false
     private var permissionTimer: Timer?
@@ -145,8 +147,16 @@ final class AppState: ObservableObject {
         self.mouseButtonBackForward = settings.mouseButtonBackForward
         self.autoSyncCommunityEnabled = settings.autoSyncCommunityEnabled
         refreshAccessibilityAndHook()
+        startHIDMonitoring()
         registerDarwinObserver()
         scheduleAutoSyncIfNeeded()
+    }
+
+    private func startHIDMonitoring() {
+        hidMonitor.onDevicesChanged = { [weak self] devices in
+            self?.connectedExternalMice = devices
+        }
+        hidMonitor.start()
     }
 
     func refreshAccessibilityAndHook(prompt: Bool = false) {

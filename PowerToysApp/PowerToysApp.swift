@@ -130,33 +130,65 @@ private struct MenuBarPopoverView: View {
 
             // Section 2: Chuột
             VStack(alignment: .leading, spacing: 2) {
-                Text("Chuột ngoài")
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(.secondary)
+                HStack {
+                    Text("Chuột ngoài")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    if let firstMouse = appState.connectedExternalMice.first {
+                        Text(appState.connectedExternalMice.count > 1
+                             ? "\(firstMouse.name) +\(appState.connectedExternalMice.count - 1)"
+                             : firstMouse.name)
+                            .font(.system(size: 11))
+                            .foregroundStyle(.tertiary)
+                            .lineLimit(1)
+                    }
+                }
+                .padding(.horizontal, 14)
+                .padding(.top, 8)
+                .padding(.bottom, 2)
+
+                if appState.connectedExternalMice.isEmpty {
+                    HStack(spacing: 10) {
+                        ZStack {
+                            Circle()
+                                .fill(Color.primary.opacity(0.10))
+                                .frame(width: 24, height: 24)
+                            Image(systemName: "computermouse.fill")
+                                .font(.system(size: 11, weight: .semibold))
+                                .foregroundStyle(.secondary)
+                        }
+
+                        Text("Chưa kết nối chuột ngoài")
+                            .font(.system(size: 13))
+                            .foregroundStyle(.secondary)
+
+                        Spacer()
+                    }
                     .padding(.horizontal, 14)
-                    .padding(.top, 8)
-                    .padding(.bottom, 2)
+                    .padding(.vertical, 5)
+                } else {
+                    MenuPopoverToggleRow(
+                        title: "Cuộn mượt (Smooth Scroll)",
+                        systemImage: "computermouse.fill",
+                        tint: .orange,
+                        isOn: $appState.smoothScrollingEnabled
+                    )
 
-                MenuPopoverToggleRow(
-                    title: "Cuộn mượt (Smooth Scroll)",
-                    systemImage: "computermouse.fill",
-                    tint: .orange,
-                    isOn: $appState.smoothScrollingEnabled
-                )
+                    MenuPopoverToggleRow(
+                        title: "Đảo cuộn chuột ngoài",
+                        systemImage: "arrow.up.arrow.down",
+                        tint: .orange,
+                        isOn: $appState.reverseMouseScroll
+                    )
 
-                MenuPopoverToggleRow(
-                    title: "Đảo cuộn chuột ngoài",
-                    systemImage: "arrow.up.arrow.down",
-                    tint: .orange,
-                    isOn: $appState.reverseMouseScroll
-                )
-
-                MenuPopoverToggleRow(
-                    title: "Nút hông (Back / Forward)",
-                    systemImage: "arrow.left.arrow.right",
-                    tint: .orange,
-                    isOn: $appState.mouseButtonBackForward
-                )
+                    MenuPopoverToggleRow(
+                        title: "Nút hông (Back / Forward)",
+                        systemImage: "arrow.left.arrow.right",
+                        tint: .orange,
+                        isOn: $appState.mouseButtonBackForward
+                    )
+                }
             }
             .padding(.bottom, 4)
 
@@ -178,6 +210,10 @@ private struct MenuBarPopoverView: View {
                     }
                 }
                 .keyboardShortcut(",", modifiers: .command)
+
+                Divider()
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
 
                 MenuPopoverHoverRow {
                     NSApplication.shared.terminate(nil)
