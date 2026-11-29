@@ -244,94 +244,59 @@ private struct MenuPopoverPickerRow<Option: Hashable>: View {
     let options: [Option]
     let label: KeyPath<Option, String>
 
-    @State private var isRowHovered = false
-    @State private var isMenuHovered = false
-    @State private var isPresented = false
-    @State private var closeTask: Task<Void, Never>?
+    @State private var isHovered = false
 
     var body: some View {
-        HStack(spacing: 10) {
-            ZStack {
-                Circle()
-                    .fill(Color.primary.opacity(0.12))
-                    .frame(width: 24, height: 24)
-                Image(systemName: systemImage)
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(.primary)
+        ZStack {
+            HStack(spacing: 10) {
+                ZStack {
+                    Circle()
+                        .fill(Color.primary.opacity(0.12))
+                        .frame(width: 24, height: 24)
+                    Image(systemName: systemImage)
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(.primary)
+                }
+
+                Text(title)
+                    .font(.system(size: 13))
+
+                Spacer()
+
+                Text(selection[keyPath: label])
+                    .font(.system(size: 12.5))
+                    .foregroundStyle(.secondary)
+
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 10, weight: .semibold))
+                    .foregroundStyle(.tertiary)
             }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 5)
+            .background(isHovered ? Color.primary.opacity(0.08) : Color.clear, in: RoundedRectangle(cornerRadius: 6))
+            .padding(.horizontal, 6)
 
-            Text(title)
-                .font(.system(size: 13))
-
-            Spacer()
-
-            Text(selection[keyPath: label])
-                .font(.system(size: 12.5))
-                .foregroundStyle(.secondary)
-
-            Image(systemName: "chevron.right")
-                .font(.system(size: 10, weight: .semibold))
-                .foregroundStyle(.tertiary)
-        }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 5)
-        .background((isRowHovered || isPresented) ? Color.primary.opacity(0.08) : Color.clear, in: RoundedRectangle(cornerRadius: 6))
-        .padding(.horizontal, 6)
-        .contentShape(Rectangle())
-        .onTapGesture {
-            isPresented.toggle()
-        }
-        .onHover { hovering in
-            isRowHovered = hovering
-            updatePresentation()
-        }
-        .background(
-            ArrowlessSubmenuAnchor(isPresented: $isPresented) {
-                VStack(alignment: .leading, spacing: 2) {
-                    ForEach(options, id: \.self) { option in
-                        MenuPopoverHoverRow {
-                            selection = option
-                            isPresented = false
-                        } content: {
-                            HStack(spacing: 8) {
+            Menu {
+                ForEach(options, id: \.self) { option in
+                    Button {
+                        selection = option
+                    } label: {
+                        HStack {
+                            Text(option[keyPath: label])
+                            if option == selection {
                                 Image(systemName: "checkmark")
-                                    .font(.system(size: 11, weight: .semibold))
-                                    .opacity(option == selection ? 1 : 0)
-                                Text(option[keyPath: label])
-                                    .font(.system(size: 13))
-                                Spacer(minLength: 8)
                             }
                         }
                     }
                 }
-                .padding(6)
-                .frame(minWidth: 205)
-                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 10)
-                        .strokeBorder(.white.opacity(0.14), lineWidth: 0.75)
-                )
-                .onHover { hovering in
-                    isMenuHovered = hovering
-                    updatePresentation()
-                }
+            } label: {
+                Color.clear
             }
-        )
-    }
-
-    private func updatePresentation() {
-        closeTask?.cancel()
-        if isRowHovered || isMenuHovered {
-            isPresented = true
-        } else {
-            closeTask = Task { @MainActor in
-                try? await Task.sleep(for: .milliseconds(180))
-                guard !Task.isCancelled else { return }
-                if !isRowHovered && !isMenuHovered {
-                    isPresented = false
-                }
-            }
+            .menuStyle(.borderlessButton)
+            .menuIndicator(.hidden)
+            .opacity(0.02)
         }
+        .onHover { isHovered = $0 }
     }
 }
 
@@ -350,105 +315,6 @@ private struct MenuPopoverHoverRow<Content: View>: View {
         }
         .buttonStyle(.plain)
         .onHover { isHovered = $0 }
-    }
-}
-
-private struct ArrowlessSubmenuAnchor<PanelContent: View>: NSViewRepresentable {
-    @Binding var isPresented: Bool
-    @ViewBuilder let content: () -> PanelContent
-
-    func makeCoordinator() -> Coordinator {
-        Coordinator()
-    }
-
-    func makeNSView(context: Context) -> NSView {
-        NSView()
-    }
-
-    func updateNSView(_ nsView: NSView, context: Context) {
-        let shouldPresent = isPresented
-        let builtContent = AnyView(content())
-        DispatchQueue.main.async {
-            if shouldPresent {
-                context.coordinator.show(anchorView: nsView, content: builtContent)
-            } else {
-                context.coordinator.close()
-            }
-        }
-    }
-
-    static func dismantleNSView(_ nsView: NSView, coordinator: Coordinator) {
-        DispatchQueue.main.async {
-            coordinator.close()
-        }
-    }
-
-    @MainActor
-    final class Coordinator {
-        private var panel: NSPanel?
-        private var hostingView: NSHostingView<AnyView>?
-
-        func show(anchorView: NSView, content: AnyView) {
-            guard let parentWindow = anchorView.window else { return }
-
-            let hosting: NSHostingView<AnyView>
-            if let existingHosting = hostingView {
-                existingHosting.rootView = content
-                hosting = existingHosting
-            } else {
-                let newHosting = NSHostingView(rootView: content)
-                hostingView = newHosting
-                hosting = newHosting
-            }
-
-            let fitting = hosting.fittingSize
-
-            let activePanel: NSPanel
-            if let existing = panel {
-                activePanel = existing
-            } else {
-                let newPanel = NSPanel(
-                    contentRect: NSRect(origin: .zero, size: fitting),
-                    styleMask: [.borderless, .nonactivatingPanel],
-                    backing: .buffered,
-                    defer: false
-                )
-                newPanel.isOpaque = false
-                newPanel.backgroundColor = .clear
-                newPanel.hasShadow = true
-                newPanel.level = .popUpMenu
-                newPanel.contentView = hosting
-                panel = newPanel
-                activePanel = newPanel
-            }
-
-            let rectInWindow = anchorView.convert(anchorView.bounds, to: nil)
-            let rectOnScreen = parentWindow.convertToScreen(rectInWindow)
-            let screenFrame = parentWindow.screen?.visibleFrame ?? NSScreen.main?.visibleFrame ?? .zero
-
-            var x = rectOnScreen.maxX + 4
-            if x + fitting.width > screenFrame.maxX {
-                x = rectOnScreen.minX - fitting.width - 4
-            }
-            var y = rectOnScreen.maxY - fitting.height
-            if y < screenFrame.minY {
-                y = screenFrame.minY + 4
-            }
-
-            let targetFrame = NSRect(x: x, y: y, width: fitting.width, height: fitting.height)
-            if activePanel.frame != targetFrame {
-                activePanel.setFrame(targetFrame, display: true)
-            }
-            if !activePanel.isVisible {
-                activePanel.orderFrontRegardless()
-            }
-        }
-
-        func close() {
-            panel?.orderOut(nil)
-            panel = nil
-            hostingView = nil
-        }
     }
 }
 
