@@ -31,13 +31,14 @@ enum VietnameseValidator {
         "uai", "uao", "uay", "uây", "uya", "uyê", "uyu",
         "ươi", "ươu", "yêu",
         // In-progress triggers before modifier/complete vowel
-        "ie", "ye", "uê", "ưo"
+        "ie", "ye", "uê", "ưo",
+        "ieu", "yeu", "uoi", "uou", "uye"
     ]
 
     /// Vowels that can be followed by a consonant coda (like toán, tiên, đường, quăn).
     private static let vowelsAllowingCoda: Set<String> = [
         "a", "ă", "â", "e", "ê", "i", "o", "ô", "ơ", "u", "ư", "y",
-        "iê", "ie", "oa", "oă", "oe", "uă", "uâ", "ue", "uê", "uô", "uo", "uy", "uyê", "ươ", "yê", "ye"
+        "iê", "ie", "oa", "oă", "oe", "ua", "uă", "uâ", "ue", "uê", "uô", "uo", "uy", "uye", "uyê", "ươ", "yê", "ye"
     ]
 
     static func isValidSyllable(

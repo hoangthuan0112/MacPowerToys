@@ -22,6 +22,7 @@ public final class VietnameseEngine: @unchecked Sendable {
         var isDStroke: Bool = false
         var modifierTrigger: Character?
         var dStrokeTrigger: Character?
+        var isStandaloneW: Bool = false
     }
 
     private struct WordSnapshot {
@@ -49,6 +50,7 @@ public final class VietnameseEngine: @unchecked Sendable {
     private var displayedWord: String = ""
     private var lastToneTrigger: Character?
     private var lastModifierUndoKey: Character?
+    private var lastTransformWasUndo = false
     private var history: [WordSnapshot] = []
 
     public init(
@@ -107,6 +109,10 @@ public final class VietnameseEngine: @unchecked Sendable {
     private func rebuildRawCharsFromState() {
         var rebuilt: [Character] = []
         for unit in units {
+            if unit.isStandaloneW {
+                rebuilt.append(unit.isUppercase ? "W" : "w")
+                continue
+            }
             let baseChar: Character = unit.isUppercase
                 ? Character(String(unit.base).uppercased())
                 : unit.base
@@ -182,9 +188,17 @@ public final class VietnameseEngine: @unchecked Sendable {
             let savedLastTone = lastToneTrigger
             let savedLastModUndo = lastModifierUndoKey
 
+            lastTransformWasUndo = false
             if let result = tryApplyTransform(rawChar: ch, lowerChar: lower) {
                 rawChars.append(ch)
                 if !isCurrentBufferValidVietnamese() {
+                    if lastTransformWasUndo || units.count > savedUnits.count {
+                        // Double-key undo produced a non-Vietnamese word (e.g. "té" + "s" -> "tes", "ư" + "w" -> "w").
+                        // Keep the undone output instead of restoring the consumed trigger key ("tess").
+                        isNonVietnamese = true
+                        rawChars = Array(displayedWord)
+                        return result
+                    }
                     // Transform resulted in an invalid Vietnamese syllable (e.g. "contr" -> "cỏnt")
                     // Restore to literal keystrokes and mark word as non-Vietnamese.
                     units = savedUnits
@@ -233,7 +247,7 @@ public final class VietnameseEngine: @unchecked Sendable {
             let hasVowel = units.contains { VietnameseTables.isVowel($0.base) }
             if !hasVowel {
                 let previous = displayedWord
-                units.append(CharUnit(base: "u", isUppercase: ch.isUppercase, modifier: .horn))
+                units.append(CharUnit(base: "u", isUppercase: ch.isUppercase, modifier: .horn, isStandaloneW: true))
                 if isCurrentBufferValidVietnamese() {
                     let next = renderWord()
                     displayedWord = next
@@ -575,6 +589,13 @@ public final class VietnameseEngine: @unchecked Sendable {
                 } else if units[idx].modifier == .none && lastModifierUndoKey != lowerChar {
                     units[idx].modifier = .circumflex
                     units[idx].modifierTrigger = lowerChar
+                    // Don't hijack an earlier vowel (e.g. "oa" + "o" -> "ôa", "oe" + "o" -> "ôe")
+                    // when it forms an invalid syllable; let literal "oao" / "oeo" pass through.
+                    if idx < units.count - 1 && !isCurrentBufferValidVietnamese() {
+                        units[idx].modifier = .none
+                        units[idx].modifierTrigger = nil
+                        return nil
+                    }
                     let next = renderWord()
                     displayedWord = next
                     return diffResult(from: previous, to: next)
@@ -595,9 +616,15 @@ public final class VietnameseEngine: @unchecked Sendable {
             if let idx = units.lastIndex(where: { $0.modifier == .breve || $0.modifier == .horn }),
                idx == units.count - 1 || units.last?.base == "u" || units.last?.base == "o" || units.last?.base == "a" {
                 let previous = displayedWord
-                for i in units.indices where units[i].modifier == .breve || units[i].modifier == .horn {
-                    units[i].modifier = .none
-                    units[i].modifierTrigger = nil
+                lastTransformWasUndo = true
+                if idx == units.count - 1 && units[idx].isStandaloneW {
+                    // Undo standalone 'w' -> 'ư' back to literal 'w'
+                    units.remove(at: idx)
+                } else {
+                    for i in units.indices where units[i].modifier == .breve || units[i].modifier == .horn {
+                        units[i].modifier = .none
+                        units[i].modifierTrigger = nil
+                    }
                 }
                 units.append(CharUnit(base: "w", isUppercase: rawChar.isUppercase))
                 lastModifierUndoKey = "w"

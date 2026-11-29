@@ -23,10 +23,25 @@ struct PowerToysCoreTests {
     @Test("Telex double-key undo for English words")
     func telexUndo() {
         let engine = VietnameseEngine(inputMethod: .telex)
-        #expect(engine.processString("pass ") == "pass ")
-        #expect(engine.processString("boss ") == "boss ")
-        #expect(engine.processString("aaa ") == "aaa ")
-        #expect(engine.processString("ddd ") == "ddd ")
+        #expect(engine.processString("tess ") == "tes ")
+        #expect(engine.processString("tesst ") == "test ")
+        #expect(engine.processString("tesss ") == "tess ")
+        #expect(engine.processString("TeSS ") == "TeS ")
+        #expect(engine.processString("pass ") == "pas ")
+        #expect(engine.processString("passs ") == "pass ")
+        #expect(engine.processString("boss ") == "bos ")
+        #expect(engine.processString("aaa ") == "aa ")
+        #expect(engine.processString("aaaa ") == "aaa ")
+        #expect(engine.processString("ddd ") == "dd ")
+        #expect(engine.processString("dddd ") == "ddd ")
+        #expect(engine.processString("aww ") == "aw ")
+        #expect(engine.processString("uww ") == "uw ")
+        #expect(engine.processString("ww ") == "w ")
+        #expect(engine.processString("WW ") == "W ")
+        #expect(engine.processString("www ") == "ww ")
+        #expect(engine.processString("tww ") == "tw ")
+        #expect(engine.processString("wword ") == "word ")
+        #expect(engine.processString("toanss ") == "toans ")
         #expect(engine.processString("toansz ") == "toan ")
     }
 
@@ -37,6 +52,7 @@ struct PowerToysCoreTests {
         #expect(engine.processString("d9u7o7ng2 ") == "đường ")
         #expect(engine.processString("a8n ") == "ăn ")
         #expect(engine.processString("toan10 ") == "toan ")
+        #expect(engine.processString("toan11 ") == "toan1 ")
     }
 
     @Test("Modern vs Traditional tone placement")
@@ -207,7 +223,7 @@ struct PowerToysCoreTests {
         #expect(engine.processString("center ") == "center ")
         #expect(engine.processString("case ") == "case ")
         #expect(engine.processString("server ") == "server ")
-        #expect(engine.processString("array ") == "array ")
+        #expect(engine.processString("arrray ") == "array ")
         #expect(engine.processString("firefox ") == "firefox ")
 
         // Ensure real complex Vietnamese words still work 100%
@@ -280,6 +296,8 @@ struct PowerToysCoreTests {
         #expect(simulate("tieens<t ") == "tiết ")
         // Backspace then type invalid coda letter -> rawChars stays in sync
         #expect(simulate("toans<l ") == "toasl ")
+        // Backspace after double-key undo -> rawChars stays synced to undone word
+        #expect(simulate("tess<t ") == "tet ")
     }
 
     @Test("CommunitySync decodes JSON and merges apps/macros without overriding dismissed or existing items")
@@ -306,5 +324,113 @@ struct PowerToysCoreTests {
         #expect(macroMerge.addedCount == 1)
         #expect(macroMerge.merged.first(where: { $0.trigger == "dc" })?.replacement == "custom")
         #expect(macroMerge.merged.first(where: { $0.trigger == "ko" })?.replacement == "không")
+    }
+
+    @Test("Comprehensive Vietnamese syllable, diphthong, triphthong, and typing order coverage")
+    func comprehensiveVietnameseCoverage() {
+        let telex = VietnameseEngine(inputMethod: .telex)
+        let vni = VietnameseEngine(inputMethod: .vni)
+
+        // 1. All diphthongs & triphthongs with various typing orders
+        let telexCases: [(String, String)] = [
+            // uyê + coda (both inline 'ee' and end-of-word 'e')
+            ("chuyeen ", "chuyên "),
+            ("chuyenef ", "chuyền "),
+            ("tuyeenr ", "tuyển "),
+            ("quyeets ", "quyết "),
+            ("nguyeexn ", "nguyễn "),
+            ("huyeenf ", "huyền "),
+            ("khuyeens ", "khuyến "),
+
+            // ươu / ươi with w at different positions
+            ("huwowu ", "hươu "),
+            ("huouw ", "hươu "),
+            ("ruwowuj ", "rượu "),
+            ("ruouwj ", "rượu "),
+            ("nguowif ", "người "),
+            ("nguoifw ", "người "),
+            ("nguoiwf ", "người "),
+            ("tuowif ", "tười "),
+            ("tuoiwf ", "tười "),
+            ("luowix ", "lưỡi "),
+            ("luoixw ", "lưỡi "),
+
+            // iêu / yêu with second 'e' at end
+            ("tieeus ", "tiếu "),
+            ("tieues ", "tiếu "),
+            ("yeeus ", "yếu "),
+            ("yeues ", "yếu "),
+
+            // uâ / oă / uă with modifier at end
+            ("tuaanf ", "tuần "),
+            ("tuanaf ", "tuần "),
+            ("xuaan ", "xuân "),
+            ("xuanaf ", "xuần "),
+            ("hoacwj ", "hoặc "),
+            ("quawnf ", "quằn "),
+            ("quanwf ", "quằn "),
+
+            // gi / qu special onsets
+            ("gif ", "gì "),
+            ("giaf ", "già "),
+            ("giuwax ", "giữa "),
+            ("gieengs ", "giếng "),
+            ("giuowngf ", "giường "),
+            ("quar ", "quả "),
+            ("quas ", "quá "),
+            ("quoocs ", "quốc "),
+            ("quocos ", "quốc "),
+            ("quee ", "quê "),
+            ("queef ", "quề "),
+
+            // Complex triphthongs & tone placement
+            ("khuys ", "khúy "),
+            ("khuyur ", "khuỷu "),
+            ("ngoanwf ", "ngoằn "),
+            ("ngoeof ", "ngoèo "),
+            ("oais ", "oái "),
+            ("oaos ", "oáo "),
+            ("oays ", "oáy "),
+            ("oeos ", "oéo "),
+            ("uais ", "uái "),
+            ("uaos ", "uáo "),
+            ("uays ", "uáy "),
+            ("uayas ", "uấy "),
+            ("uyas ", "uýa "),
+            ("uyus ", "uýu "),
+            ("xoong ", "xông "),
+            ("xooong ", "xoong "),
+
+            // Tone before coda vs after coda
+            ("toans ", "toán "),
+            ("toasn ", "toán "),
+            ("tieengs ", "tiếng "),
+            ("tieesng ", "tiếng "),
+            ("dduowcj ", "được "),
+            ("dduwocj ", "được "),
+            ("dduocwj ", "được "),
+        ]
+
+        for (input, expected) in telexCases {
+            #expect(telex.processString(input) == expected, "Telex failed for \(input)")
+        }
+
+        // 2. VNI equivalent cases
+        let vniCases: [(String, String)] = [
+            ("chuye6n2 ", "chuyền "),
+            ("quye6t1 ", "quyết "),
+            ("hu7o7u ", "hươu "),
+            ("ru7o7u5 ", "rượu "),
+            ("nguo7i2 ", "người "),
+            ("tua6n2 ", "tuần "),
+            ("hoac85 ", "hoặc "),
+            ("giu7a4 ", "giữa "),
+            ("quo6c1 ", "quốc "),
+            ("d9u7o7c5 ", "được "),
+        ]
+
+        for (input, expected) in vniCases {
+            #expect(vni.processString(input) == expected, "VNI failed for \(input)")
+        }
     }
 }

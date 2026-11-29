@@ -171,6 +171,39 @@ private struct MouseSettingsTab: View {
 
     var body: some View {
         Form {
+            Section("Thiết bị chuột ngoài đang kết nối") {
+                if appState.connectedExternalMice.isEmpty {
+                    HStack(spacing: 8) {
+                        Image(systemName: "computermouse")
+                            .foregroundStyle(.secondary)
+                        Text("Chưa phát hiện chuột ngoài (chỉ có Trackpad tích hợp)")
+                            .foregroundStyle(.secondary)
+                    }
+                } else {
+                    ForEach(appState.connectedExternalMice) { mouse in
+                        HStack {
+                            Image(systemName: "computermouse.fill")
+                                .foregroundStyle(.orange)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(mouse.name)
+                                    .font(.body)
+                                if let manufacturer = mouse.manufacturer {
+                                    Text(manufacturer)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                            Spacer()
+                            Text(mouse.displayTransport)
+                                .font(.caption)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 3)
+                                .background(.quaternary, in: Capsule())
+                        }
+                    }
+                }
+            }
+
             Section("Cuộn chuột ngoài (External Mouse)") {
                 Toggle("Cuộn mượt chuột ngoài (Smooth Scrolling)", isOn: $appState.smoothScrollingEnabled)
                 Toggle("Đảo chiều cuộn chuột ngoài (giữ nguyên Trackpad)", isOn: $appState.reverseMouseScroll)
