@@ -46,11 +46,8 @@ struct PowerToysApp: App {
             }
             .keyboardShortcut("q", modifiers: .command)
         } label: {
-            HStack(spacing: 3) {
-                Image(systemName: "wrench.and.screwdriver.fill")
-                Text(appState.isVietnameseEnabled ? "V" : "E")
-                    .font(.system(size: 12, weight: .bold, design: .rounded))
-            }
+            Image(systemName: appState.isVietnameseEnabled ? "v.square.fill" : "e.square")
+                .accessibilityLabel(appState.isVietnameseEnabled ? "MacPowerToys: Tiếng Việt" : "MacPowerToys: Tiếng Anh")
         }
 
         Window("Cài đặt MacPowerToys", id: "settings") {
