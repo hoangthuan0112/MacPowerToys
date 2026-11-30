@@ -213,20 +213,21 @@ private struct GeneralSettingsTab: View {
                 Text(L("settings.general.community.section"))
             } footer: {
                 HStack(spacing: 8) {
-                    if appState.isSyncingCommunity {
+                    if appState.isSyncingAll {
                         ProgressView().controlSize(.small)
                     }
                     if !appState.communitySyncStatus.isEmpty {
                         Text(appState.communitySyncStatus)
                             .font(.caption)
                             .foregroundStyle(.secondary)
-                            .lineLimit(2)
+                            .lineLimit(3)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer()
                     Button(L("settings.general.community.syncNow")) {
-                        Task { await appState.syncCommunityLists(includeMacroPresets: false) }
+                        Task { await appState.syncAll(includeMacroPresets: false) }
                     }
-                    .disabled(appState.isSyncingCommunity)
+                    .disabled(appState.isSyncingAll)
                 }
                 .padding(.top, 4)
             }
@@ -338,6 +339,7 @@ private struct MouseSettingsTab: View {
 
 private struct ExternalKeyboardTab: View {
     @ObservedObject var appState: AppState
+    @State private var isManagingCatalog = false
 
     private var needsAccessibilityForShortcuts: Bool {
         !appState.hasAccessibilityPermission
@@ -399,8 +401,40 @@ private struct ExternalKeyboardTab: View {
                 }
                 .padding(.top, 4)
             }
+
+            Section {
+                LabeledContent(L("settings.extKeyboard.catalog.builtIn"), value: KnownKeyboardCatalog.defaultNamesByKey.count.formatted())
+                LabeledContent(L("settings.extKeyboard.catalog.fromGithub"), value: appState.knownKeyboardNames.count.formatted())
+                Text(L("settings.extKeyboard.catalog.description"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } header: {
+                Text(L("settings.extKeyboard.catalog.section"))
+            } footer: {
+                HStack(spacing: 8) {
+                    if appState.syncingLists.contains(.keyboards) {
+                        ProgressView().controlSize(.small)
+                    }
+                    if let status = appState.syncStatus[.keyboards] {
+                        Text(status)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(2)
+                    }
+                    Spacer()
+                    Button(L("settings.sync.manage")) { isManagingCatalog = true }
+                    Button(L("settings.apps.syncGithub")) {
+                        Task { await appState.sync(.keyboards) }
+                    }
+                    .disabled(appState.syncingLists.contains(.keyboards))
+                }
+                .padding(.top, 4)
+            }
         }
         .formStyle(.grouped)
+        .sheet(isPresented: $isManagingCatalog) {
+            SyncedItemsSheet(appState: appState, list: .keyboards, title: L("settings.extKeyboard.catalog.section"))
+        }
         .onAppear { appState.refreshKeyboardRemapConflicts() }
     }
 }
@@ -732,6 +766,7 @@ private struct RecordKeyButton: View {
 private struct MacrosSettingsTab: View {
     @ObservedObject var appState: AppState
     @State private var isAdding = false
+    @State private var isManagingSynced = false
 
     var body: some View {
         Form {
@@ -749,8 +784,11 @@ private struct MacrosSettingsTab: View {
                                 .foregroundStyle(.secondary)
                             Text(macro.replacement)
                             Spacer()
+                            if appState.isSynced(macro.trigger, in: .macros) {
+                                SyncBadge()
+                            }
                             Button(role: .destructive) {
-                                appState.macros.removeAll { $0.id == macro.id }
+                                appState.removeMacro(macro)
                             } label: {
                                 Image(systemName: "trash")
                             }
@@ -764,14 +802,15 @@ private struct MacrosSettingsTab: View {
             } footer: {
                 ListActionBar(
                     addTitle: L("settings.macros.add"),
-                    isBusy: appState.isSyncingCommunity,
-                    status: appState.communitySyncStatus,
+                    isBusy: appState.syncingLists.contains(.macros),
+                    status: appState.syncStatus[.macros] ?? "",
                     onAdd: { isAdding = true }
                 ) {
                     Button(L("settings.macros.loadPresets")) {
-                        Task { await appState.syncCommunityLists(includeMacroPresets: true) }
+                        Task { await appState.sync(.macros) }
                     }
-                    .disabled(appState.isSyncingCommunity)
+                    .disabled(appState.syncingLists.contains(.macros))
+                    Button(L("settings.sync.manage")) { isManagingSynced = true }
                     Divider()
                     Button(L("settings.common.importJSON")) { appState.importMacrosFromFile() }
                     Button(L("settings.common.exportJSON")) { appState.exportMacrosToFile() }
@@ -782,9 +821,11 @@ private struct MacrosSettingsTab: View {
         .formStyle(.grouped)
         .sheet(isPresented: $isAdding) {
             AddMacroSheet(existingTriggers: Set(appState.macros.map(\.trigger))) { trigger, replacement in
-                appState.macros.removeAll { $0.trigger == trigger }
-                appState.macros.append(MacroEntry(trigger: trigger, replacement: replacement))
+                appState.addMacro(trigger: trigger, replacement: replacement)
             }
+        }
+        .sheet(isPresented: $isManagingSynced) {
+            SyncedItemsSheet(appState: appState, list: .macros, title: L("settings.sync.sheet.title.macros"))
         }
     }
 }
@@ -804,7 +845,6 @@ private struct ExcludedAppsTab: View {
                 title: L("settings.excludedApps.listTitle"),
                 emptyText: L("settings.excludedApps.empty"),
                 apps: appState.excludedApps,
-                defaults: SharedSettingsStore.defaultExcludedApps,
                 sheet: .init(
                     title: L("settings.excludedApps.sheet.title"),
                     message: L("settings.excludedApps.sheet.message"),
@@ -812,8 +852,7 @@ private struct ExcludedAppsTab: View {
                     tint: .green,
                     namePlaceholder: "Visual Studio Code",
                     bundlePlaceholder: "com.microsoft.VSCode"
-                ),
-                setApps: { appState.excludedApps = $0 }
+                )
             )
         }
         .formStyle(.grouped)
@@ -838,7 +877,6 @@ private struct GameModeTab: View {
                 title: L("settings.gameMode.listTitle"),
                 emptyText: L("settings.gameMode.empty"),
                 apps: appState.gameApps,
-                defaults: SharedSettingsStore.defaultGameApps,
                 sheet: .init(
                     title: L("settings.gameMode.sheet.title"),
                     message: L("settings.gameMode.sheet.message"),
@@ -846,8 +884,7 @@ private struct GameModeTab: View {
                     tint: .pink,
                     namePlaceholder: "League of Legends",
                     bundlePlaceholder: "com.riotgames.LeagueofLegends.GameClient"
-                ),
-                setApps: { appState.gameApps = $0 }
+                )
             )
         }
         .formStyle(.grouped)
@@ -862,12 +899,11 @@ private struct AppListSection: View {
     let title: String
     let emptyText: String
     let apps: [ExcludedApp]
-    let defaults: [ExcludedApp]
     let sheet: AddAppSheet.Style
-    let setApps: ([ExcludedApp]) -> Void
 
     @State private var isAdding = false
     @State private var isConfirmingReset = false
+    @State private var isManagingSynced = false
 
     var body: some View {
         Section {
@@ -883,6 +919,9 @@ private struct AppListSection: View {
                             Text(app.id).font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()
+                        if appState.isSynced(app.id, in: kind.list) {
+                            SyncBadge()
+                        }
                         Button(role: .destructive) {
                             appState.removeApp(id: app.id, kind: kind)
                         } label: {
@@ -898,14 +937,15 @@ private struct AppListSection: View {
         } footer: {
             ListActionBar(
                 addTitle: L("settings.apps.add"),
-                isBusy: appState.isSyncingCommunity,
-                status: appState.communitySyncStatus,
+                isBusy: appState.syncingLists.contains(kind.list),
+                status: appState.syncStatus[kind.list] ?? "",
                 onAdd: { isAdding = true }
             ) {
                 Button(L("settings.apps.syncGithub")) {
-                    Task { await appState.syncCommunityLists(includeMacroPresets: false) }
+                    Task { await appState.sync(kind.list) }
                 }
-                .disabled(appState.isSyncingCommunity)
+                .disabled(appState.syncingLists.contains(kind.list))
+                Button(L("settings.sync.manage")) { isManagingSynced = true }
                 Divider()
                 Button(L("settings.common.importJSON")) { appState.importAppsFromFile(kind: kind) }
                 Button(L("settings.common.exportJSON")) { appState.exportAppsToFile(kind: kind) }
@@ -919,8 +959,11 @@ private struct AppListSection: View {
                 appState.addApp(id: id, name: name, kind: kind)
             }
         }
+        .sheet(isPresented: $isManagingSynced) {
+            SyncedItemsSheet(appState: appState, list: kind.list, title: title)
+        }
         .confirmationDialog(L("settings.apps.resetDialog.title"), isPresented: $isConfirmingReset) {
-            Button(L("settings.common.restore"), role: .destructive) { setApps(defaults) }
+            Button(L("settings.common.restore"), role: .destructive) { appState.restoreDefaultApps(kind: kind) }
         } message: {
             Text(L("settings.apps.resetDialog.message"))
         }
@@ -998,6 +1041,163 @@ private extension View {
             .buttonStyle(.bordered)
             .menuIndicator(.hidden)
             .fixedSize()
+    }
+}
+
+// MARK: - Sync provenance
+
+/// Small tag on items that were added by GitHub sync rather than by the user.
+private struct SyncBadge: View {
+    var body: some View {
+        Label(L("settings.sync.badge"), systemImage: "arrow.down.circle")
+            .labelStyle(.titleAndIcon)
+            .font(.caption2)
+            .foregroundStyle(.secondary)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 2)
+            .background(.quaternary, in: Capsule())
+            .help(L("settings.sync.badgeHelp"))
+    }
+}
+
+/// Lists what GitHub sync added to one list, with undo / remove, plus items the user removed
+/// that sync won't add back. Items the user added themselves never appear here.
+private struct SyncedItemsSheet: View {
+    @ObservedObject var appState: AppState
+    let list: CommunityList
+    let title: String
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var query = ""
+    @State private var isConfirmingRemoveAll = false
+
+    private func filtered(_ items: [AppState.SyncedItem]) -> [AppState.SyncedItem] {
+        let q = query.trimmingCharacters(in: .whitespaces)
+        guard !q.isEmpty else { return items }
+        return items.filter { $0.title.localizedCaseInsensitiveContains(q) || $0.subtitle.localizedCaseInsensitiveContains(q) }
+    }
+
+    var body: some View {
+        let synced = appState.syncedItems(in: list)
+        let hidden = appState.hiddenItems(in: list)
+
+        VStack(spacing: 0) {
+            Form {
+                Section {
+                    HStack(alignment: .top, spacing: 12) {
+                        Image(systemName: "arrow.down.circle.fill")
+                            .font(.system(size: 18, weight: .medium))
+                            .foregroundStyle(.white)
+                            .frame(width: 36, height: 36)
+                            .background(Color.blue.gradient, in: RoundedRectangle(cornerRadius: 8))
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(title).font(.headline)
+                            Text(L("settings.sync.sheet.message"))
+                                .font(.callout)
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .padding(.vertical, 4)
+                    if synced.count + hidden.count > 12 {
+                        TextField(L("settings.sync.search"), text: $query)
+                    }
+                }
+
+                Section {
+                    if synced.isEmpty {
+                        Text(L("settings.sync.sheet.emptySynced"))
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach(filtered(synced)) { item in
+                            HStack {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(item.title).fontWeight(.medium)
+                                    if !item.subtitle.isEmpty {
+                                        Text(item.subtitle).font(.caption).foregroundStyle(.secondary)
+                                    }
+                                }
+                                Spacer()
+                                if item.isFromLastSync {
+                                    Text(L("settings.sync.lastSyncTag"))
+                                        .font(.caption2)
+                                        .foregroundStyle(.blue)
+                                }
+                                Button(role: .destructive) {
+                                    appState.removeSyncedItems([item.id], in: list)
+                                } label: {
+                                    Image(systemName: "trash")
+                                }
+                                .buttonStyle(.borderless)
+                                .help(L("settings.common.delete"))
+                            }
+                        }
+                    }
+                } header: {
+                    Text(L("settings.sync.sheet.synced", synced.count))
+                } footer: {
+                    HStack {
+                        Spacer()
+                        Button(L("settings.sync.undoLast")) { appState.undoLastSync(list) }
+                            .disabled(!appState.canUndoLastSync(list))
+                        Button(L("settings.sync.removeAll"), role: .destructive) { isConfirmingRemoveAll = true }
+                            .disabled(synced.isEmpty)
+                    }
+                    .padding(.top, 4)
+                }
+
+                Section {
+                    if hidden.isEmpty {
+                        Text(L("settings.sync.sheet.emptyHidden"))
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach(filtered(hidden)) { item in
+                            HStack {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(item.title)
+                                    if !item.subtitle.isEmpty {
+                                        Text(item.subtitle).font(.caption).foregroundStyle(.secondary)
+                                    }
+                                }
+                                Spacer()
+                                Button(L("settings.sync.allowAgain")) {
+                                    appState.allowAgain([item.id], in: list)
+                                }
+                            }
+                        }
+                    }
+                } header: {
+                    Text(L("settings.sync.sheet.hidden", hidden.count))
+                } footer: {
+                    Text(L("settings.sync.sheet.hiddenFooter"))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .formStyle(.grouped)
+
+            Divider()
+
+            HStack(spacing: 8) {
+                if let status = appState.syncStatus[list] {
+                    Text(status)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                }
+                Spacer()
+                Button(L("settings.sync.done")) { dismiss() }
+                    .keyboardShortcut(.defaultAction)
+                    .controlSize(.large)
+            }
+            .padding(20)
+        }
+        .frame(width: 520, height: 560)
+        .confirmationDialog(L("settings.sync.removeAllConfirm.title"), isPresented: $isConfirmingRemoveAll) {
+            Button(L("settings.sync.removeAll"), role: .destructive) { appState.removeAllSyncedItems(in: list) }
+        } message: {
+            Text(L("settings.sync.removeAllConfirm.message", synced.count))
+        }
     }
 }
 

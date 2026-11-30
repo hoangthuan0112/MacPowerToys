@@ -154,6 +154,16 @@ public final class SharedSettingsStore: @unchecked Sendable {
         static let appliedKeyboardRemapDeviceKeys = "powertoys.appliedKeyboardRemapDeviceKeys"
         static let knownKeyboardNames = "powertoys.knownKeyboardNames"
         static let appLanguage = "powertoys.appLanguage"
+        static let knownKeyboardNamesBeforeLastSync = "powertoys.knownKeyboardNames.beforeLastSync"
+        static func syncedIDs(_ list: CommunityList) -> String { "powertoys.syncedIDs.\(list.rawValue)" }
+        static func lastSyncAddedIDs(_ list: CommunityList) -> String { "powertoys.lastSyncAddedIDs.\(list.rawValue)" }
+        static func dismissedIDs(_ list: CommunityList) -> String {
+            switch list {
+            case .excludedApps: return dismissedExcludedAppIDs
+            case .gameApps: return dismissedGameAppIDs
+            case .macros, .keyboards: return "powertoys.dismissedIDs.\(list.rawValue)"
+            }
+        }
     }
 
     private let defaults: UserDefaults
@@ -438,13 +448,54 @@ public final class SharedSettingsStore: @unchecked Sendable {
     // MARK: - Community Sync & Dismissed IDs
 
     public var dismissedExcludedAppIDs: Set<String> {
-        get { Set(defaults.stringArray(forKey: Keys.dismissedExcludedAppIDs) ?? []) }
-        set { defaults.set(Array(newValue).sorted(), forKey: Keys.dismissedExcludedAppIDs) }
+        get { dismissedIDs(for: .excludedApps) }
+        set { setDismissedIDs(newValue, for: .excludedApps) }
     }
 
     public var dismissedGameAppIDs: Set<String> {
-        get { Set(defaults.stringArray(forKey: Keys.dismissedGameAppIDs) ?? []) }
-        set { defaults.set(Array(newValue).sorted(), forKey: Keys.dismissedGameAppIDs) }
+        get { dismissedIDs(for: .gameApps) }
+        set { setDismissedIDs(newValue, for: .gameApps) }
+    }
+
+    /// IDs (bundle IDs, macro triggers or `VID:PID` keys) the user removed; sync never re-adds them.
+    public func dismissedIDs(for list: CommunityList) -> Set<String> {
+        stringSet(forKey: Keys.dismissedIDs(list))
+    }
+
+    public func setDismissedIDs(_ ids: Set<String>, for list: CommunityList) {
+        setStringSet(ids, forKey: Keys.dismissedIDs(list))
+    }
+
+    /// IDs of items that were added by GitHub sync (not by the user). Used to tell them apart and undo them.
+    public func syncedIDs(for list: CommunityList) -> Set<String> {
+        stringSet(forKey: Keys.syncedIDs(list))
+    }
+
+    public func setSyncedIDs(_ ids: Set<String>, for list: CommunityList) {
+        setStringSet(ids, forKey: Keys.syncedIDs(list))
+    }
+
+    /// IDs added by the most recent sync of `list`, for "Undo Last Sync".
+    public func lastSyncAddedIDs(for list: CommunityList) -> Set<String> {
+        stringSet(forKey: Keys.lastSyncAddedIDs(list))
+    }
+
+    public func setLastSyncAddedIDs(_ ids: Set<String>, for list: CommunityList) {
+        setStringSet(ids, forKey: Keys.lastSyncAddedIDs(list))
+    }
+
+    /// Synced keyboard names as they were before the last keyboard catalog sync (`nil` = nothing to undo).
+    public var knownKeyboardNamesBeforeLastSync: [String: String]? {
+        get { defaults.dictionary(forKey: Keys.knownKeyboardNamesBeforeLastSync) as? [String: String] }
+        set { defaults.set(newValue, forKey: Keys.knownKeyboardNamesBeforeLastSync) }
+    }
+
+    private func stringSet(forKey key: String) -> Set<String> {
+        Set(defaults.stringArray(forKey: key) ?? [])
+    }
+
+    private func setStringSet(_ ids: Set<String>, forKey key: String) {
+        defaults.set(Array(ids).sorted(), forKey: key)
     }
 
     public var autoSyncCommunityEnabled: Bool {

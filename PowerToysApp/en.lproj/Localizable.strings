@@ -47,7 +47,7 @@
 "settings.general.permissions.grant" = "Grant Access…";
 "settings.general.community.section" = "Community Lists";
 "settings.general.community.autoSync" = "Auto-sync from GitHub (every 24h)";
-"settings.general.community.description" = "Updates community-contributed excluded apps and game lists.";
+"settings.general.community.description" = "Updates excluded apps, games and keyboard names contributed by the community. Each list also has its own Sync button.";
 "settings.general.community.syncNow" = "Sync Now";
 "settings.general.about.section" = "About";
 "settings.general.about.version" = "Version";
@@ -175,13 +175,25 @@
 "settings.extKeyboard.warnings.tooManyShortcuts" = "Up to 8 different shortcuts are supported; %d shortcut rules are skipped.";
 
 /* Sync & Import Status */
-"sync.added.excludedApps" = "+%d excluded apps";
-"sync.added.games" = "+%d games";
-"sync.added.macros" = "+%d macros";
-"sync.added.keyboards" = "%d keyboard names";
-"sync.upToDate" = "Already up to date with GitHub";
-"sync.synced" = "Synced: %@";
+"sync.excludedApps.added" = "Added %d excluded apps from GitHub";
+"sync.excludedApps.upToDate" = "No new excluded apps on GitHub";
+"sync.gameApps.added" = "Added %d games from GitHub";
+"sync.gameApps.upToDate" = "No new games on GitHub";
+"sync.macros.added" = "Added %d preset macros from GitHub";
+"sync.macros.upToDate" = "No new preset macros on GitHub";
+"sync.keyboards.changed" = "Keyboard names from GitHub: %d new, %d updated";
+"sync.keyboards.upToDate" = "No new keyboard names on GitHub (the built-in list is already current)";
+"sync.list.excludedApps" = "Excluded apps";
+"sync.list.gameApps" = "Games";
+"sync.list.macros" = "Macros";
+"sync.list.keyboards" = "Keyboard names";
+"sync.part.changed" = "%@: %@";
+"sync.part.upToDate" = "%@: no changes";
+"sync.part.failed" = "%@: failed";
 "sync.failed" = "Sync failed: %@";
+"sync.removed" = "Removed %d items added by sync";
+"sync.undo.done" = "Undid last sync: removed %d items it added";
+"sync.undo.keyboards" = "Restored keyboard names from before the last sync";
 "import.macros.added" = "Imported +%d macros";
 "import.macros.none" = "No new macros to import";
 "import.macros.invalid" = "Invalid macros JSON file";
@@ -189,3 +201,28 @@
 "import.apps.excludedAdded" = "Imported +%d excluded apps";
 "import.apps.gameAdded" = "Imported +%d games";
 "keyboardRemap.applyFailed" = "Failed to apply keymap for %@: %@";
+
+/* Sync provenance */
+"settings.sync.manage" = "Manage Synced Items…";
+"settings.sync.badge" = "GitHub";
+"settings.sync.badgeHelp" = "Added by GitHub sync. Items you add yourself have no tag.";
+"settings.sync.sheet.message" = "Only items that GitHub sync added are listed here. Items you added yourself are never changed by Undo or Remove.";
+"settings.sync.sheet.synced" = "Added by sync (%d)";
+"settings.sync.sheet.emptySynced" = "Nothing in this list came from GitHub sync.";
+"settings.sync.sheet.hidden" = "Removed – sync won't add again (%d)";
+"settings.sync.sheet.emptyHidden" = "No removed items.";
+"settings.sync.sheet.hiddenFooter" = "Allow an item again and the next sync will add it back.";
+"settings.sync.sheet.title.macros" = "Preset Macros";
+"settings.sync.lastSyncTag" = "last sync";
+"settings.sync.undoLast" = "Undo Last Sync";
+"settings.sync.removeAll" = "Remove All Synced";
+"settings.sync.removeAllConfirm.title" = "Remove all items added by sync?";
+"settings.sync.removeAllConfirm.message" = "%d items will be removed and won't be added again by sync. Items you added yourself are kept.";
+"settings.sync.allowAgain" = "Allow Again";
+"settings.sync.search" = "Search";
+"settings.sync.done" = "Done";
+"settings.sync.builtInName" = "built-in: %@";
+"settings.extKeyboard.catalog.section" = "Keyboard Name Catalog";
+"settings.extKeyboard.catalog.builtIn" = "Built-in names";
+"settings.extKeyboard.catalog.fromGithub" = "Names from GitHub";
+"settings.extKeyboard.catalog.description" = "Names shown for keyboards that report a generic name, looked up by VID:PID. Names from GitHub override the built-in list; a name you give a keyboard yourself always wins.";
