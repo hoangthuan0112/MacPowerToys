@@ -96,6 +96,11 @@
 "settings.extKeyboard.addPreset" = "Add Preset";
 "settings.extKeyboard.moreOptions" = "More options";
 "settings.extKeyboard.addRule" = "Add Rule…";
+"settings.extKeyboard.rename" = "Rename Keyboard…";
+"settings.extKeyboard.renameDialog.title" = "Rename Keyboard";
+"settings.extKeyboard.renameDialog.message" = "Enter a custom name for “%@”.";
+"settings.extKeyboard.renameDialog.placeholder" = "e.g. Akko SPR 75";
+"settings.extKeyboard.renameDialog.reset" = "Use Default Name";
 "settings.extKeyboard.resetDialog.title" = "Restore default keymap for “%@”?";
 "settings.extKeyboard.resetDialog.message" = "All rules for this keyboard will be removed.";
 
@@ -129,6 +134,7 @@
 "settings.common.importJSON" = "Import JSON…";
 "settings.common.exportJSON" = "Export JSON…";
 "settings.common.cancel" = "Cancel";
+"settings.common.save" = "Save";
 "settings.common.add" = "Add";
 "settings.common.replace" = "Replace";
 "settings.list.moreHelp" = "Sync, Import/Export…";
@@ -144,17 +150,35 @@
 "settings.addMacro.replacement" = "Replace with";
 "settings.addMacro.replacementPlaceholder" = "Vietnam";
 "settings.addMacro.duplicate" = "“%@” already exists; its replacement will be overwritten.";
+"settings.extKeyboard.editRule" = "Edit Rule";
+"settings.addRemap.editTitle" = "Edit Key Remap Rule";
+"settings.addRemap.save" = "Save";
 "settings.addRemap.title" = "Add Key Remap Rule";
 "settings.addRemap.message" = "When pressing the source key on this keyboard, macOS will receive the target key.";
 "settings.addRemap.fromKey" = "From Key";
 "settings.addRemap.toKey" = "To Key";
 "settings.addRemap.sameKey" = "Source and target keys must be different.";
 "settings.addRemap.duplicate" = "A rule for this key already exists and will be replaced.";
+"settings.addRemap.pressKey" = "Press Key…";
+"settings.addRemap.recording" = "Waiting for a key… (click to cancel)";
+"settings.addRemap.targetKind" = "Change To";
+"settings.addRemap.targetKey" = "Single Key";
+"settings.addRemap.targetShortcut" = "Shortcut";
+"settings.addRemap.shortcut" = "Shortcut";
+"settings.addRemap.recordShortcut" = "Record…";
+"settings.addRemap.modifiers" = "Modifiers";
+"settings.addRemap.shortcutKey" = "Key";
+"settings.addRemap.shortcutNote" = "Shortcuts are sent through the app's event tap, so they need Accessibility permission and don't work in password fields (Secure Input). The source key is remapped to a spare F13–F20 key on this keyboard.";
+"settings.addRemap.ambiguousKey" = "macOS reports this key the same as F13–F15/Help. If your keyboard has a real F13 key, pick it from the list instead.";
+"settings.addRemap.unknownKey" = "Unrecognized key (code %d). Please pick it from the list.";
+"settings.extKeyboard.warnings.shortcutAccessibility" = "Some rules map a key to a shortcut, but the app has no Accessibility permission, so those rules are not active.";
+"settings.extKeyboard.warnings.tooManyShortcuts" = "Up to 8 different shortcuts are supported; %d shortcut rules are skipped.";
 
 /* Sync & Import Status */
 "sync.added.excludedApps" = "+%d excluded apps";
 "sync.added.games" = "+%d games";
 "sync.added.macros" = "+%d macros";
+"sync.added.keyboards" = "%d keyboard names";
 "sync.upToDate" = "Already up to date with GitHub";
 "sync.synced" = "Synced: %@";
 "sync.failed" = "Sync failed: %@";

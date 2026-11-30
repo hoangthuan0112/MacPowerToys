@@ -152,6 +152,7 @@ public final class SharedSettingsStore: @unchecked Sendable {
         static let keyboardRemapEnabled = "powertoys.keyboardRemapEnabled"
         static let keyboardProfiles = "powertoys.keyboardProfiles"
         static let appliedKeyboardRemapDeviceKeys = "powertoys.appliedKeyboardRemapDeviceKeys"
+        static let knownKeyboardNames = "powertoys.knownKeyboardNames"
         static let appLanguage = "powertoys.appLanguage"
     }
 
@@ -421,6 +422,17 @@ public final class SharedSettingsStore: @unchecked Sendable {
     public var appliedKeyboardRemapDeviceKeys: Set<String> {
         get { Set(defaults.stringArray(forKey: Keys.appliedKeyboardRemapDeviceKeys) ?? []) }
         set { defaults.set(Array(newValue).sorted(), forKey: Keys.appliedKeyboardRemapDeviceKeys) }
+    }
+
+    /// Updatable VID:PID → keyboard name map synced from community catalog.
+    public var knownKeyboardNames: [String: String] {
+        get {
+            (defaults.dictionary(forKey: Keys.knownKeyboardNames) as? [String: String]) ?? [:]
+        }
+        set {
+            defaults.set(newValue, forKey: Keys.knownKeyboardNames)
+            postDarwinNotification()
+        }
     }
 
     // MARK: - Community Sync & Dismissed IDs

@@ -8,6 +8,8 @@ import PowerToysCore
 /// 1. Vietnamese IME (Telex / VNI / Macro) via Backspace + Unicode synthesis
 /// 2. Discrete external mouse scroll reversal & speed multiplier (Trackpad untouched)
 /// 3. Side mouse buttons (3/4) mapped to Back / Forward (Cmd+[ / Cmd+])
+/// 4. External keyboard "key → shortcut" rules: `hidutil` remaps the key to a slot key (F13-F20)
+///    on that keyboard only, and the slot key is turned into the shortcut here.
 @MainActor
 final class InputHookManager {
     private static let syntheticEventMarker: Int64 = 0x4D50_5459 // "MPTY"
@@ -26,6 +28,12 @@ final class InputHookManager {
     private var cachedGameBundleIDs: Set<String> = []
     private var spotlightGuardUntil: CFAbsoluteTime = 0
     private var spotlightCaretMoved = false
+    /// Slot virtual key code → shortcut to post (see `KeyboardRemapPlanner`).
+    var shortcutSlots: [UInt16: KeyShortcut] = [:]
+    /// While set, the next non-modifier key press is handed here and swallowed. The tap sees it
+    /// before system shortcuts (⇧⌘4, ⌘Space…), which an in-app NSEvent monitor never receives.
+    var shortcutCaptureHandler: ((UInt16, UInt64) -> Void)?
+    var isRunning: Bool { eventTap != nil }
 
     init(settings: SharedSettingsStore = .shared) {
         self.settings = settings
@@ -58,6 +66,7 @@ final class InputHookManager {
 
         let mask: CGEventMask =
             (1 << CGEventType.keyDown.rawValue) |
+            (1 << CGEventType.keyUp.rawValue) |
             (1 << CGEventType.leftMouseDown.rawValue) |
             (1 << CGEventType.rightMouseDown.rawValue) |
             (1 << CGEventType.otherMouseDown.rawValue) |
@@ -112,6 +121,21 @@ final class InputHookManager {
 
         if event.getIntegerValueField(.eventSourceUserData) == Self.syntheticEventMarker {
             return Unmanaged.passUnretained(event)
+        }
+
+        if let capture = shortcutCaptureHandler, type == .keyDown || type == .keyUp {
+            let code = UInt16(truncatingIfNeeded: event.getIntegerValueField(.keyboardEventKeycode))
+            if type == .keyDown, event.getIntegerValueField(.keyboardEventAutorepeat) == 0 {
+                shortcutCaptureHandler = nil
+                capture(code, event.flags.rawValue & KeyShortcut.allFlags)
+            }
+            return nil
+        }
+
+        if (type == .keyDown || type == .keyUp), !shortcutSlots.isEmpty,
+           let shortcut = shortcutSlots[UInt16(truncatingIfNeeded: event.getIntegerValueField(.keyboardEventKeycode))] {
+            postShortcut(shortcut, keyDown: type == .keyDown, like: event)
+            return nil
         }
 
         // Mouse scroll wheel handling (external discrete mouse only)
@@ -210,6 +234,19 @@ final class InputHookManager {
     }
 
     // MARK: - Keyboard Handling
+
+    /// Posts the shortcut instead of the slot key. Key repeat follows the physical key.
+    private func postShortcut(_ shortcut: KeyShortcut, keyDown: Bool, like original: CGEvent) {
+        if keyDown { engine.reset() }
+        let source = CGEventSource(stateID: .hidSystemState)
+        guard let event = CGEvent(keyboardEventSource: source, virtualKey: CGKeyCode(shortcut.keyCode), keyDown: keyDown) else {
+            return
+        }
+        event.flags = CGEventFlags(rawValue: shortcut.modifiers)
+        event.setIntegerValueField(.keyboardEventAutorepeat, value: original.getIntegerValueField(.keyboardEventAutorepeat))
+        event.setIntegerValueField(.eventSourceUserData, value: Self.syntheticEventMarker)
+        event.post(tap: .cgSessionEventTap)
+    }
 
     private func handleKeyDown(_ event: CGEvent) -> Unmanaged<CGEvent>? {
         guard settings.isVietnameseEnabled else {

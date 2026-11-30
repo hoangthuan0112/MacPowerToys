@@ -1,0 +1,8230 @@
+[
+  {
+    "id": "7:7",
+    "name": "gg86"
+  },
+  {
+    "id": "17:17",
+    "name": "SHADOW80"
+  },
+  {
+    "id": "21:16715",
+    "name": "Atlantis PS17"
+  },
+  {
+    "id": "40:51716",
+    "name": "is0GR"
+  },
+  {
+    "id": "106:96",
+    "name": "Jels60"
+  },
+  {
+    "id": "106:136",
+    "name": "Jels88"
+  },
+  {
+    "id": "222:96",
+    "name": "M60S"
+  },
+  {
+    "id": "222:97",
+    "name": "M60H"
+  },
+  {
+    "id": "222:98",
+    "name": "M60H"
+  },
+  {
+    "id": "222:128",
+    "name": "Mode Eighty M80S"
+  },
+  {
+    "id": "222:129",
+    "name": "Mode Eighty M80H"
+  },
+  {
+    "id": "222:130",
+    "name": "M80V2 S"
+  },
+  {
+    "id": "222:131",
+    "name": "M80V2 H"
+  },
+  {
+    "id": "222:22355",
+    "name": "Mode M256W-S Alpha"
+  },
+  {
+    "id": "222:22356",
+    "name": "Mode M256W-H Alpha"
+  },
+  {
+    "id": "222:25958",
+    "name": "Mode SixtyFive HA Alpha"
+  },
+  {
+    "id": "222:25972",
+    "name": "Mode SixtyFive HI Alpha"
+  },
+  {
+    "id": "222:25987",
+    "name": "Mode SixtyFive M65S"
+  },
+  {
+    "id": "222:26213",
+    "name": "Mode M65V2"
+  },
+  {
+    "id": "222:26229",
+    "name": "Mode M75V2"
+  },
+  {
+    "id": "222:30066",
+    "name": "Mode SeventyFive H"
+  },
+  {
+    "id": "222:30083",
+    "name": "Mode SeventyFive S"
+  },
+  {
+    "id": "250:8224",
+    "name": "Gentleman 65"
+  },
+  {
+    "id": "345:391",
+    "name": "ProjectKB Signature87"
+  },
+  {
+    "id": "345:42780",
+    "name": "ProjectKB Alice"
+  },
+  {
+    "id": "512:58880",
+    "name": "Wampus"
+  },
+  {
+    "id": "865:2",
+    "name": "desire65"
+  },
+  {
+    "id": "935:4",
+    "name": "p01 ultra"
+  },
+  {
+    "id": "936:26611",
+    "name": "Preonic Rev2"
+  },
+  {
+    "id": "936:42233",
+    "name": "OLKB PLANCK REV6.1"
+  },
+  {
+    "id": "936:42569",
+    "name": "OLKB Preonic Rev3"
+  },
+  {
+    "id": "936:44545",
+    "name": "OLKB Planck rev4"
+  },
+  {
+    "id": "1040:24672",
+    "name": "glacier80"
+  },
+  {
+    "id": "1155:41842",
+    "name": "Geekboards Macropad v2"
+  },
+  {
+    "id": "1240:59000",
+    "name": "QVEX Lynepad"
+  },
+  {
+    "id": "1240:59290",
+    "name": "DigiCarpice"
+  },
+  {
+    "id": "1240:59377",
+    "name": "DigiCarp65"
+  },
+  {
+    "id": "1240:59498",
+    "name": "Aozora"
+  },
+  {
+    "id": "1240:59521",
+    "name": "BumbleBee"
+  },
+  {
+    "id": "1240:59535",
+    "name": "Ellora65"
+  },
+  {
+    "id": "1240:59536",
+    "name": "Glacier"
+  },
+  {
+    "id": "1240:59575",
+    "name": "h65_hotswap"
+  },
+  {
+    "id": "1240:59578",
+    "name": "naked48"
+  },
+  {
+    "id": "1240:59582",
+    "name": "Rotor"
+  },
+  {
+    "id": "1240:59625",
+    "name": "h08"
+  },
+  {
+    "id": "1240:59636",
+    "name": "Lain"
+  },
+  {
+    "id": "1240:59702",
+    "name": "Macrowo Pad"
+  },
+  {
+    "id": "1240:59748",
+    "name": "Walter"
+  },
+  {
+    "id": "1240:59749",
+    "name": "Feels65"
+  },
+  {
+    "id": "1240:59756",
+    "name": "Siris"
+  },
+  {
+    "id": "1240:59762",
+    "name": "Peac Design - PLX"
+  },
+  {
+    "id": "1240:59780",
+    "name": "Equator"
+  },
+  {
+    "id": "1240:59833",
+    "name": "Dango40"
+  },
+  {
+    "id": "1240:59876",
+    "name": "h65"
+  },
+  {
+    "id": "1240:59949",
+    "name": "The Galleon"
+  },
+  {
+    "id": "1240:59963",
+    "name": "Zinc"
+  },
+  {
+    "id": "1240:59972",
+    "name": "Koalafications"
+  },
+  {
+    "id": "1240:59983",
+    "name": "Dozen0"
+  },
+  {
+    "id": "1240:59987",
+    "name": "KL-90"
+  },
+  {
+    "id": "1240:59988",
+    "name": "ErgoArrows"
+  },
+  {
+    "id": "1240:59989",
+    "name": "NKNL7JP"
+  },
+  {
+    "id": "1240:59990",
+    "name": "NKNL7EN"
+  },
+  {
+    "id": "1240:60008",
+    "name": "Joypad"
+  },
+  {
+    "id": "1240:60014",
+    "name": "Nodu"
+  },
+  {
+    "id": "1240:60073",
+    "name": "ibis"
+  },
+  {
+    "id": "1240:60081",
+    "name": "UnSplit"
+  },
+  {
+    "id": "1240:60100",
+    "name": "Bebol"
+  },
+  {
+    "id": "1240:60101",
+    "name": "Beegboy"
+  },
+  {
+    "id": "1240:60104",
+    "name": "aleth42"
+  },
+  {
+    "id": "1240:60135",
+    "name": "7splus"
+  },
+  {
+    "id": "1240:60143",
+    "name": "Astro65"
+  },
+  {
+    "id": "1240:60147",
+    "name": "Trifecta"
+  },
+  {
+    "id": "1240:60172",
+    "name": "Retropad"
+  },
+  {
+    "id": "1240:60174",
+    "name": "Pandamic"
+  },
+  {
+    "id": "1240:60187",
+    "name": "h660s"
+  },
+  {
+    "id": "1240:60205",
+    "name": "Lily58"
+  },
+  {
+    "id": "1240:60206",
+    "name": "Lily58 R2G"
+  },
+  {
+    "id": "1240:60239",
+    "name": "jisplit89"
+  },
+  {
+    "id": "1240:60243",
+    "name": "CowFish"
+  },
+  {
+    "id": "1240:60249",
+    "name": "Rapid Capture Plan"
+  },
+  {
+    "id": "1240:60252",
+    "name": "naked60"
+  },
+  {
+    "id": "1240:60255",
+    "name": "7sKB"
+  },
+  {
+    "id": "1240:60256",
+    "name": "Choc Taro"
+  },
+  {
+    "id": "1240:60350",
+    "name": "h60"
+  },
+  {
+    "id": "1240:60376",
+    "name": "h10"
+  },
+  {
+    "id": "1240:60437",
+    "name": "Slice RGB rev1"
+  },
+  {
+    "id": "1240:60439",
+    "name": "Slice Rev 1"
+  },
+  {
+    "id": "1240:60545",
+    "name": "LZ Physix"
+  },
+  {
+    "id": "1240:60570",
+    "name": "h75 - Singa V3"
+  },
+  {
+    "id": "1240:60575",
+    "name": "sm68"
+  },
+  {
+    "id": "1240:60578",
+    "name": "h88"
+  },
+  {
+    "id": "1240:60648",
+    "name": "hbcp"
+  },
+  {
+    "id": "1240:60649",
+    "name": "h87a"
+  },
+  {
+    "id": "1240:61138",
+    "name": "Drop CTRL"
+  },
+  {
+    "id": "1240:61139",
+    "name": "Drop ALT"
+  },
+  {
+    "id": "1241:513",
+    "name": "Ducky One"
+  },
+  {
+    "id": "1241:41169",
+    "name": "Varmilo VA68M V2"
+  },
+  {
+    "id": "1241:41619",
+    "name": "Obins Anne Pro 2"
+  },
+  {
+    "id": "1278:33",
+    "name": "HHKB Professional Hybrid"
+  },
+  {
+    "id": "1452:615",
+    "name": "Apple Magic Keyboard"
+  },
+  {
+    "id": "1452:666",
+    "name": "Apple Magic Keyboard with Numeric Keypad"
+  },
+  {
+    "id": "1452:668",
+    "name": "Apple Magic Keyboard with Touch ID"
+  },
+  {
+    "id": "1605:1",
+    "name": "GHS.RAR"
+  },
+  {
+    "id": "1605:2",
+    "name": "GHS.XLS"
+  },
+  {
+    "id": "1605:4099",
+    "name": "GHS.JEM"
+  },
+  {
+    "id": "1605:8195",
+    "name": "GHS.JEM"
+  },
+  {
+    "id": "1815:1",
+    "name": "Nightly Boards [n]87"
+  },
+  {
+    "id": "1815:3",
+    "name": "Nightly Boards [n]2"
+  },
+  {
+    "id": "2131:256",
+    "name": "HHKB Professional"
+  },
+  {
+    "id": "2131:273",
+    "name": "Realforce R2"
+  },
+  {
+    "id": "2131:320",
+    "name": "Realforce R3"
+  },
+  {
+    "id": "2343:2",
+    "name": "Noon"
+  },
+  {
+    "id": "3141:28992",
+    "name": "Ajazz AK820 Pro"
+  },
+  {
+    "id": "3385:1",
+    "name": "Plaid"
+  },
+  {
+    "id": "4199:25196",
+    "name": "Blueberry"
+  },
+  {
+    "id": "4375:3598",
+    "name": "Enclave-1"
+  },
+  {
+    "id": "4617:8963",
+    "name": "Keyboardio Atreus"
+  },
+  {
+    "id": "4617:9000",
+    "name": "ErgoDone"
+  },
+  {
+    "id": "4617:13110",
+    "name": "franky36"
+  },
+  {
+    "id": "4617:14133",
+    "name": "Jiran"
+  },
+  {
+    "id": "4617:18713",
+    "name": "Djinn"
+  },
+  {
+    "id": "4617:29495",
+    "name": "MacroPad12"
+  },
+  {
+    "id": "4617:41445",
+    "name": "Atreus"
+  },
+  {
+    "id": "4617:45461",
+    "name": "Big Switch"
+  },
+  {
+    "id": "4617:48869",
+    "name": "Vitamins Included"
+  },
+  {
+    "id": "4617:56064",
+    "name": "Eternal Keypad"
+  },
+  {
+    "id": "4919:24583",
+    "name": "Launch Pad"
+  },
+  {
+    "id": "4919:24599",
+    "name": "JNAO"
+  },
+  {
+    "id": "5172:12288",
+    "name": "Irene"
+  },
+  {
+    "id": "5824:10203",
+    "name": "Dm9Records Tartan"
+  },
+  {
+    "id": "5840:5201",
+    "name": "Snappy Pad v1"
+  },
+  {
+    "id": "6700:35587",
+    "name": "Aula F2028"
+  },
+  {
+    "id": "6700:37895",
+    "name": "Aula F75"
+  },
+  {
+    "id": "6739:20305",
+    "name": "MF34"
+  },
+  {
+    "id": "7504:24960",
+    "name": "ctrl-M"
+  },
+  {
+    "id": "7847:24609",
+    "name": "Skyloong qk21 V1"
+  },
+  {
+    "id": "7847:24640",
+    "name": "Skyloong DT40"
+  },
+  {
+    "id": "7847:24673",
+    "name": "Skyloong Gk61 V1"
+  },
+  {
+    "id": "7847:27233",
+    "name": "Skyloong Gk61 Pro"
+  },
+  {
+    "id": "7847:27234",
+    "name": "Skyloong Gk61 Pro_48"
+  },
+  {
+    "id": "7847:34952",
+    "name": "zoom65"
+  },
+  {
+    "id": "7847:52957",
+    "name": "Meletrix Zoom75 TIGA"
+  },
+  {
+    "id": "7925:13375",
+    "name": "WITF"
+  },
+  {
+    "id": "8226:32902",
+    "name": "MacroCat Keyboard"
+  },
+  {
+    "id": "8352:16941",
+    "name": "YMD 75 VIA"
+  },
+  {
+    "id": "8352:16966",
+    "name": "b.face"
+  },
+  {
+    "id": "8640:39169",
+    "name": "Phoenix Project No 1"
+  },
+  {
+    "id": "8703:43521",
+    "name": "aanzee"
+  },
+  {
+    "id": "8703:43672",
+    "name": "Cypher"
+  },
+  {
+    "id": "9061:360",
+    "name": "Tata80"
+  },
+  {
+    "id": "9061:361",
+    "name": "Tata80"
+  },
+  {
+    "id": "9114:264",
+    "name": "Adafruit MacroPad RP2040"
+  },
+  {
+    "id": "9610:74",
+    "name": "Royal Kludge Keyboard (0x004A)"
+  },
+  {
+    "id": "9610:85",
+    "name": "Royal Kludge Keyboard (0x0055)"
+  },
+  {
+    "id": "9610:96",
+    "name": "Royal Kludge Keyboard (0x0060)"
+  },
+  {
+    "id": "9610:101",
+    "name": "Royal Kludge Keyboard (0x0065)"
+  },
+  {
+    "id": "9610:268",
+    "name": "Aula F75 / Sinowealth Keyboard"
+  },
+  {
+    "id": "9610:591",
+    "name": "Royal Kludge Keyboard (0x024F)"
+  },
+  {
+    "id": "9610:32790",
+    "name": "Royal Kludge Keyboard (0x8016)"
+  },
+  {
+    "id": "10473:12294",
+    "name": "Part.1-75-HS"
+  },
+  {
+    "id": "12431:56",
+    "name": "Alpaca WFEclipse"
+  },
+  {
+    "id": "12609:17510",
+    "name": "heliotrope"
+  },
+  {
+    "id": "12609:17511",
+    "name": "The_Black_Hellebore"
+  },
+  {
+    "id": "12625:16385",
+    "name": "Akko Keyboard (0x4001)"
+  },
+  {
+    "id": "12625:16386",
+    "name": "Akko Keyboard (0x4002)"
+  },
+  {
+    "id": "12625:16387",
+    "name": "Akko SPR 75"
+  },
+  {
+    "id": "12625:20480",
+    "name": "Akko 2.4G Wireless"
+  },
+  {
+    "id": "12815:20548",
+    "name": "GMMK Pro"
+  },
+  {
+    "id": "12815:20549",
+    "name": "GMMK V2 65 ANSI"
+  },
+  {
+    "id": "12815:20554",
+    "name": "GMMK V2 65 ISO"
+  },
+  {
+    "id": "12815:20555",
+    "name": "GMMK V2 96 ANSI"
+  },
+  {
+    "id": "12815:20565",
+    "name": "WOBKEY Rainy75 (Wired)"
+  },
+  {
+    "id": "12815:20570",
+    "name": "GMMK V2 96 ISO"
+  },
+  {
+    "id": "12815:20616",
+    "name": "WOBKEY Rainy75 (2.4G Wireless)"
+  },
+  {
+    "id": "12851:15",
+    "name": "ProjectD 75% ANSI"
+  },
+  {
+    "id": "12851:17",
+    "name": "ProjectD 75% ISO"
+  },
+  {
+    "id": "12851:21273",
+    "name": "ProjectD 65% ANSI"
+  },
+  {
+    "id": "12901:2",
+    "name": "Quick7"
+  },
+  {
+    "id": "12901:3",
+    "name": "Helix rev3 5rows"
+  },
+  {
+    "id": "12901:4",
+    "name": "Helix rev3 4rows"
+  },
+  {
+    "id": "12901:5",
+    "name": "Cornelius"
+  },
+  {
+    "id": "12951:6505",
+    "name": "Moonlander Mark I (Unsupported by ZSA)"
+  },
+  {
+    "id": "12951:18804",
+    "name": "ErgoDox EZ"
+  },
+  {
+    "id": "13333:1",
+    "name": "orthocode"
+  },
+  {
+    "id": "13357:58258",
+    "name": "kd83a_bfg_edition"
+  },
+  {
+    "id": "13357:58259",
+    "name": "kd87a_bfg_edition"
+  },
+  {
+    "id": "13357:58417",
+    "name": "TAC-K1"
+  },
+  {
+    "id": "13364:256",
+    "name": "Keychron Q1V1 ANSI"
+  },
+  {
+    "id": "13364:257",
+    "name": "Keychron Q1V1 ANSI Knob"
+  },
+  {
+    "id": "13364:258",
+    "name": "Keychron Q1V1 ISO"
+  },
+  {
+    "id": "13364:259",
+    "name": "Keychron Q1V1 ISO Knob"
+  },
+  {
+    "id": "13364:262",
+    "name": "Keychron Q1V2 ANSI"
+  },
+  {
+    "id": "13364:263",
+    "name": "Keychron Q1V2 ANSI Knob"
+  },
+  {
+    "id": "13364:264",
+    "name": "Keychron Q1V2 ISO"
+  },
+  {
+    "id": "13364:265",
+    "name": "Keychron Q1V2 ISO Knob"
+  },
+  {
+    "id": "13364:266",
+    "name": "Keychron Q1V2 JIS"
+  },
+  {
+    "id": "13364:267",
+    "name": "Keychron Q1V2 JIS Knob"
+  },
+  {
+    "id": "13364:272",
+    "name": "Keychron Q2 ANSI"
+  },
+  {
+    "id": "13364:273",
+    "name": "Keychron Q2 ANSI Knob"
+  },
+  {
+    "id": "13364:274",
+    "name": "Keychron Q2 ISO"
+  },
+  {
+    "id": "13364:275",
+    "name": "Keychron Q2 ISO Knob"
+  },
+  {
+    "id": "13364:276",
+    "name": "Keychron Q2 JIS"
+  },
+  {
+    "id": "13364:277",
+    "name": "Keychron Q2 JIS Knob"
+  },
+  {
+    "id": "13364:288",
+    "name": "Keychron Q3 ANSI"
+  },
+  {
+    "id": "13364:289",
+    "name": "Keychron Q3 ANSI Knob"
+  },
+  {
+    "id": "13364:290",
+    "name": "Keychron Q3 ISO"
+  },
+  {
+    "id": "13364:291",
+    "name": "Keychron Q3 ISO Knob"
+  },
+  {
+    "id": "13364:292",
+    "name": "Keychron Q3 JIS"
+  },
+  {
+    "id": "13364:293",
+    "name": "Keychron Q3 JIS Knob"
+  },
+  {
+    "id": "13364:304",
+    "name": "Keychron Q0"
+  },
+  {
+    "id": "13364:305",
+    "name": "Keychron Q0 Plus"
+  },
+  {
+    "id": "13364:320",
+    "name": "Keychron Q4 ANSI"
+  },
+  {
+    "id": "13364:322",
+    "name": "Keychron Q4 ISO"
+  },
+  {
+    "id": "13364:336",
+    "name": "Keychron Q5 ANSI"
+  },
+  {
+    "id": "13364:337",
+    "name": "Keychron Q5 ANSI Knob"
+  },
+  {
+    "id": "13364:338",
+    "name": "Keychron Q5 ISO"
+  },
+  {
+    "id": "13364:339",
+    "name": "Keychron Q5 ISO Knob"
+  },
+  {
+    "id": "13364:352",
+    "name": "Keychron Q6 ANSI"
+  },
+  {
+    "id": "13364:353",
+    "name": "Keychron Q6 ANSI Knob"
+  },
+  {
+    "id": "13364:354",
+    "name": "Keychron Q6 ISO"
+  },
+  {
+    "id": "13364:355",
+    "name": "Keychron Q6 ISO Knob"
+  },
+  {
+    "id": "13364:368",
+    "name": "Keychron Q7 ANSI"
+  },
+  {
+    "id": "13364:370",
+    "name": "Keychron Q7 ISO"
+  },
+  {
+    "id": "13364:384",
+    "name": "Keychron Q8 ANSI"
+  },
+  {
+    "id": "13364:385",
+    "name": "Keychron Q8 ANSI Knob"
+  },
+  {
+    "id": "13364:386",
+    "name": "Keychron Q8 ISO"
+  },
+  {
+    "id": "13364:387",
+    "name": "Keychron Q8 ISO Knob"
+  },
+  {
+    "id": "13364:400",
+    "name": "Keychron Q9 ANSI"
+  },
+  {
+    "id": "13364:401",
+    "name": "Keychron Q9 ANSI Knob"
+  },
+  {
+    "id": "13364:402",
+    "name": "Keychron Q9 ISO"
+  },
+  {
+    "id": "13364:403",
+    "name": "Keychron Q9 ISO Knob"
+  },
+  {
+    "id": "13364:404",
+    "name": "Keychron Q9 Plus ANSI Knob"
+  },
+  {
+    "id": "13364:417",
+    "name": "Keychron Q10 ANSI Knob"
+  },
+  {
+    "id": "13364:419",
+    "name": "Keychron Q10 ISO Knob"
+  },
+  {
+    "id": "13364:433",
+    "name": "Keychron Q65"
+  },
+  {
+    "id": "13364:448",
+    "name": "Keychron Q60"
+  },
+  {
+    "id": "13364:465",
+    "name": "Keychron Q12 ANSI Knob"
+  },
+  {
+    "id": "13364:467",
+    "name": "Keychron Q12 ISO Knob"
+  },
+  {
+    "id": "13364:480",
+    "name": "Keychron Q11 ANSI Knob"
+  },
+  {
+    "id": "13364:481",
+    "name": "Keychron Q11 ISO Knob"
+  },
+  {
+    "id": "13364:784",
+    "name": "Keychron V1 ANSI"
+  },
+  {
+    "id": "13364:785",
+    "name": "Keychron V1 ANSI Knob"
+  },
+  {
+    "id": "13364:786",
+    "name": "Keychron V1 ISO"
+  },
+  {
+    "id": "13364:787",
+    "name": "Keychron V1 ISO Knob"
+  },
+  {
+    "id": "13364:788",
+    "name": "Keychron V1 JIS"
+  },
+  {
+    "id": "13364:789",
+    "name": "Keychron V1 JIS Knob"
+  },
+  {
+    "id": "13364:800",
+    "name": "Keychron V2"
+  },
+  {
+    "id": "13364:801",
+    "name": "Keychron V2 ANSI Knob"
+  },
+  {
+    "id": "13364:802",
+    "name": "Keychron V2 ISO"
+  },
+  {
+    "id": "13364:803",
+    "name": "Keychron V2 ISO Knob"
+  },
+  {
+    "id": "13364:804",
+    "name": "Keychron V2 JIS"
+  },
+  {
+    "id": "13364:805",
+    "name": "Keychron V2 JIS Knob"
+  },
+  {
+    "id": "13364:816",
+    "name": "Keychron V3 ANSI"
+  },
+  {
+    "id": "13364:817",
+    "name": "Keychron V3 ANSI Knob"
+  },
+  {
+    "id": "13364:818",
+    "name": "Keychron V3 ISO"
+  },
+  {
+    "id": "13364:819",
+    "name": "Keychron V3 ISO Knob"
+  },
+  {
+    "id": "13364:820",
+    "name": "Keychron V3 JIS"
+  },
+  {
+    "id": "13364:821",
+    "name": "Keychron V3 JIS Knob"
+  },
+  {
+    "id": "13364:832",
+    "name": "Keychron V4 ANSI"
+  },
+  {
+    "id": "13364:834",
+    "name": "Keychron V4 ISO"
+  },
+  {
+    "id": "13364:848",
+    "name": "Keychron V5 ANSI"
+  },
+  {
+    "id": "13364:849",
+    "name": "Keychron V5 ANSI Knob"
+  },
+  {
+    "id": "13364:850",
+    "name": "Keychron V5 ISO"
+  },
+  {
+    "id": "13364:851",
+    "name": "Keychron V5 ISO Knob"
+  },
+  {
+    "id": "13364:864",
+    "name": "Keychron V6 ANSI"
+  },
+  {
+    "id": "13364:865",
+    "name": "Keychron V6 ANSI Knob"
+  },
+  {
+    "id": "13364:866",
+    "name": "Keychron V6 ISO"
+  },
+  {
+    "id": "13364:867",
+    "name": "Keychron V6 ISO Knob"
+  },
+  {
+    "id": "13364:880",
+    "name": "Keychron V7 ANSI"
+  },
+  {
+    "id": "13364:882",
+    "name": "Keychron V7 ISO"
+  },
+  {
+    "id": "13364:896",
+    "name": "Keychron V8 ANSI"
+  },
+  {
+    "id": "13364:897",
+    "name": "Keychron V8 ANSI Knob"
+  },
+  {
+    "id": "13364:898",
+    "name": "Keychron V8 ISO"
+  },
+  {
+    "id": "13364:899",
+    "name": "Keychron V8 ISO Knob"
+  },
+  {
+    "id": "13364:929",
+    "name": "Keychron V10 ANSI Knob"
+  },
+  {
+    "id": "13364:931",
+    "name": "Keychron V10 ISO Knob"
+  },
+  {
+    "id": "13364:1040",
+    "name": "Keychron S1 ANSI RGB"
+  },
+  {
+    "id": "13364:1041",
+    "name": "Keychron S1 ANSI White"
+  },
+  {
+    "id": "13364:1072",
+    "name": "Keychron C3 Pro ANSI Red"
+  },
+  {
+    "id": "13364:1075",
+    "name": "Keychron C3 Pro ANSI RGB"
+  },
+  {
+    "id": "13364:1296",
+    "name": "Keychron C1 Pro ANSI RGB"
+  },
+  {
+    "id": "13364:1299",
+    "name": "Keychron C1 Pro ANSI White"
+  },
+  {
+    "id": "13364:1302",
+    "name": "Keychron C1 Pro V2 ANSI RGB"
+  },
+  {
+    "id": "13364:1305",
+    "name": "Keychron C1 Pro V2 ANSI White"
+  },
+  {
+    "id": "13364:1308",
+    "name": "Keychron C1 Pro V2 ANSI Non-Light"
+  },
+  {
+    "id": "13364:1312",
+    "name": "Keychron C2 Pro ANSI RGB"
+  },
+  {
+    "id": "13364:1315",
+    "name": "Keychron C2 Pro ANSI White"
+  },
+  {
+    "id": "13364:1318",
+    "name": "Keychron C2 Pro V2 ANSI RGB"
+  },
+  {
+    "id": "13364:1321",
+    "name": "Keychron C2 Pro V2 ANSI White"
+  },
+  {
+    "id": "13652:64009",
+    "name": "Mchose 2.4G Wireless Receiver"
+  },
+  {
+    "id": "13653:13937",
+    "name": "KM113"
+  },
+  {
+    "id": "13723:1",
+    "name": "SENSE75"
+  },
+  {
+    "id": "13723:4",
+    "name": "Drop CSTM80"
+  },
+  {
+    "id": "13723:6",
+    "name": "Drop ALT V2"
+  },
+  {
+    "id": "13723:9",
+    "name": "Drop CTRL V2"
+  },
+  {
+    "id": "13723:12",
+    "name": "Drop SHIFT V2"
+  },
+  {
+    "id": "13723:16",
+    "name": "Drop CSTM65"
+  },
+  {
+    "id": "13979:33",
+    "name": "Redragon K667"
+  },
+  {
+    "id": "13979:49",
+    "name": "ak84bt"
+  },
+  {
+    "id": "14006:1",
+    "name": "RooPad"
+  },
+  {
+    "id": "14006:2",
+    "name": "Rooboard65"
+  },
+  {
+    "id": "14477:3",
+    "name": "Lofree Flow"
+  },
+  {
+    "id": "14862:19586",
+    "name": "Bakeneko 65 V2"
+  },
+  {
+    "id": "14862:19587",
+    "name": "Bakeneko 65 V3"
+  },
+  {
+    "id": "14862:52188",
+    "name": "Bakeneko 60"
+  },
+  {
+    "id": "14932:20317",
+    "name": "MF17"
+  },
+  {
+    "id": "16401:17345",
+    "name": "Monarch"
+  },
+  {
+    "id": "16421:19816",
+    "name": "MF68"
+  },
+  {
+    "id": "16421:21328",
+    "name": "Six Pack"
+  },
+  {
+    "id": "16421:39321",
+    "name": "nein"
+  },
+  {
+    "id": "16448:43622",
+    "name": "enter67"
+  },
+  {
+    "id": "16456:1",
+    "name": "SKME Zeno 60% Ergo"
+  },
+  {
+    "id": "16458:1",
+    "name": "ZX60"
+  },
+  {
+    "id": "16458:2",
+    "name": "kk980"
+  },
+  {
+    "id": "16489:1",
+    "name": "h87_g2"
+  },
+  {
+    "id": "16489:2",
+    "name": "h101"
+  },
+  {
+    "id": "16705:2",
+    "name": "JK01"
+  },
+  {
+    "id": "16709:1628",
+    "name": "AEBoards CONSTELLATION"
+  },
+  {
+    "id": "16709:1629",
+    "name": "AEBoards Constellation Rev3"
+  },
+  {
+    "id": "16709:2055",
+    "name": "AEboards AEGIS"
+  },
+  {
+    "id": "16709:25939",
+    "name": "Satellite Rev1"
+  },
+  {
+    "id": "16709:42578",
+    "name": "AEBoards EXT65 Rev 2"
+  },
+  {
+    "id": "16709:42579",
+    "name": "AEBoards EXT65 Rev 3"
+  },
+  {
+    "id": "16709:44645",
+    "name": "AEBoards EXT65 Rev 1"
+  },
+  {
+    "id": "16710:1",
+    "name": "ALF X1.1"
+  },
+  {
+    "id": "16715:1",
+    "name": "Alpaca Keyboards HotDox"
+  },
+  {
+    "id": "16716:4",
+    "name": "RART4X4"
+  },
+  {
+    "id": "16716:69",
+    "name": "RART45"
+  },
+  {
+    "id": "16716:80",
+    "name": "RARTPAD"
+  },
+  {
+    "id": "16716:96",
+    "name": "RART60"
+  },
+  {
+    "id": "16716:101",
+    "name": "RARTLICE"
+  },
+  {
+    "id": "16716:103",
+    "name": "RART67"
+  },
+  {
+    "id": "16716:117",
+    "name": "RART75"
+  },
+  {
+    "id": "16716:128",
+    "name": "RART80"
+  },
+  {
+    "id": "16716:1893",
+    "name": "Kamigakushi"
+  },
+  {
+    "id": "16716:1895",
+    "name": "Sebelas"
+  },
+  {
+    "id": "16716:1896",
+    "name": "Tokki"
+  },
+  {
+    "id": "16716:1897",
+    "name": "ORBA"
+  },
+  {
+    "id": "16716:1904",
+    "name": "Sriwedari70"
+  },
+  {
+    "id": "16716:1905",
+    "name": "Aumz Work Hotswap"
+  },
+  {
+    "id": "16716:1906",
+    "name": "Aumz Work Soldered"
+  },
+  {
+    "id": "16716:1941",
+    "name": "Joker"
+  },
+  {
+    "id": "16716:1945",
+    "name": "SKYLINE"
+  },
+  {
+    "id": "16716:16448",
+    "name": "RARTLITE"
+  },
+  {
+    "id": "16716:20560",
+    "name": "RARTAND"
+  },
+  {
+    "id": "16716:21877",
+    "name": "RART75 Hotswap"
+  },
+  {
+    "id": "16716:24677",
+    "name": "RARTLAND"
+  },
+  {
+    "id": "16716:24679",
+    "name": "RART67M"
+  },
+  {
+    "id": "16716:24693",
+    "name": "RART75M"
+  },
+  {
+    "id": "16716:30560",
+    "name": "JK60"
+  },
+  {
+    "id": "16716:30562",
+    "name": "JK60 RGB"
+  },
+  {
+    "id": "16716:30565",
+    "name": "JK65"
+  },
+  {
+    "id": "16720:17741",
+    "name": "Acheron Project Elongate"
+  },
+  {
+    "id": "16720:22085",
+    "name": "akb/vero"
+  },
+  {
+    "id": "16720:34677",
+    "name": "AcheronProject Apollo87H Rev. Delta"
+  },
+  {
+    "id": "16720:34678",
+    "name": "AcheronProject Apollo87H-T-SC Rev. Alpha"
+  },
+  {
+    "id": "16720:34931",
+    "name": "AcheronProject Apollo88H-T-SC Rev. Alpha"
+  },
+  {
+    "id": "16722:20294",
+    "name": "[1 x 4] + 1 Macropad"
+  },
+  {
+    "id": "16722:20295",
+    "name": "The Vector"
+  },
+  {
+    "id": "16724:17477",
+    "name": "VRYNBOARD"
+  },
+  {
+    "id": "16724:17492",
+    "name": "ZLABKEEB 15PAD"
+  },
+  {
+    "id": "16724:31351",
+    "name": "ZLABKEEB 6PAD"
+  },
+  {
+    "id": "16727:18736",
+    "name": "Argo Works Ishi 80 Mk0"
+  },
+  {
+    "id": "16747:1",
+    "name": "hp69"
+  },
+  {
+    "id": "16747:2",
+    "name": "bobPad"
+  },
+  {
+    "id": "16747:3",
+    "name": "trainPad"
+  },
+  {
+    "id": "16868:8193",
+    "name": "Mchose G75 / G75 Pro (2.4G)"
+  },
+  {
+    "id": "16868:8707",
+    "name": "Mchose G98 V2"
+  },
+  {
+    "id": "16895:43673",
+    "name": "Cypher"
+  },
+  {
+    "id": "16906:45242",
+    "name": "Compound"
+  },
+  {
+    "id": "16962:23116",
+    "name": "Bubble Studio Bubble75"
+  },
+  {
+    "id": "16965:21580",
+    "name": "The Tiger Lily"
+  },
+  {
+    "id": "16965:24656",
+    "name": "The Pegasus Hoof"
+  },
+  {
+    "id": "16969:17006",
+    "name": "BN006"
+  },
+  {
+    "id": "16969:17031",
+    "name": "BN003"
+  },
+  {
+    "id": "16969:17045",
+    "name": "BN009"
+  },
+  {
+    "id": "16969:20025",
+    "name": "BNK9"
+  },
+  {
+    "id": "16969:20033",
+    "name": "Binepad BNK8"
+  },
+  {
+    "id": "16969:20600",
+    "name": "Binepad PIXIE"
+  },
+  {
+    "id": "16972:21315",
+    "name": "Sofle Choc"
+  },
+  {
+    "id": "16973:19790",
+    "name": "Manibus"
+  },
+  {
+    "id": "16976:19788",
+    "name": "Doro67 Multi"
+  },
+  {
+    "id": "16976:21061",
+    "name": "Doro67 Regular"
+  },
+  {
+    "id": "16976:21063",
+    "name": "Doro67 RGB"
+  },
+  {
+    "id": "16978:2",
+    "name": "Mechbrewery MB-65H"
+  },
+  {
+    "id": "16978:13877",
+    "name": "Mechbrewery MB-65S"
+  },
+  {
+    "id": "16980:28784",
+    "name": "bt66tech60"
+  },
+  {
+    "id": "16983:18258",
+    "name": "G60R-S"
+  },
+  {
+    "id": "16983:18259",
+    "name": "G60R-H"
+  },
+  {
+    "id": "16991:19522",
+    "name": "Bantam-44 R2 PCB"
+  },
+  {
+    "id": "17011:1",
+    "name": "The Mark: 65"
+  },
+  {
+    "id": "17011:102",
+    "name": "Beiwagon"
+  },
+  {
+    "id": "17011:121",
+    "name": "Technik-O"
+  },
+  {
+    "id": "17011:131",
+    "name": "Technik-S"
+  },
+  {
+    "id": "17011:772",
+    "name": "Boardsource 3x4"
+  },
+  {
+    "id": "17011:1042",
+    "name": "Boardsource 4x12"
+  },
+  {
+    "id": "17011:1298",
+    "name": "Boardsource 5x12"
+  },
+  {
+    "id": "17011:6060",
+    "name": "Sessanta"
+  },
+  {
+    "id": "17011:30034",
+    "name": "The Q"
+  },
+  {
+    "id": "17011:30051",
+    "name": "Unicorne"
+  },
+  {
+    "id": "17011:30341",
+    "name": "Boardsource Lulu"
+  },
+  {
+    "id": "17205:1",
+    "name": "GH60 Rev C"
+  },
+  {
+    "id": "17205:2",
+    "name": "GH60 Satan"
+  },
+  {
+    "id": "17217:1569",
+    "name": "CANARY60RGB V1"
+  },
+  {
+    "id": "17218:6168",
+    "name": "CherryB.Studio CB1800"
+  },
+  {
+    "id": "17218:25957",
+    "name": "CherryB Works CB65"
+  },
+  {
+    "id": "17218:34693",
+    "name": "CherryB.Studio CB87RGB"
+  },
+  {
+    "id": "17218:34695",
+    "name": "CherryB.Studio CB87"
+  },
+  {
+    "id": "17218:34696",
+    "name": "CherryB.Studio CB87v2"
+  },
+  {
+    "id": "17218:43968",
+    "name": "Cans12erV2"
+  },
+  {
+    "id": "17220:17224",
+    "name": "Charon"
+  },
+  {
+    "id": "17220:21301",
+    "name": "Sunsetter R2"
+  },
+  {
+    "id": "17220:21331",
+    "name": "Sunsetter"
+  },
+  {
+    "id": "17227:5121",
+    "name": "Cordillera"
+  },
+  {
+    "id": "17227:20041",
+    "name": "nightmare"
+  },
+  {
+    "id": "17228:17996",
+    "name": "Flame 60"
+  },
+  {
+    "id": "17229:13901",
+    "name": "CMM.Studio_Fuji65"
+  },
+  {
+    "id": "17229:21320",
+    "name": "CMM.Studio_Saka68"
+  },
+  {
+    "id": "17229:21323",
+    "name": "CMM.Studio_Saka68"
+  },
+  {
+    "id": "17235:25857",
+    "name": "Serpent65"
+  },
+  {
+    "id": "17236:1",
+    "name": "Contra"
+  },
+  {
+    "id": "17237:101",
+    "name": "CapsUnlocked CU65"
+  },
+  {
+    "id": "17237:128",
+    "name": "CapsUnlocked CU80 v2 ISO"
+  },
+  {
+    "id": "17237:129",
+    "name": "CapsUnlocked CU80 v2 ANSI"
+  },
+  {
+    "id": "17237:130",
+    "name": "CapsUnlocked CU80 v2 ANSI RGB"
+  },
+  {
+    "id": "17237:131",
+    "name": "CapsUnlocked CU80 v2 ISO RGB"
+  },
+  {
+    "id": "17239:3",
+    "name": "Controller Works mini42"
+  },
+  {
+    "id": "17239:4",
+    "name": "Controller Works mini36"
+  },
+  {
+    "id": "17239:5",
+    "name": "Controller Works city42"
+  },
+  {
+    "id": "17240:1537",
+    "name": "chlx merro60"
+  },
+  {
+    "id": "17240:1538",
+    "name": "chlx str.merro60"
+  },
+  {
+    "id": "17240:1539",
+    "name": "chlx ppr.merro60"
+  },
+  {
+    "id": "17240:1540",
+    "name": "chlx lfn.merro60"
+  },
+  {
+    "id": "17240:13872",
+    "name": "CX60"
+  },
+  {
+    "id": "17427:18963",
+    "name": "Junco"
+  },
+  {
+    "id": "17474:25698",
+    "name": "duckboard R2"
+  },
+  {
+    "id": "17475:8663",
+    "name": "DonutCables ScrabblePad"
+  },
+  {
+    "id": "17475:19523",
+    "name": "Lyra"
+  },
+  {
+    "id": "17475:19539",
+    "name": "SuperLyra"
+  },
+  {
+    "id": "17475:21328",
+    "name": "Snagpad"
+  },
+  {
+    "id": "17476:1",
+    "name": "AEKISO60 Rev A"
+  },
+  {
+    "id": "17476:2",
+    "name": "Steezy60 Rev A"
+  },
+  {
+    "id": "17476:3",
+    "name": "waffling60 Rev A"
+  },
+  {
+    "id": "17476:4",
+    "name": "Bootleg Rev A"
+  },
+  {
+    "id": "17476:5",
+    "name": "waffling60 Rev B"
+  },
+  {
+    "id": "17476:6",
+    "name": "waffling80 Rev A"
+  },
+  {
+    "id": "17476:7",
+    "name": "Eagle Viper Rep, Rev A"
+  },
+  {
+    "id": "17476:8",
+    "name": "waffling60 Rev C"
+  },
+  {
+    "id": "17476:9",
+    "name": "Perk60 ISO Rev A"
+  },
+  {
+    "id": "17476:10",
+    "name": "Yakiimo Rev A"
+  },
+  {
+    "id": "17476:12",
+    "name": "waffling60 Rev D ISO"
+  },
+  {
+    "id": "17476:13",
+    "name": "waffling60 Rev D ANSI"
+  },
+  {
+    "id": "17476:14",
+    "name": "waffling60 Rev D"
+  },
+  {
+    "id": "17476:15",
+    "name": "waffling80 Rev B"
+  },
+  {
+    "id": "17476:16",
+    "name": "Eagle Viper Rep, Rev B"
+  },
+  {
+    "id": "17476:17",
+    "name": "AEKISO60 Rev B"
+  },
+  {
+    "id": "17476:18",
+    "name": "Unextended Standard Rev A"
+  },
+  {
+    "id": "17476:19",
+    "name": "Steezy60 Rev B"
+  },
+  {
+    "id": "17476:20",
+    "name": "waffling60 Rev E"
+  },
+  {
+    "id": "17476:21",
+    "name": "waffling60 Rev E ANSI"
+  },
+  {
+    "id": "17476:22",
+    "name": "waffling60 Rev E ISO"
+  },
+  {
+    "id": "17476:23",
+    "name": "waffling80 Rev B ANSI HS"
+  },
+  {
+    "id": "17477:1",
+    "name": "Nordic60 Rev A"
+  },
+  {
+    "id": "17477:2",
+    "name": "Nordic65 Rev A"
+  },
+  {
+    "id": "17478:1",
+    "name": "Ratio65 Rev A HS"
+  },
+  {
+    "id": "17478:2",
+    "name": "Ratio65 Rev A"
+  },
+  {
+    "id": "17478:3",
+    "name": "Rati(o)60 Hotswap Rev A"
+  },
+  {
+    "id": "17478:18016",
+    "name": "Atelier_Haven Haven60"
+  },
+  {
+    "id": "17478:18021",
+    "name": "Atelier_Haven Haven65"
+  },
+  {
+    "id": "17478:18048",
+    "name": "Atelier_Haven Haven80_Hotswap"
+  },
+  {
+    "id": "17478:18049",
+    "name": "Atelier_Haven Haven80_Solder"
+  },
+  {
+    "id": "17480:1",
+    "name": "IBE60 Rev A"
+  },
+  {
+    "id": "17483:17750",
+    "name": "Duck Eagle Viper V2"
+  },
+  {
+    "id": "17483:20274",
+    "name": "OctagonV2"
+  },
+  {
+    "id": "17483:21571",
+    "name": "TC-V3"
+  },
+  {
+    "id": "17484:42080",
+    "name": "Dactyl Lightcycle"
+  },
+  {
+    "id": "17484:42363",
+    "name": "Dactyl Maximus"
+  },
+  {
+    "id": "17485:13366",
+    "name": "Dactyl Manuform (4x6)"
+  },
+  {
+    "id": "17485:13622",
+    "name": "Dactyl Manuform (5x6-5)"
+  },
+  {
+    "id": "17485:13623",
+    "name": "Dactyl Manuform (5x7)"
+  },
+  {
+    "id": "17486:2",
+    "name": "DK Saver Redux"
+  },
+  {
+    "id": "17486:3",
+    "name": "Majestouch Redux"
+  },
+  {
+    "id": "17486:17488",
+    "name": "duckyPad"
+  },
+  {
+    "id": "17488:1",
+    "name": "Kintsugi"
+  },
+  {
+    "id": "17488:2",
+    "name": "Obi"
+  },
+  {
+    "id": "17488:3",
+    "name": "Shisaku"
+  },
+  {
+    "id": "17488:4",
+    "name": "AkemiPad"
+  },
+  {
+    "id": "17488:6",
+    "name": "Mine"
+  },
+  {
+    "id": "17488:12594",
+    "name": "dp3000 rev2"
+  },
+  {
+    "id": "17488:25712",
+    "name": "dp3000"
+  },
+  {
+    "id": "17490:21327",
+    "name": "Soy20"
+  },
+  {
+    "id": "17498:2",
+    "name": "VOLCANO660"
+  },
+  {
+    "id": "17498:6",
+    "name": "PLUTO"
+  },
+  {
+    "id": "17498:4114",
+    "name": "DUO_S"
+  },
+  {
+    "id": "17498:4115",
+    "name": "DZ64RGB V1"
+  },
+  {
+    "id": "17498:4116",
+    "name": "primus75"
+  },
+  {
+    "id": "17498:4117",
+    "name": "endless80"
+  },
+  {
+    "id": "17498:4384",
+    "name": "DZ60RGB V1"
+  },
+  {
+    "id": "17498:4385",
+    "name": "DZ60RGB V2"
+  },
+  {
+    "id": "17498:4640",
+    "name": "DZ60RGB ANSI V1"
+  },
+  {
+    "id": "17498:4641",
+    "name": "DZ60RGB ANSI V2"
+  },
+  {
+    "id": "17498:4896",
+    "name": "DZ60RGB WKL V1"
+  },
+  {
+    "id": "17498:4897",
+    "name": "DZ60RGB WKL V2"
+  },
+  {
+    "id": "17498:5152",
+    "name": "DZ65RGB V1"
+  },
+  {
+    "id": "17498:5153",
+    "name": "DZ65RGB V2"
+  },
+  {
+    "id": "17498:5156",
+    "name": "DZ65RGB V3"
+  },
+  {
+    "id": "17498:5158",
+    "name": "TOFU_JR"
+  },
+  {
+    "id": "17498:5159",
+    "name": "TOFU_II"
+  },
+  {
+    "id": "17498:8800",
+    "name": "DZ60"
+  },
+  {
+    "id": "17498:8801",
+    "name": "DZ60V2"
+  },
+  {
+    "id": "17498:56214",
+    "name": "DZ96"
+  },
+  {
+    "id": "17739:1",
+    "name": "Eniigma Keyboards ek87"
+  },
+  {
+    "id": "17739:2",
+    "name": "Eniigma Keyboards ek65"
+  },
+  {
+    "id": "17739:3",
+    "name": "Eniigma Keyboards ek60"
+  },
+  {
+    "id": "17746:1",
+    "name": "ERA65"
+  },
+  {
+    "id": "17746:2",
+    "name": "DIVINE"
+  },
+  {
+    "id": "17746:4",
+    "name": "Klein_HS"
+  },
+  {
+    "id": "17746:5",
+    "name": "Klein_SD"
+  },
+  {
+    "id": "17746:6",
+    "name": "Tomak"
+  },
+  {
+    "id": "17746:7",
+    "name": "N8X"
+  },
+  {
+    "id": "17746:8",
+    "name": "N86"
+  },
+  {
+    "id": "17746:9",
+    "name": "N87"
+  },
+  {
+    "id": "17746:17",
+    "name": "FAve65S"
+  },
+  {
+    "id": "17746:21",
+    "name": "CHICKPAD"
+  },
+  {
+    "id": "17746:26215",
+    "name": "TG67"
+  },
+  {
+    "id": "17750:19796",
+    "name": "EVE Meteor"
+  },
+  {
+    "id": "17751:13925",
+    "name": "egg58"
+  },
+  {
+    "id": "17752:58885",
+    "name": "E6.5"
+  },
+  {
+    "id": "17752:58923",
+    "name": "E6-V2 OE BMC rev 2.31"
+  },
+  {
+    "id": "17752:58925",
+    "name": "E6-V2 LE BMC rev 2.32"
+  },
+  {
+    "id": "17752:59137",
+    "name": "E7-V1"
+  },
+  {
+    "id": "17752:59473",
+    "name": "E8.5 Hotswap"
+  },
+  {
+    "id": "17752:59474",
+    "name": "E8.5 Soldered"
+  },
+  {
+    "id": "17876:1064",
+    "name": "Bear65"
+  },
+  {
+    "id": "17986:28449",
+    "name": "Frooastboard Nano"
+  },
+  {
+    "id": "17986:30574",
+    "name": "Frooastboard Walnut"
+  },
+  {
+    "id": "17992:16980",
+    "name": "blue_team_pad"
+  },
+  {
+    "id": "17996:1",
+    "name": "Leaf 60 Hotswap"
+  },
+  {
+    "id": "17996:2",
+    "name": "Leaf 60 Universal"
+  },
+  {
+    "id": "17996:3",
+    "name": "Key 65 Hotswap"
+  },
+  {
+    "id": "17996:4",
+    "name": "Key 65 Universal"
+  },
+  {
+    "id": "18003:1",
+    "name": "Crkbd"
+  },
+  {
+    "id": "18008:19539",
+    "name": "Lodestone"
+  },
+  {
+    "id": "18008:22087",
+    "name": "FLX Virgo"
+  },
+  {
+    "id": "18048:4951",
+    "name": "hubble"
+  },
+  {
+    "id": "18181:320",
+    "name": "Evyd13 Eon40"
+  },
+  {
+    "id": "18181:352",
+    "name": "Evyd13 Plain60"
+  },
+  {
+    "id": "18181:391",
+    "name": "Pink Labs - Bliss"
+  },
+  {
+    "id": "18181:6539",
+    "name": "Evyd13 Gud70"
+  },
+  {
+    "id": "18181:7938",
+    "name": "Evyd13 nt660"
+  },
+  {
+    "id": "18181:13088",
+    "name": "Evyd13 nt750"
+  },
+  {
+    "id": "18181:23650",
+    "name": "Evyd13 Eon75"
+  },
+  {
+    "id": "18181:25402",
+    "name": "Evyd13 GH80-3700"
+  },
+  {
+    "id": "18181:29797",
+    "name": "Evyd13 ta-65"
+  },
+  {
+    "id": "18181:34761",
+    "name": "Evyd13 Quackfire"
+  },
+  {
+    "id": "18181:35352",
+    "name": "Evyd13 Eon95"
+  },
+  {
+    "id": "18181:35619",
+    "name": "Evyd13 GH80-1800"
+  },
+  {
+    "id": "18181:42780",
+    "name": "Evyd13 Wonderland"
+  },
+  {
+    "id": "18181:43627",
+    "name": "Evyd13 Eon87"
+  },
+  {
+    "id": "18181:43768",
+    "name": "Evyd13 nt980"
+  },
+  {
+    "id": "18181:44724",
+    "name": "Evyd13 Eon65"
+  },
+  {
+    "id": "18181:45070",
+    "name": "Evyd13 Wasdat Code"
+  },
+  {
+    "id": "18181:50292",
+    "name": "Evyd13 Wasdat"
+  },
+  {
+    "id": "18181:52287",
+    "name": "Evyd13 nt210"
+  },
+  {
+    "id": "18181:54751",
+    "name": "Evyd13 nt650"
+  },
+  {
+    "id": "18243:0",
+    "name": "TeaQueen"
+  },
+  {
+    "id": "18244:24672",
+    "name": "Waldo 60"
+  },
+  {
+    "id": "18251:16897",
+    "name": "GKB-M16"
+  },
+  {
+    "id": "18251:16898",
+    "name": "GPAD8-2R"
+  },
+  {
+    "id": "18251:16899",
+    "name": "GreatPad"
+  },
+  {
+    "id": "18258:19785",
+    "name": "Mixi"
+  },
+  {
+    "id": "18258:21058",
+    "name": "Rubi"
+  },
+  {
+    "id": "18259:1",
+    "name": "Jorne"
+  },
+  {
+    "id": "18259:4096",
+    "name": "Graystudio COD67"
+  },
+  {
+    "id": "18259:8192",
+    "name": "Graystudio HB85"
+  },
+  {
+    "id": "18259:12288",
+    "name": "Graystudio Space65"
+  },
+  {
+    "id": "18259:12289",
+    "name": "space80: apollo"
+  },
+  {
+    "id": "18259:12291",
+    "name": "GrayStudio Space65 R3"
+  },
+  {
+    "id": "18259:12405",
+    "name": "GrayStudio Aero75 Hotswap"
+  },
+  {
+    "id": "18259:16384",
+    "name": "Graystudio Think6.5"
+  },
+  {
+    "id": "18259:16385",
+    "name": "Graystudio Think6.5 Hotswap"
+  },
+  {
+    "id": "18259:16387",
+    "name": "Graystudio Think6.5 V3"
+  },
+  {
+    "id": "18446:16527",
+    "name": "AngleR2"
+  },
+  {
+    "id": "18498:64352",
+    "name": "han60"
+  },
+  {
+    "id": "18503:20564",
+    "name": "Pteron36"
+  },
+  {
+    "id": "18504:1",
+    "name": "HHKB"
+  },
+  {
+    "id": "18504:2",
+    "name": "HHKB JP"
+  },
+  {
+    "id": "18505:1537",
+    "name": "CK60"
+  },
+  {
+    "id": "18505:1551",
+    "name": "had60"
+  },
+  {
+    "id": "18505:1617",
+    "name": "CK65"
+  },
+  {
+    "id": "18511:1617",
+    "name": "LightWeight65"
+  },
+  {
+    "id": "18511:21328",
+    "name": "Southpaw75"
+  },
+  {
+    "id": "18515:26124",
+    "name": "FC660C"
+  },
+  {
+    "id": "18515:38924",
+    "name": "FC980C"
+  },
+  {
+    "id": "18521:2",
+    "name": "H50"
+  },
+  {
+    "id": "18763:1",
+    "name": "idb 60"
+  },
+  {
+    "id": "18763:12337",
+    "name": "IrisRev0"
+  },
+  {
+    "id": "18772:1",
+    "name": "itstleo9"
+  },
+  {
+    "id": "18772:3",
+    "name": "itstleo40"
+  },
+  {
+    "id": "18966:18966",
+    "name": "Swagkeys Eave"
+  },
+  {
+    "id": "19012:17479",
+    "name": "Degenpad"
+  },
+  {
+    "id": "19014:0",
+    "name": "Proto[Typist] PT-80"
+  },
+  {
+    "id": "19014:1",
+    "name": "Proto[Typist] PT-60"
+  },
+  {
+    "id": "19014:2",
+    "name": "Oceanographer"
+  },
+  {
+    "id": "19019:61290",
+    "name": "JKB65 RGB"
+  },
+  {
+    "id": "19020:0",
+    "name": "TKLFRLNRLMLAO"
+  },
+  {
+    "id": "19023:3",
+    "name": "posey_split_v4"
+  },
+  {
+    "id": "19023:5",
+    "name": "posey_split_v5"
+  },
+  {
+    "id": "19024:17748",
+    "name": "ErgoTravel"
+  },
+  {
+    "id": "19028:21328",
+    "name": "Sofle Pico"
+  },
+  {
+    "id": "19030:2",
+    "name": "Potato65 Hotswap"
+  },
+  {
+    "id": "19030:3",
+    "name": "Potato65 Solderable"
+  },
+  {
+    "id": "19253:24672",
+    "name": "Star75"
+  },
+  {
+    "id": "19254:24672",
+    "name": "ok60"
+  },
+  {
+    "id": "19266:6",
+    "name": "D45V2"
+  },
+  {
+    "id": "19266:7",
+    "name": "Bella"
+  },
+  {
+    "id": "19266:8",
+    "name": "BELLA_RGB"
+  },
+  {
+    "id": "19266:9",
+    "name": "BELLA_RGB_ISO"
+  },
+  {
+    "id": "19266:17",
+    "name": "TIGER80"
+  },
+  {
+    "id": "19266:18",
+    "name": "KBDPad MK3"
+  },
+  {
+    "id": "19266:257",
+    "name": "odin_soldered"
+  },
+  {
+    "id": "19266:258",
+    "name": "odin_rgb"
+  },
+  {
+    "id": "19266:259",
+    "name": "PhaseOne"
+  },
+  {
+    "id": "19266:261",
+    "name": "KBD67MKIIRGB-ISO"
+  },
+  {
+    "id": "19266:262",
+    "name": "BAGUETTE66_RGB"
+  },
+  {
+    "id": "19266:263",
+    "name": "BAGUETTE66_SOLDERED"
+  },
+  {
+    "id": "19266:401",
+    "name": "KBD19x"
+  },
+  {
+    "id": "19266:4644",
+    "name": "KBD67 MkII RGB V1"
+  },
+  {
+    "id": "19266:4645",
+    "name": "KBD67 MkII RGB V2"
+  },
+  {
+    "id": "19266:4646",
+    "name": "KBD67MKIIRGBV3"
+  },
+  {
+    "id": "19266:13912",
+    "name": "KBD6x"
+  },
+  {
+    "id": "19266:24672",
+    "name": "KBD75 Rev1"
+  },
+  {
+    "id": "19266:24673",
+    "name": "KBD75 Rev2"
+  },
+  {
+    "id": "19266:24674",
+    "name": "KBD75HS"
+  },
+  {
+    "id": "19266:24675",
+    "name": "KBD75RGB"
+  },
+  {
+    "id": "19266:24677",
+    "name": "KBD67 Hotswap"
+  },
+  {
+    "id": "19266:24678",
+    "name": "KBD67 Rev1"
+  },
+  {
+    "id": "19266:24679",
+    "name": "KBD67 Rev2"
+  },
+  {
+    "id": "19266:24680",
+    "name": "MAJA"
+  },
+  {
+    "id": "19266:24681",
+    "name": "MAJA_SOLDERED"
+  },
+  {
+    "id": "19266:24689",
+    "name": "TOFU60"
+  },
+  {
+    "id": "19266:24690",
+    "name": "ODIN75"
+  },
+  {
+    "id": "19266:24691",
+    "name": "odinmini"
+  },
+  {
+    "id": "19266:28672",
+    "name": "bonce75_soldered"
+  },
+  {
+    "id": "19266:28673",
+    "name": "bonce75_hotswap"
+  },
+  {
+    "id": "19266:28674",
+    "name": "BOUNCE PAD"
+  },
+  {
+    "id": "19267:16722",
+    "name": "Arya"
+  },
+  {
+    "id": "19267:20534",
+    "name": "Paladin64"
+  },
+  {
+    "id": "19267:20560",
+    "name": "PaladinPad"
+  },
+  {
+    "id": "19267:24673",
+    "name": "GSKT-00"
+  },
+  {
+    "id": "19268:14136",
+    "name": "Kabe Don 78S"
+  },
+  {
+    "id": "19268:14645",
+    "name": "KabeDon 98e"
+  },
+  {
+    "id": "19268:14648",
+    "name": "Kabe Don 980"
+  },
+  {
+    "id": "19271:0",
+    "name": "Knob Goblin"
+  },
+  {
+    "id": "19271:1",
+    "name": "Keygem KG60 ANSI"
+  },
+  {
+    "id": "19271:2",
+    "name": "Keygem KG65 RGB V2"
+  },
+  {
+    "id": "19272:2",
+    "name": "suika85ergo"
+  },
+  {
+    "id": "19272:513",
+    "name": "suika27melo"
+  },
+  {
+    "id": "19272:769",
+    "name": "suika15tone"
+  },
+  {
+    "id": "19272:19792",
+    "name": "Maypad"
+  },
+  {
+    "id": "19273:21323",
+    "name": "SKErgo"
+  },
+  {
+    "id": "19275:1",
+    "name": "RoMac"
+  },
+  {
+    "id": "19275:2",
+    "name": "RoMac+"
+  },
+  {
+    "id": "19275:3",
+    "name": "Liminal"
+  },
+  {
+    "id": "19276:18242",
+    "name": "ianklug grooveboard"
+  },
+  {
+    "id": "19277:16707",
+    "name": "KMAC"
+  },
+  {
+    "id": "19279:19289",
+    "name": "KY-01"
+  },
+  {
+    "id": "19280:64",
+    "name": "KPrepublic JJ40"
+  },
+  {
+    "id": "19280:68",
+    "name": "KPrepublic JJ4x4"
+  },
+  {
+    "id": "19280:80",
+    "name": "KPrepublic JJ50"
+  },
+  {
+    "id": "19280:96",
+    "name": "Keyspensory KP60"
+  },
+  {
+    "id": "19280:162",
+    "name": "TGR LENA"
+  },
+  {
+    "id": "19280:362",
+    "name": "KPRepublic bm16-a"
+  },
+  {
+    "id": "19280:363",
+    "name": "KPrepublic bm16-s"
+  },
+  {
+    "id": "19280:1536",
+    "name": "XT60"
+  },
+  {
+    "id": "19280:1537",
+    "name": "XT60_SINGAKBD"
+  },
+  {
+    "id": "19280:1539",
+    "name": "MNK60_STM32"
+  },
+  {
+    "id": "19280:1616",
+    "name": "XT65"
+  },
+  {
+    "id": "19280:1617",
+    "name": "MNK65"
+  },
+  {
+    "id": "19280:1618",
+    "name": "MNK65_STM32"
+  },
+  {
+    "id": "19280:1619",
+    "name": "BM65HSRGB ISO"
+  },
+  {
+    "id": "19280:1630",
+    "name": "Typ65+"
+  },
+  {
+    "id": "19280:4385",
+    "name": "BM60V2"
+  },
+  {
+    "id": "19280:4386",
+    "name": "BM60v2_poker"
+  },
+  {
+    "id": "19280:4388",
+    "name": "BM60v2_EC"
+  },
+  {
+    "id": "19280:4401",
+    "name": "KPrepublic BM68 RGB Rev2"
+  },
+  {
+    "id": "19280:4417",
+    "name": "KPrepublic BM80v2"
+  },
+  {
+    "id": "19280:13360",
+    "name": "KPRepublic BM40 RGB"
+  },
+  {
+    "id": "19280:34560",
+    "name": "XT87"
+  },
+  {
+    "id": "19280:34696",
+    "name": "XT8x"
+  },
+  {
+    "id": "19280:34816",
+    "name": "MNK88"
+  },
+  {
+    "id": "19280:55260",
+    "name": "Daisy 40"
+  },
+  {
+    "id": "19280:61281",
+    "name": "KPrepublic BM980"
+  },
+  {
+    "id": "19280:61295",
+    "name": "KPrepublic BM68 RGB"
+  },
+  {
+    "id": "19280:61315",
+    "name": "KPrepublic BM80"
+  },
+  {
+    "id": "19280:61324",
+    "name": "KP Republic BM60 RGB"
+  },
+  {
+    "id": "19280:61325",
+    "name": "KP Republic BM60 Poker"
+  },
+  {
+    "id": "19283:1",
+    "name": "Pisces"
+  },
+  {
+    "id": "19283:2",
+    "name": "Scorpio"
+  },
+  {
+    "id": "19284:8995",
+    "name": "Koolertron AMAG23"
+  },
+  {
+    "id": "19287:771",
+    "name": "KiwiKey Kawii9"
+  },
+  {
+    "id": "19287:16972",
+    "name": "KiwiKey Borderland"
+  },
+  {
+    "id": "19287:22348",
+    "name": "KiwiKey Wanderland"
+  },
+  {
+    "id": "19289:16715",
+    "name": "AKIRA"
+  },
+  {
+    "id": "19290:21500",
+    "name": "Wazowski 23-19 rev0"
+  },
+  {
+    "id": "19290:32776",
+    "name": "F.Me Macropad"
+  },
+  {
+    "id": "19292:45541",
+    "name": "Cospad"
+  },
+  {
+    "id": "19301:26466",
+    "name": "G-Boy"
+  },
+  {
+    "id": "19314:19279",
+    "name": "Kousa-TKL"
+  },
+  {
+    "id": "19314:19309",
+    "name": "Promenade RP24S"
+  },
+  {
+    "id": "19314:26212",
+    "name": "Krado66"
+  },
+  {
+    "id": "19314:28781",
+    "name": "Promenade"
+  },
+  {
+    "id": "19491:10548",
+    "name": "DN Sixty"
+  },
+  {
+    "id": "19491:10549",
+    "name": "dnworks FRLTKL"
+  },
+  {
+    "id": "19491:10550",
+    "name": "DN TKL87"
+  },
+  {
+    "id": "19491:10551",
+    "name": "dnworks Numpad rev1"
+  },
+  {
+    "id": "19495:10496",
+    "name": "Qwertyqop 60% Hotswap"
+  },
+  {
+    "id": "19495:10497",
+    "name": "Eden"
+  },
+  {
+    "id": "19495:34952",
+    "name": "SINGA Kohaku"
+  },
+  {
+    "id": "19495:34953",
+    "name": "Rubrehaku"
+  },
+  {
+    "id": "19521:1",
+    "name": "Kapl"
+  },
+  {
+    "id": "19523:1056",
+    "name": "Swiss"
+  },
+  {
+    "id": "19524:8",
+    "name": "Cassette8"
+  },
+  {
+    "id": "19524:48",
+    "name": "THE30"
+  },
+  {
+    "id": "19524:64",
+    "name": "LAZYDESIGERS Dimple"
+  },
+  {
+    "id": "19524:65",
+    "name": "LAZYDESIGERS Bolt"
+  },
+  {
+    "id": "19524:66",
+    "name": "LAZYDESIGERS THE40"
+  },
+  {
+    "id": "19524:97",
+    "name": "DimplePlus"
+  },
+  {
+    "id": "19524:98",
+    "name": "LAZYDESIGNERS THE60Rev2"
+  },
+  {
+    "id": "19526:12849",
+    "name": "LFKPad"
+  },
+  {
+    "id": "19526:14136",
+    "name": "LFK78"
+  },
+  {
+    "id": "19526:22111",
+    "name": "SMK65v2 RevF"
+  },
+  {
+    "id": "19527:2",
+    "name": "QuadrumLabs Delta"
+  },
+  {
+    "id": "19527:4",
+    "name": "AnomalyKB A65I"
+  },
+  {
+    "id": "19533:19201",
+    "name": "L+M 60N"
+  },
+  {
+    "id": "19534:65261",
+    "name": "nibell/micropad4x4"
+  },
+  {
+    "id": "19536:39320",
+    "name": "LW67"
+  },
+  {
+    "id": "19536:39321",
+    "name": "MACRO1"
+  },
+  {
+    "id": "19544:1",
+    "name": "Linworks Whale 75"
+  },
+  {
+    "id": "19544:2",
+    "name": "Linworks Fave 87"
+  },
+  {
+    "id": "19544:3",
+    "name": "FAve 87H"
+  },
+  {
+    "id": "19544:4",
+    "name": "FAve 84H"
+  },
+  {
+    "id": "19544:5",
+    "name": "KLC Dolice"
+  },
+  {
+    "id": "19544:6",
+    "name": "Linworks EM.8"
+  },
+  {
+    "id": "19544:7",
+    "name": "FAve 65H"
+  },
+  {
+    "id": "19544:10",
+    "name": "Linworks Fave 104"
+  },
+  {
+    "id": "19544:11",
+    "name": "Linworks Fave PadA"
+  },
+  {
+    "id": "19544:12",
+    "name": "Linworks Fave 60A"
+  },
+  {
+    "id": "19544:13",
+    "name": "Linworks Fave 60"
+  },
+  {
+    "id": "19777:19763",
+    "name": "Mach 3"
+  },
+  {
+    "id": "19778:23",
+    "name": "Mountainblocks MB17"
+  },
+  {
+    "id": "19780:21060",
+    "name": "Redox"
+  },
+  {
+    "id": "19780:21079",
+    "name": "Redox-W"
+  },
+  {
+    "id": "19781:17732",
+    "name": "Mekanisk Edda"
+  },
+  {
+    "id": "19783:21316",
+    "name": "Monstargear XO87 Soldered"
+  },
+  {
+    "id": "19783:22607",
+    "name": "Monstargear XO87"
+  },
+  {
+    "id": "19787:15437",
+    "name": "Undead 60M"
+  },
+  {
+    "id": "19787:24675",
+    "name": "M63 RGB"
+  },
+  {
+    "id": "19787:24676",
+    "name": "M64 RGB"
+  },
+  {
+    "id": "19787:24679",
+    "name": "TAN67R2"
+  },
+  {
+    "id": "19787:28014",
+    "name": "Mini Ashen 40"
+  },
+  {
+    "id": "19788:384",
+    "name": "Foundation"
+  },
+  {
+    "id": "19788:1536",
+    "name": "Jay60 Rev.1"
+  },
+  {
+    "id": "19788:1537",
+    "name": "Kay60 Rev.1"
+  },
+  {
+    "id": "19788:1538",
+    "name": "Zed60 Rev.1"
+  },
+  {
+    "id": "19788:1653",
+    "name": "Hex.4B"
+  },
+  {
+    "id": "19788:2160",
+    "name": "Serratus Rev. 1"
+  },
+  {
+    "id": "19788:2165",
+    "name": "IF875 Rev. 1"
+  },
+  {
+    "id": "19788:6144",
+    "name": "TH1800"
+  },
+  {
+    "id": "19788:19278",
+    "name": "Kanu Mechlovin"
+  },
+  {
+    "id": "19788:24577",
+    "name": "Hannah60 RGB"
+  },
+  {
+    "id": "19788:24578",
+    "name": "Hannah60 RGB V2"
+  },
+  {
+    "id": "19788:25856",
+    "name": "Hannah65"
+  },
+  {
+    "id": "19788:25857",
+    "name": "Pisces"
+  },
+  {
+    "id": "19788:25858",
+    "name": "Kay65"
+  },
+  {
+    "id": "19788:25859",
+    "name": "Zed65 Mono LED - Dolch65"
+  },
+  {
+    "id": "19788:25860",
+    "name": "Zed65-Cor65"
+  },
+  {
+    "id": "19788:25861",
+    "name": "Zed65 Rev.1"
+  },
+  {
+    "id": "19788:25865",
+    "name": "Hannah65-Mechlovin9"
+  },
+  {
+    "id": "19788:26113",
+    "name": "Retro66"
+  },
+  {
+    "id": "19788:26114",
+    "name": "WH66"
+  },
+  {
+    "id": "19788:27649",
+    "name": "Hex.6C"
+  },
+  {
+    "id": "19788:34561",
+    "name": "Infinity 87"
+  },
+  {
+    "id": "19788:34562",
+    "name": "Infinity 87 Rev.2"
+  },
+  {
+    "id": "19788:34563",
+    "name": "Rouge87"
+  },
+  {
+    "id": "19788:34564",
+    "name": "Rogue87"
+  },
+  {
+    "id": "19788:34576",
+    "name": "Infinity 87"
+  },
+  {
+    "id": "19788:34817",
+    "name": "Infinity CE"
+  },
+  {
+    "id": "19788:34818",
+    "name": "Infinity 88"
+  },
+  {
+    "id": "19788:37121",
+    "name": "Hannah910 Rev.1"
+  },
+  {
+    "id": "19788:37122",
+    "name": "Hannah910 Rev.2"
+  },
+  {
+    "id": "19788:37123",
+    "name": "Hannah910 Rev.3"
+  },
+  {
+    "id": "19788:44289",
+    "name": "Adelais Mechlovin'"
+  },
+  {
+    "id": "19788:44290",
+    "name": "Adelais Rev.3"
+  },
+  {
+    "id": "19788:44291",
+    "name": "Adelais Rev. 4"
+  },
+  {
+    "id": "19788:44737",
+    "name": "Adelais en Ciel'"
+  },
+  {
+    "id": "19788:44738",
+    "name": "Adelais en Ciel' Rev.2"
+  },
+  {
+    "id": "19788:44739",
+    "name": "Adelais En Ciel Rev.3"
+  },
+  {
+    "id": "19788:50689",
+    "name": "TMKL"
+  },
+  {
+    "id": "19788:53632",
+    "name": "Olly JF"
+  },
+  {
+    "id": "19788:53633",
+    "name": "Olly BB"
+  },
+  {
+    "id": "19788:55120",
+    "name": "Olly Octagon"
+  },
+  {
+    "id": "19788:55408",
+    "name": "Olly Orion"
+  },
+  {
+    "id": "19788:57073",
+    "name": "Delphine rev.1"
+  },
+  {
+    "id": "19788:57074",
+    "name": "Delphine RGB rev.1"
+  },
+  {
+    "id": "19789:1112",
+    "name": "TG4x"
+  },
+  {
+    "id": "19794:1",
+    "name": "Minshara Marauder"
+  },
+  {
+    "id": "19795:4",
+    "name": "Mech Studio Dawn"
+  },
+  {
+    "id": "19795:6",
+    "name": "Chapter 1"
+  },
+  {
+    "id": "19795:26692",
+    "name": "hotDuck"
+  },
+  {
+    "id": "19796:8193",
+    "name": "NCR-80"
+  },
+  {
+    "id": "19796:8194",
+    "name": "NCR-80 Hotswap"
+  },
+  {
+    "id": "19799:1",
+    "name": "Masterworks Classy TKL"
+  },
+  {
+    "id": "19799:2",
+    "name": "SouthPad v2"
+  },
+  {
+    "id": "19799:3",
+    "name": "NormiePad"
+  },
+  {
+    "id": "19800:18254",
+    "name": "Matrix Falcon"
+  },
+  {
+    "id": "19800:34578",
+    "name": "Matrix 1.2og"
+  },
+  {
+    "id": "19801:1",
+    "name": "Wyvern"
+  },
+  {
+    "id": "19809:18028",
+    "name": "Flowerpad"
+  },
+  {
+    "id": "19813:4608",
+    "name": "ISO Macro"
+  },
+  {
+    "id": "19813:12834",
+    "name": "UM-70"
+  },
+  {
+    "id": "19813:12850",
+    "name": "UM-A"
+  },
+  {
+    "id": "19813:12865",
+    "name": "UM-80"
+  },
+  {
+    "id": "19813:21827",
+    "name": "UC-1"
+  },
+  {
+    "id": "19830:12337",
+    "name": "KeyDeck8"
+  },
+  {
+    "id": "19831:1",
+    "name": "MOTHWING"
+  },
+  {
+    "id": "19832:21331",
+    "name": "MxSS"
+  },
+  {
+    "id": "20001:20257",
+    "name": "Swagkeys Integral"
+  },
+  {
+    "id": "20037:13872",
+    "name": "GoN NerD60"
+  },
+  {
+    "id": "20037:21060",
+    "name": "GoN NERD TKL"
+  },
+  {
+    "id": "20041:2",
+    "name": "stream15"
+  },
+  {
+    "id": "20043:20552",
+    "name": "Palette G67 Hotswap"
+  },
+  {
+    "id": "20043:20553",
+    "name": "Element G67 Hotswap"
+  },
+  {
+    "id": "20043:20563",
+    "name": "Palette G67 Soldered"
+  },
+  {
+    "id": "20048:19031",
+    "name": "Jabberwocky"
+  },
+  {
+    "id": "20048:19032",
+    "name": "Jabberwocky v2"
+  },
+  {
+    "id": "20051:3941",
+    "name": "Forever65"
+  },
+  {
+    "id": "20055:21584",
+    "name": "TechnicPad"
+  },
+  {
+    "id": "20056:68",
+    "name": "Noxary 268.2"
+  },
+  {
+    "id": "20056:378",
+    "name": "Noxary 378"
+  },
+  {
+    "id": "20056:2201",
+    "name": "Noxary 220"
+  },
+  {
+    "id": "20056:2601",
+    "name": "Noxary 260"
+  },
+  {
+    "id": "20056:2681",
+    "name": "Noxary 268"
+  },
+  {
+    "id": "20056:2682",
+    "name": "Noxary 268.2"
+  },
+  {
+    "id": "20056:2683",
+    "name": "Noxary x268"
+  },
+  {
+    "id": "20056:2684",
+    "name": "Noxary 268.2 RGB"
+  },
+  {
+    "id": "20056:2801",
+    "name": "Noxary 280"
+  },
+  {
+    "id": "20056:22088",
+    "name": "Valhalla"
+  },
+  {
+    "id": "20056:22089",
+    "name": "Valhalla V2"
+  },
+  {
+    "id": "20058:32769",
+    "name": "Mesa TKL"
+  },
+  {
+    "id": "20069:20022",
+    "name": "Neson Design N6"
+  },
+  {
+    "id": "20069:28261",
+    "name": "Neson Design Nico"
+  },
+  {
+    "id": "20069:28686",
+    "name": "Neson Design 700E"
+  },
+  {
+    "id": "20069:33038",
+    "name": "Neson Design 810E"
+  },
+  {
+    "id": "20301:1",
+    "name": "Momoka Ergo"
+  },
+  {
+    "id": "20307:12336",
+    "name": "qk100 ansi"
+  },
+  {
+    "id": "20307:12371",
+    "name": "qk100 Solder"
+  },
+  {
+    "id": "20307:13909",
+    "name": "Jelly Evolv Hotswap_6.25U"
+  },
+  {
+    "id": "20307:14165",
+    "name": "Jelly Evolv Hotswap_7U"
+  },
+  {
+    "id": "20307:17995",
+    "name": "labyrinth75"
+  },
+  {
+    "id": "20307:19020",
+    "name": "Jelly Epoch Hotswap"
+  },
+  {
+    "id": "20307:19027",
+    "name": "Jelly Epoch"
+  },
+  {
+    "id": "20307:19030",
+    "name": "Jelly Evolv solder"
+  },
+  {
+    "id": "20307:20811",
+    "name": "QK65 Hotswap"
+  },
+  {
+    "id": "20307:20819",
+    "name": "QK65 Solder"
+  },
+  {
+    "id": "20307:21321",
+    "name": "Suit80 ISO"
+  },
+  {
+    "id": "20307:21328",
+    "name": "Spring"
+  },
+  {
+    "id": "20307:21333",
+    "name": "Suit80 ANSI"
+  },
+  {
+    "id": "20307:22095",
+    "name": "Voice65 Hotswap"
+  },
+  {
+    "id": "20307:22103",
+    "name": "Voice65"
+  },
+  {
+    "id": "20481:1",
+    "name": "Navi60"
+  },
+  {
+    "id": "20481:2",
+    "name": "cor"
+  },
+  {
+    "id": "20481:3",
+    "name": "Cor TKL"
+  },
+  {
+    "id": "20483:1",
+    "name": "LXXT"
+  },
+  {
+    "id": "20486:57346",
+    "name": "ziyoulang k3 mod"
+  },
+  {
+    "id": "20541:21591",
+    "name": "TW40"
+  },
+  {
+    "id": "20546:17746",
+    "name": "Eros"
+  },
+  {
+    "id": "20547:7851",
+    "name": "PloopyCo Trackball Mini"
+  },
+  {
+    "id": "20547:19685",
+    "name": "Ploopy Nano 2 Trackball"
+  },
+  {
+    "id": "20547:19823",
+    "name": "PloopyCo Mouse"
+  },
+  {
+    "id": "20547:21570",
+    "name": "PloopyCo Trackball"
+  },
+  {
+    "id": "20547:23622",
+    "name": "PloopyCo Trackball Thumb"
+  },
+  {
+    "id": "20547:23623",
+    "name": "Ploopy Adept Trackball (Madromys)"
+  },
+  {
+    "id": "20548:1",
+    "name": "PDXKBC Macropad"
+  },
+  {
+    "id": "20552:1",
+    "name": "phac"
+  },
+  {
+    "id": "20552:2",
+    "name": "PH60/Multi"
+  },
+  {
+    "id": "20555:4096",
+    "name": "Ace of Spades TKL"
+  },
+  {
+    "id": "20555:28794",
+    "name": "Pizza Keyboards Pizza65"
+  },
+  {
+    "id": "20555:28796",
+    "name": "slice65"
+  },
+  {
+    "id": "20556:20582",
+    "name": "Portal 66"
+  },
+  {
+    "id": "20556:20583",
+    "name": "Portal 66 Hotswap"
+  },
+  {
+    "id": "20556:20584",
+    "name": "Parallel 65% PCB"
+  },
+  {
+    "id": "20556:20585",
+    "name": "Parallel 65% Hotswap PCB"
+  },
+  {
+    "id": "20560:26028",
+    "name": "Hex ARC"
+  },
+  {
+    "id": "20562:66",
+    "name": "Meridian RGB"
+  },
+  {
+    "id": "20562:77",
+    "name": "Meridian"
+  },
+  {
+    "id": "20562:81",
+    "name": "PRIME_E"
+  },
+  {
+    "id": "20562:82",
+    "name": "PRIME_E RGB"
+  },
+  {
+    "id": "20562:20546",
+    "name": "Prime_L V2"
+  },
+  {
+    "id": "20562:20556",
+    "name": "Prime_L"
+  },
+  {
+    "id": "20562:20557",
+    "name": "Prime_M"
+  },
+  {
+    "id": "20562:25976",
+    "name": "Prime_EXL"
+  },
+  {
+    "id": "20562:25977",
+    "name": "Prime_EXL Plus"
+  },
+  {
+    "id": "20563:16941",
+    "name": "Percent Skog Lite"
+  },
+  {
+    "id": "20563:17230",
+    "name": "CANOE"
+  },
+  {
+    "id": "20564:48017",
+    "name": "Titan65"
+  },
+  {
+    "id": "20564:48018",
+    "name": "Titan65 (soldered)"
+  },
+  {
+    "id": "20568:16976",
+    "name": "Blackplum"
+  },
+  {
+    "id": "20568:21573",
+    "name": "TENKI"
+  },
+  {
+    "id": "20580:1",
+    "name": "printedpad"
+  },
+  {
+    "id": "20585:18308",
+    "name": "Pimoroni Keybow 2040"
+  },
+  {
+    "id": "20594:24674",
+    "name": "Atreus62"
+  },
+  {
+    "id": "20738:1",
+    "name": "Zwag75"
+  },
+  {
+    "id": "20803:16692",
+    "name": "alix40 Rev.1"
+  },
+  {
+    "id": "20803:17752",
+    "name": "Exent 65%"
+  },
+  {
+    "id": "20811:21313",
+    "name": "smAllice"
+  },
+  {
+    "id": "20820:9",
+    "name": "Quantrik Kyuu"
+  },
+  {
+    "id": "20820:16",
+    "name": "SX60"
+  },
+  {
+    "id": "20951:21783",
+    "name": "VOID65H"
+  },
+  {
+    "id": "21057:74",
+    "name": "RAMA WORKS M4-A"
+  },
+  {
+    "id": "21057:106",
+    "name": "RAMA WORKS M6-A"
+  },
+  {
+    "id": "21057:107",
+    "name": "RAMA WORKS M6-B"
+  },
+  {
+    "id": "21057:170",
+    "name": "RAMA WORKS M10-A"
+  },
+  {
+    "id": "21057:171",
+    "name": "RAMA WORKS M10-B"
+  },
+  {
+    "id": "21057:172",
+    "name": "RAMA WORKS M10-C"
+  },
+  {
+    "id": "21057:1290",
+    "name": "RAMA WORKS M50-A"
+  },
+  {
+    "id": "21057:1546",
+    "name": "RAMA WORKS M60-A"
+  },
+  {
+    "id": "21057:1627",
+    "name": "RAMA WORKS M65-B"
+  },
+  {
+    "id": "21057:2058",
+    "name": "RAMA WORKS U80-A"
+  },
+  {
+    "id": "21057:5386",
+    "name": "RAMA WORKS M50-AX"
+  },
+  {
+    "id": "21057:5723",
+    "name": "RAMA WORKS M65-BX"
+  },
+  {
+    "id": "21057:19282",
+    "name": "RAMA WORKS KARA"
+  },
+  {
+    "id": "21057:19289",
+    "name": "RAMA WORKS KOYU"
+  },
+  {
+    "id": "21067:17250",
+    "name": "recompile keys Choco60"
+  },
+  {
+    "id": "21067:19777",
+    "name": "recompile keys MIO"
+  },
+  {
+    "id": "21067:20017",
+    "name": "recompile keys Nomu30"
+  },
+  {
+    "id": "21069:1",
+    "name": "Rebound Rev. 4"
+  },
+  {
+    "id": "21075:17488",
+    "name": "decadepad"
+  },
+  {
+    "id": "21077:53442",
+    "name": "pistachio"
+  },
+  {
+    "id": "21084:40862",
+    "name": "Yeti RGB"
+  },
+  {
+    "id": "21084:40863",
+    "name": "Yeti"
+  },
+  {
+    "id": "21084:51359",
+    "name": "Helpo"
+  },
+  {
+    "id": "21084:58347",
+    "name": "Foundation Gamma"
+  },
+  {
+    "id": "21258:28668",
+    "name": "KC60"
+  },
+  {
+    "id": "21314:1",
+    "name": "Sneakbox Alice Clone"
+  },
+  {
+    "id": "21314:2",
+    "name": "Disarray Staggered"
+  },
+  {
+    "id": "21314:3",
+    "name": "Disarray Ortholinear"
+  },
+  {
+    "id": "21314:4",
+    "name": "AVA"
+  },
+  {
+    "id": "21314:6",
+    "name": "Sneakbox Alice Clone"
+  },
+  {
+    "id": "21314:18",
+    "name": "Lil BAE"
+  },
+  {
+    "id": "21314:12837",
+    "name": "spaceman_2_milk"
+  },
+  {
+    "id": "21314:20555",
+    "name": "spaceman_pancake"
+  },
+  {
+    "id": "21315:1",
+    "name": "OSA"
+  },
+  {
+    "id": "21318:1",
+    "name": "sf2040"
+  },
+  {
+    "id": "21320:1",
+    "name": "shu89"
+  },
+  {
+    "id": "21320:19257",
+    "name": "Superhuman SHK9"
+  },
+  {
+    "id": "21323:2",
+    "name": "Dude09"
+  },
+  {
+    "id": "21323:21323",
+    "name": "ecila"
+  },
+  {
+    "id": "21324:2561",
+    "name": "Starry FRL"
+  },
+  {
+    "id": "21324:3173",
+    "name": "RE65"
+  },
+  {
+    "id": "21324:57696",
+    "name": "Eclipse60"
+  },
+  {
+    "id": "21324:57952",
+    "name": "tinyneko"
+  },
+  {
+    "id": "21325:14384",
+    "name": "Sam_S80"
+  },
+  {
+    "id": "21326:12337",
+    "name": "Synth Labs Solo"
+  },
+  {
+    "id": "21326:13872",
+    "name": "Synth Labs 060"
+  },
+  {
+    "id": "21327:1",
+    "name": "Efreet"
+  },
+  {
+    "id": "21328:161",
+    "name": "Okayu"
+  },
+  {
+    "id": "21328:1831",
+    "name": "Satxri6key"
+  },
+  {
+    "id": "21328:2049",
+    "name": "PLAQUE80"
+  },
+  {
+    "id": "21328:5927",
+    "name": "VCL65 by VCL x SawnsProjects"
+  },
+  {
+    "id": "21328:23345",
+    "name": "Krush65 Hotswap"
+  },
+  {
+    "id": "21328:27441",
+    "name": "Krush65 Solder"
+  },
+  {
+    "id": "21328:27442",
+    "name": "Krush60 Solder"
+  },
+  {
+    "id": "21328:43009",
+    "name": "Amber80 Solder"
+  },
+  {
+    "id": "21329:21592",
+    "name": "Yeehaw"
+  },
+  {
+    "id": "21330:513",
+    "name": "Uni660"
+  },
+  {
+    "id": "21330:514",
+    "name": "Uni660 V2"
+  },
+  {
+    "id": "21332:21867",
+    "name": "Singa x TGR Unikorn"
+  },
+  {
+    "id": "21333:17752",
+    "name": "Superuser EXT"
+  },
+  {
+    "id": "21333:18002",
+    "name": "Superuser FRL"
+  },
+  {
+    "id": "21333:21579",
+    "name": "Superuser TKL"
+  },
+  {
+    "id": "21335:17975",
+    "name": "SakuraWorkshop Fuji75 Solder"
+  },
+  {
+    "id": "21335:17976",
+    "name": "SakuraWorkshop Fuji75 Hotswap"
+  },
+  {
+    "id": "21337:14133",
+    "name": "75 Pixels"
+  },
+  {
+    "id": "21337:16982",
+    "name": "bevi"
+  },
+  {
+    "id": "21337:20020",
+    "name": "Pix"
+  },
+  {
+    "id": "21347:34952",
+    "name": "PW88"
+  },
+  {
+    "id": "21353:1",
+    "name": "Varanidae"
+  },
+  {
+    "id": "21363:16755",
+    "name": "SyenaKeyboards Aswagata"
+  },
+  {
+    "id": "21363:24946",
+    "name": "SyenaKeyboards Elaruus"
+  },
+  {
+    "id": "21365:1",
+    "name": "soup10"
+  },
+  {
+    "id": "21558:24672",
+    "name": "Tokyo60 Rev.1"
+  },
+  {
+    "id": "21569:1",
+    "name": "Tada68"
+  },
+  {
+    "id": "21575:19011",
+    "name": "TGR Jane V2 CE"
+  },
+  {
+    "id": "21575:19022",
+    "name": "TGR Jane V2"
+  },
+  {
+    "id": "21575:21586",
+    "name": "Tris"
+  },
+  {
+    "id": "21575:37120",
+    "name": "TGR-910"
+  },
+  {
+    "id": "21575:37132",
+    "name": "TGR 910 CE"
+  },
+  {
+    "id": "21579:1",
+    "name": "TKC1800"
+  },
+  {
+    "id": "21579:2",
+    "name": "Candybar righty"
+  },
+  {
+    "id": "21579:3",
+    "name": "Candybar lefty"
+  },
+  {
+    "id": "21579:4",
+    "name": "M0lly"
+  },
+  {
+    "id": "21579:5",
+    "name": "OSA V2"
+  },
+  {
+    "id": "21579:6",
+    "name": "GodSpeed75"
+  },
+  {
+    "id": "21579:7",
+    "name": "TKC TKL A/B87"
+  },
+  {
+    "id": "21579:8",
+    "name": "Portico"
+  },
+  {
+    "id": "21579:9",
+    "name": "TKC California"
+  },
+  {
+    "id": "21579:17",
+    "name": "Portico75"
+  },
+  {
+    "id": "21579:18",
+    "name": "Portico68 v2"
+  },
+  {
+    "id": "21580:24656",
+    "name": "AL1"
+  },
+  {
+    "id": "21582:28723",
+    "name": "Pinky3"
+  },
+  {
+    "id": "21582:28724",
+    "name": "Pinky4"
+  },
+  {
+    "id": "21584:27185",
+    "name": "Prototypist J-01"
+  },
+  {
+    "id": "21586:13104",
+    "name": "TYPE30"
+  },
+  {
+    "id": "21586:21650",
+    "name": "Treasure TYPE-9 Series II"
+  },
+  {
+    "id": "21586:21651",
+    "name": "Treasure TYPE-9 Series III"
+  },
+  {
+    "id": "21587:4",
+    "name": "Frog Pad"
+  },
+  {
+    "id": "21587:80",
+    "name": "TS60"
+  },
+  {
+    "id": "21587:82",
+    "name": "kuku65"
+  },
+  {
+    "id": "21587:85",
+    "name": "Sabre"
+  },
+  {
+    "id": "21587:119",
+    "name": "Twilight"
+  },
+  {
+    "id": "21587:128",
+    "name": "Silhouette"
+  },
+  {
+    "id": "21587:132",
+    "name": "Ziggurat"
+  },
+  {
+    "id": "21587:256",
+    "name": "Minerva LX"
+  },
+  {
+    "id": "21587:512",
+    "name": "Ryujin"
+  },
+  {
+    "id": "21587:768",
+    "name": "Kohaku Hotswap"
+  },
+  {
+    "id": "21587:769",
+    "name": "Kohaku Solder"
+  },
+  {
+    "id": "21587:771",
+    "name": "Kohaku Solder RGB"
+  },
+  {
+    "id": "21587:8977",
+    "name": "Tyson60s"
+  },
+  {
+    "id": "21587:13875",
+    "name": "Tyson60"
+  },
+  {
+    "id": "21587:13926",
+    "name": "S6xty Tsangan"
+  },
+  {
+    "id": "21587:14384",
+    "name": "E8ghty"
+  },
+  {
+    "id": "21587:14405",
+    "name": "E8ghtyNeo"
+  },
+  {
+    "id": "21587:20037",
+    "name": "S6xty5Neo Rev.2"
+  },
+  {
+    "id": "21587:21302",
+    "name": "S6xty"
+  },
+  {
+    "id": "21587:25907",
+    "name": "Tyson65"
+  },
+  {
+    "id": "21588:22089",
+    "name": "Vision"
+  },
+  {
+    "id": "21591:24672",
+    "name": "CA66"
+  },
+  {
+    "id": "21592:1",
+    "name": "Atxkb 1894"
+  },
+  {
+    "id": "21747:8293",
+    "name": "Switchplate 910"
+  },
+  {
+    "id": "21828:19536",
+    "name": "Ungodly Design Launch Pad"
+  },
+  {
+    "id": "21849:1",
+    "name": "WE27"
+  },
+  {
+    "id": "21849:2",
+    "name": "Polaris Ex"
+  },
+  {
+    "id": "21849:3",
+    "name": "Stelo65"
+  },
+  {
+    "id": "21849:4",
+    "name": "Stello65"
+  },
+  {
+    "id": "21849:5",
+    "name": "Stello65"
+  },
+  {
+    "id": "22081:8261",
+    "name": "Spacey"
+  },
+  {
+    "id": "22084:1",
+    "name": "Viktus Styrka"
+  },
+  {
+    "id": "22084:16",
+    "name": "Smolka"
+  },
+  {
+    "id": "22084:14644",
+    "name": "VKR-94"
+  },
+  {
+    "id": "22084:17519",
+    "name": "OSAv2 - Topre"
+  },
+  {
+    "id": "22084:19785",
+    "name": "Minne"
+  },
+  {
+    "id": "22084:19796",
+    "name": "Minne - Topre"
+  },
+  {
+    "id": "22084:20052",
+    "name": "OSAv2 Numpad - Topre"
+  },
+  {
+    "id": "22084:20302",
+    "name": "OSAv2 Numpad"
+  },
+  {
+    "id": "22084:20753",
+    "name": "SP-111"
+  },
+  {
+    "id": "22084:20754",
+    "name": "SP-111"
+  },
+  {
+    "id": "22084:21332",
+    "name": "Styrka - Topre"
+  },
+  {
+    "id": "22084:22066",
+    "name": "OSAv2"
+  },
+  {
+    "id": "22091:1",
+    "name": "Compensator"
+  },
+  {
+    "id": "22136:20568",
+    "name": "DYMIUM65"
+  },
+  {
+    "id": "22338:28277",
+    "name": "Neuron"
+  },
+  {
+    "id": "22342:1",
+    "name": "Blocked65"
+  },
+  {
+    "id": "22346:19280",
+    "name": "Willou.com Keypad"
+  },
+  {
+    "id": "22347:30576",
+    "name": "Mini Winni"
+  },
+  {
+    "id": "22348:7673",
+    "name": "Loop Pad"
+  },
+  {
+    "id": "22348:39403",
+    "name": "Numpad"
+  },
+  {
+    "id": "22348:56529",
+    "name": "Work Board"
+  },
+  {
+    "id": "22348:59107",
+    "name": "Creator Micro"
+  },
+  {
+    "id": "22348:59120",
+    "name": "Nano Pad"
+  },
+  {
+    "id": "22359:1",
+    "name": "Helios"
+  },
+  {
+    "id": "22359:2",
+    "name": "Kepler"
+  },
+  {
+    "id": "22359:3",
+    "name": "Mercury"
+  },
+  {
+    "id": "22359:4",
+    "name": "Soyuz"
+  },
+  {
+    "id": "22359:5",
+    "name": "SoyuzXL"
+  },
+  {
+    "id": "22594:19280",
+    "name": "Knight-Plus"
+  },
+  {
+    "id": "22594:19310",
+    "name": "Knight"
+  },
+  {
+    "id": "22594:20065",
+    "name": "Nature"
+  },
+  {
+    "id": "22594:20085",
+    "name": "Numpad"
+  },
+  {
+    "id": "22594:21089",
+    "name": "Ranger"
+  },
+  {
+    "id": "22597:96",
+    "name": "DAWN60"
+  },
+  {
+    "id": "22597:264",
+    "name": "XS108"
+  },
+  {
+    "id": "22597:18004",
+    "name": "VALOR FRL TKL"
+  },
+  {
+    "id": "22597:19536",
+    "name": "Xelus LA+"
+  },
+  {
+    "id": "22597:20042",
+    "name": "Ninjin"
+  },
+  {
+    "id": "22597:20545",
+    "name": "Pachi"
+  },
+  {
+    "id": "22597:20562",
+    "name": "Pachi RGB Rev1"
+  },
+  {
+    "id": "22597:20563",
+    "name": "Pachi RGB Rev2"
+  },
+  {
+    "id": "22597:21071",
+    "name": "Kangaroo Rev1"
+  },
+  {
+    "id": "22597:21075",
+    "name": "RS60"
+  },
+  {
+    "id": "22597:21398",
+    "name": "Xelus Snap96"
+  },
+  {
+    "id": "22597:22098",
+    "name": "VALOR"
+  },
+  {
+    "id": "22597:22099",
+    "name": "VALOR REV 2"
+  },
+  {
+    "id": "22597:22612",
+    "name": "TRINITY XT TKL"
+  },
+  {
+    "id": "22597:22624",
+    "name": "XS60 Soldered"
+  },
+  {
+    "id": "22597:22625",
+    "name": "XS60 Hotswap"
+  },
+  {
+    "id": "22597:55978",
+    "name": "Dharma"
+  },
+  {
+    "id": "22604:33954",
+    "name": "+84 Classic TKL"
+  },
+  {
+    "id": "22634:64",
+    "name": "CSTC40"
+  },
+  {
+    "id": "22634:40961",
+    "name": "wendy"
+  },
+  {
+    "id": "22634:45057",
+    "name": "Adam64"
+  },
+  {
+    "id": "22851:5",
+    "name": "Brick65"
+  },
+  {
+    "id": "22853:1",
+    "name": "Chili"
+  },
+  {
+    "id": "22853:26482",
+    "name": "YDKB Grape"
+  },
+  {
+    "id": "22854:1",
+    "name": "Claw44"
+  },
+  {
+    "id": "22854:2",
+    "name": "bat43"
+  },
+  {
+    "id": "22854:3",
+    "name": "wings42"
+  },
+  {
+    "id": "22854:4",
+    "name": "wings42 extkeys"
+  },
+  {
+    "id": "22854:8",
+    "name": "owl8"
+  },
+  {
+    "id": "22854:9",
+    "name": "sandbox"
+  },
+  {
+    "id": "22854:16",
+    "name": "stickey4"
+  },
+  {
+    "id": "22854:17",
+    "name": "sandbox rev2"
+  },
+  {
+    "id": "22861:117",
+    "name": "Idobao x YMDK ID75"
+  },
+  {
+    "id": "22861:10613",
+    "name": "Wings"
+  },
+  {
+    "id": "22861:16998",
+    "name": "YMDK Bface"
+  },
+  {
+    "id": "22861:17417",
+    "name": "YMDK YMD09"
+  },
+  {
+    "id": "22861:17472",
+    "name": "YMDK YMD40 v2"
+  },
+  {
+    "id": "22861:18805",
+    "name": "Wings Hotswap"
+  },
+  {
+    "id": "22861:19862",
+    "name": "YMDK Melody 96"
+  },
+  {
+    "id": "22861:20513",
+    "name": "YMDK NP21"
+  },
+  {
+    "id": "22861:21348",
+    "name": "YMDK SP64"
+  },
+  {
+    "id": "22861:24653",
+    "name": "YMDK YD60MQ"
+  },
+  {
+    "id": "22864:33641",
+    "name": "Yampad"
+  },
+  {
+    "id": "22868:1",
+    "name": "Lunakey Mini"
+  },
+  {
+    "id": "22881:5232",
+    "name": "Drink Me"
+  },
+  {
+    "id": "23058:20837",
+    "name": "Iron165"
+  },
+  {
+    "id": "23109:96",
+    "name": "ZEAL60"
+  },
+  {
+    "id": "23109:101",
+    "name": "ZEAL65"
+  },
+  {
+    "id": "23127:1",
+    "name": "Halfkey"
+  },
+  {
+    "id": "23910:8911",
+    "name": "Plume65"
+  },
+  {
+    "id": "24168:24320",
+    "name": "sick68"
+  },
+  {
+    "id": "24766:190",
+    "name": "DP60"
+  },
+  {
+    "id": "24909:1",
+    "name": "Frusta Fundamental"
+  },
+  {
+    "id": "24934:1",
+    "name": "murcielago"
+  },
+  {
+    "id": "24934:16",
+    "name": "polilla"
+  },
+  {
+    "id": "24935:1",
+    "name": "The Grid v2"
+  },
+  {
+    "id": "24936:28774",
+    "name": "pianoforte"
+  },
+  {
+    "id": "24936:28776",
+    "name": "pianoforte hotswap"
+  },
+  {
+    "id": "24940:1",
+    "name": "Breeze"
+  },
+  {
+    "id": "24940:4",
+    "name": "Summer Breeze"
+  },
+  {
+    "id": "24940:5",
+    "name": "Southern Breeze"
+  },
+  {
+    "id": "24941:422",
+    "name": "Amptrics 0422"
+  },
+  {
+    "id": "24946:24672",
+    "name": "PH Arisu"
+  },
+  {
+    "id": "24952:1",
+    "name": "Macropad5x4"
+  },
+  {
+    "id": "25186:1",
+    "name": "dynamis"
+  },
+  {
+    "id": "25189:1",
+    "name": "KeyBee65"
+  },
+  {
+    "id": "25197:25963",
+    "name": "Bemeier BMEK"
+  },
+  {
+    "id": "25394:4128",
+    "name": "SKILLER SGK50 S4"
+  },
+  {
+    "id": "25394:13922",
+    "name": "SKILLER SGK50 S2"
+  },
+  {
+    "id": "25394:13923",
+    "name": "SKILLER SGK50 S3"
+  },
+  {
+    "id": "25449:38",
+    "name": "Lily"
+  },
+  {
+    "id": "25449:27514",
+    "name": "Kallos"
+  },
+  {
+    "id": "25449:27518",
+    "name": "EC Theca"
+  },
+  {
+    "id": "25449:27519",
+    "name": "Kawayo"
+  },
+  {
+    "id": "25449:27523",
+    "name": "Raita EC"
+  },
+  {
+    "id": "25449:27524",
+    "name": "EC 60"
+  },
+  {
+    "id": "25449:27531",
+    "name": "RF R1 8-9Xu"
+  },
+  {
+    "id": "25449:27534",
+    "name": "EC Pro 2"
+  },
+  {
+    "id": "25449:27536",
+    "name": "EC Alveus  1.2.0"
+  },
+  {
+    "id": "25449:27541",
+    "name": "EC 23U"
+  },
+  {
+    "id": "25449:27544",
+    "name": "EC Pro X ANSI/ISO"
+  },
+  {
+    "id": "25449:27545",
+    "name": "EC Pro X JIS"
+  },
+  {
+    "id": "25449:27556",
+    "name": "EC Alveus  1.0.0"
+  },
+  {
+    "id": "25449:27558",
+    "name": "EC 660C"
+  },
+  {
+    "id": "25449:27562",
+    "name": "EC Type-B"
+  },
+  {
+    "id": "25449:27572",
+    "name": "Type-K EC"
+  },
+  {
+    "id": "25449:27573",
+    "name": "MNK 65 EC"
+  },
+  {
+    "id": "25449:27574",
+    "name": "MNK 60 EC"
+  },
+  {
+    "id": "25449:27575",
+    "name": "NEVEREST 60"
+  },
+  {
+    "id": "25449:27576",
+    "name": "EC Menhir"
+  },
+  {
+    "id": "25449:27577",
+    "name": "Dolice EC"
+  },
+  {
+    "id": "25449:27578",
+    "name": "EC Je-BAE-Ted"
+  },
+  {
+    "id": "25449:27579",
+    "name": "MX Je-BAE-Ted"
+  },
+  {
+    "id": "25449:27582",
+    "name": "EC 980C"
+  },
+  {
+    "id": "25449:27583",
+    "name": "Chroma"
+  },
+  {
+    "id": "25449:27584",
+    "name": "Virgo EC"
+  },
+  {
+    "id": "25449:27585",
+    "name": "Vero EC"
+  },
+  {
+    "id": "25449:27586",
+    "name": "Cipulot 60XT"
+  },
+  {
+    "id": "25449:27587",
+    "name": "EC TKL"
+  },
+  {
+    "id": "25449:27591",
+    "name": "{'options': ['EC60X | EC60X-SE', 'DC60'], 'content': ['id_board_variant', 0, 245]}"
+  },
+  {
+    "id": "25449:27592",
+    "name": "EC TKL X"
+  },
+  {
+    "id": "25449:27593",
+    "name": "Constellation EC"
+  },
+  {
+    "id": "25449:27594",
+    "name": "original konbini ok-1"
+  },
+  {
+    "id": "25449:27596",
+    "name": "Type-K EC"
+  },
+  {
+    "id": "25449:27598",
+    "name": "EC1-AT"
+  },
+  {
+    "id": "25449:27600",
+    "name": "Hybrid Blue Ridge"
+  },
+  {
+    "id": "25449:27601",
+    "name": "{'options': ['EC65X', 'DC65'], 'content': ['id_board_variant', 0, 245]}"
+  },
+  {
+    "id": "25449:27602",
+    "name": "Logos MK.1 WRK EC"
+  },
+  {
+    "id": "25449:27603",
+    "name": "Logos MK.1 WRK MX"
+  },
+  {
+    "id": "25449:27604",
+    "name": "EC Minimi40 Stagger"
+  },
+  {
+    "id": "25449:27605",
+    "name": "EC Alice"
+  },
+  {
+    "id": "25449:27606",
+    "name": "EC Minimi40 Ortho"
+  },
+  {
+    "id": "25449:27607",
+    "name": "MX65X Solder"
+  },
+  {
+    "id": "25449:27608",
+    "name": "MX65X Hotswap"
+  },
+  {
+    "id": "25449:27610",
+    "name": "Hybrid is0GR"
+  },
+  {
+    "id": "25449:27612",
+    "name": "OGR 65 EC"
+  },
+  {
+    "id": "25449:27613",
+    "name": "OGR FRL EC"
+  },
+  {
+    "id": "25449:27614",
+    "name": "EC Split 60"
+  },
+  {
+    "id": "25449:27617",
+    "name": "21XX MX"
+  },
+  {
+    "id": "25449:27618",
+    "name": "Glare 60 MX WK"
+  },
+  {
+    "id": "25449:27619",
+    "name": "Glare 60 MX WKL"
+  },
+  {
+    "id": "25449:27620",
+    "name": "Glare 60 MX HHKB"
+  },
+  {
+    "id": "25449:27621",
+    "name": "3X3 Macro"
+  },
+  {
+    "id": "25449:27622",
+    "name": "EC Pro X ANSI/ISO JUN"
+  },
+  {
+    "id": "25449:27623",
+    "name": "EC Leila"
+  },
+  {
+    "id": "25449:27624",
+    "name": "Hybrid Enso-E"
+  },
+  {
+    "id": "25449:27626",
+    "name": "Hybrid Little Man 40"
+  },
+  {
+    "id": "25449:27627",
+    "name": "EC Lily"
+  },
+  {
+    "id": "25449:27628",
+    "name": "Hybrid Kenban de GO!"
+  },
+  {
+    "id": "25449:27636",
+    "name": "Hybrid Enso-E"
+  },
+  {
+    "id": "25449:27637",
+    "name": "CLOUDNINE EC"
+  },
+  {
+    "id": "25449:27638",
+    "name": "EC 60X JOKER"
+  },
+  {
+    "id": "25449:27639",
+    "name": "MX Leila"
+  },
+  {
+    "id": "25449:27640",
+    "name": "Type-K EC"
+  },
+  {
+    "id": "25449:27641",
+    "name": "EC Alice"
+  },
+  {
+    "id": "25449:27642",
+    "name": "EC 980C"
+  },
+  {
+    "id": "25449:27643",
+    "name": "Hybrid Enso-E"
+  },
+  {
+    "id": "25449:27644",
+    "name": "{'options': ['Hybrid HHKB', 'Blue Ridge'], 'content': ['id_board_variant', 0, 245]}"
+  },
+  {
+    "id": "25449:27645",
+    "name": "DynaCap DYNA65"
+  },
+  {
+    "id": "25449:27646",
+    "name": "Bauer Lite DYNA65"
+  },
+  {
+    "id": "25449:27649",
+    "name": "EC 60X Matrix"
+  },
+  {
+    "id": "25449:27654",
+    "name": "Glare 60 HS MX WK"
+  },
+  {
+    "id": "25452:25460",
+    "name": "Erdnuss 65"
+  },
+  {
+    "id": "25600:9073",
+    "name": "Nemui"
+  },
+  {
+    "id": "25600:52241",
+    "name": "Bachoo Crin"
+  },
+  {
+    "id": "25649:24672",
+    "name": "Pierce"
+  },
+  {
+    "id": "25699:0",
+    "name": "Epoch 80"
+  },
+  {
+    "id": "25729:46242",
+    "name": "Friedrich"
+  },
+  {
+    "id": "25906:1",
+    "name": "Gizmo Engineering GK6"
+  },
+  {
+    "id": "25906:23",
+    "name": "Carpolly"
+  },
+  {
+    "id": "25906:105",
+    "name": "POLLY 40"
+  },
+  {
+    "id": "25954:4920",
+    "name": "ebastler E80-1800"
+  },
+  {
+    "id": "25957:4096",
+    "name": "atlas_65"
+  },
+  {
+    "id": "25958:25939",
+    "name": "Manta 65S"
+  },
+  {
+    "id": "25958:25940",
+    "name": "Manta 65H"
+  },
+  {
+    "id": "25986:4",
+    "name": "JD45"
+  },
+  {
+    "id": "25986:28",
+    "name": "wilba.tech WT60-XT"
+  },
+  {
+    "id": "25986:29",
+    "name": "wilba.tech WT65-XT"
+  },
+  {
+    "id": "25986:30",
+    "name": "wilba.tech WT65-XTX"
+  },
+  {
+    "id": "25986:31",
+    "name": "wilba.tech WT70-JB"
+  },
+  {
+    "id": "25986:33",
+    "name": "wilba.tech WT60-G"
+  },
+  {
+    "id": "25986:34",
+    "name": "wilba.tech WT65-G"
+  },
+  {
+    "id": "25986:35",
+    "name": "wilba.tech WT80-G"
+  },
+  {
+    "id": "25986:36",
+    "name": "wilba.tech WT60-H1"
+  },
+  {
+    "id": "25986:37",
+    "name": "wilba.tech WT65-H1"
+  },
+  {
+    "id": "25986:38",
+    "name": "wilba.tech WT60-E"
+  },
+  {
+    "id": "25986:39",
+    "name": "wilba.tech WT90-A"
+  },
+  {
+    "id": "25986:40",
+    "name": "wilba.tech WT65-C"
+  },
+  {
+    "id": "25986:41",
+    "name": "wilba.tech WT65-CX"
+  },
+  {
+    "id": "25986:42",
+    "name": "wilba.tech WT65-G2"
+  },
+  {
+    "id": "25986:43",
+    "name": "wilba.tech WT60-H2"
+  },
+  {
+    "id": "25986:44",
+    "name": "wilba.tech WT60-H3"
+  },
+  {
+    "id": "25986:45",
+    "name": "wilba.tech WT65-F"
+  },
+  {
+    "id": "25986:46",
+    "name": "wilba.tech WT65-FX"
+  },
+  {
+    "id": "25986:47",
+    "name": "wilba.tech WT60-G2"
+  },
+  {
+    "id": "25986:48",
+    "name": "wilba.tech WT65-H2"
+  },
+  {
+    "id": "25986:49",
+    "name": "wilba.tech WT65-D"
+  },
+  {
+    "id": "25986:51",
+    "name": "wilba.tech WT8-KH"
+  },
+  {
+    "id": "25986:52",
+    "name": "wilba.tech WT60-KH1"
+  },
+  {
+    "id": "25986:53",
+    "name": "wilba.tech WT60-LH1"
+  },
+  {
+    "id": "25986:54",
+    "name": "wilba.tech WT65-H3"
+  },
+  {
+    "id": "25986:55",
+    "name": "wilba.tech WT80-H1"
+  },
+  {
+    "id": "25986:56",
+    "name": "wilba.tech WT65-H4"
+  },
+  {
+    "id": "25986:57",
+    "name": "wilba.tech WT60-KH2"
+  },
+  {
+    "id": "25986:58",
+    "name": "wilba.tech WT65-G3"
+  },
+  {
+    "id": "25986:64",
+    "name": "wilba.tech WT60-XTH"
+  },
+  {
+    "id": "25986:65",
+    "name": "WT20-H1"
+  },
+  {
+    "id": "25986:67",
+    "name": "wilba.tech WT6-KH"
+  },
+  {
+    "id": "25986:68",
+    "name": "wilba.tech WT45-G"
+  },
+  {
+    "id": "25986:69",
+    "name": "wilba.tech WT45-H1"
+  },
+  {
+    "id": "25986:138",
+    "name": "wilba.tech WT8-A"
+  },
+  {
+    "id": "25986:1546",
+    "name": "wilba.tech WT60-A"
+  },
+  {
+    "id": "25986:1549",
+    "name": "wilba.tech WT60-D"
+  },
+  {
+    "id": "25986:1626",
+    "name": "wilba.tech WT65-A"
+  },
+  {
+    "id": "25986:1627",
+    "name": "wilba.tech WT65-B"
+  },
+  {
+    "id": "25986:1690",
+    "name": "wilba.tech WT69-A"
+  },
+  {
+    "id": "25986:1882",
+    "name": "wilba.tech WT75-A"
+  },
+  {
+    "id": "25986:1883",
+    "name": "wilba.tech WT75-B"
+  },
+  {
+    "id": "25986:1884",
+    "name": "wilba.tech WT75-C"
+  },
+  {
+    "id": "25986:2058",
+    "name": "wilba.tech WT80-A"
+  },
+  {
+    "id": "25986:24704",
+    "name": "BIOI G60"
+  },
+  {
+    "id": "25986:24752",
+    "name": "wilba.tech WT60-B"
+  },
+  {
+    "id": "25986:24753",
+    "name": "wilba.tech WT60-BX"
+  },
+  {
+    "id": "25986:24768",
+    "name": "wilba.tech WT60-C"
+  },
+  {
+    "id": "25986:32944",
+    "name": "wilba.tech WT80-BC"
+  },
+  {
+    "id": "26195:26",
+    "name": "mokey64"
+  },
+  {
+    "id": "26195:1594",
+    "name": "mokey63"
+  },
+  {
+    "id": "26195:13157",
+    "name": "ginkgo65"
+  },
+  {
+    "id": "26195:13158",
+    "name": "ginkgo65hot"
+  },
+  {
+    "id": "26195:13168",
+    "name": "XOX70"
+  },
+  {
+    "id": "26195:13184",
+    "name": "IBIS 80"
+  },
+  {
+    "id": "26210:15636",
+    "name": "3dortho14u"
+  },
+  {
+    "id": "26219:25199",
+    "name": "bop"
+  },
+  {
+    "id": "26240:101",
+    "name": "Alpine65"
+  },
+  {
+    "id": "26477:1",
+    "name": "Geistmaschine Geist"
+  },
+  {
+    "id": "26477:4",
+    "name": "Geistmaschine Macropod"
+  },
+  {
+    "id": "26479:13920",
+    "name": "3dp660"
+  },
+  {
+    "id": "26480:25857",
+    "name": "things are going well"
+  },
+  {
+    "id": "26484:19971",
+    "name": "reviung34"
+  },
+  {
+    "id": "26486:21314",
+    "name": "SpaccBoard"
+  },
+  {
+    "id": "26486:24885",
+    "name": "GA15.0"
+  },
+  {
+    "id": "26487:11560",
+    "name": "GeonWorks Frog Mini FM-H"
+  },
+  {
+    "id": "26487:11571",
+    "name": "GeonWorks Frog Mini FM-S"
+  },
+  {
+    "id": "26739:25700",
+    "name": "Hasu Alps64"
+  },
+  {
+    "id": "26743:1",
+    "name": "Theseus75"
+  },
+  {
+    "id": "26868:28832",
+    "name": "meow65"
+  },
+  {
+    "id": "26955:26962",
+    "name": "Rosa"
+  },
+  {
+    "id": "26958:21302",
+    "name": "Square.X"
+  },
+  {
+    "id": "26979:26979",
+    "name": "Pandora - By Koobaczech"
+  },
+  {
+    "id": "26979:26981",
+    "name": "Pearl 40% - By Koobaczech"
+  },
+  {
+    "id": "26980:66",
+    "name": "IDOBAO ID42"
+  },
+  {
+    "id": "26980:97",
+    "name": "IDOBAO ID61"
+  },
+  {
+    "id": "26980:99",
+    "name": "IDOBAO ID63"
+  },
+  {
+    "id": "26980:103",
+    "name": "IDOBAO ID67"
+  },
+  {
+    "id": "26980:117",
+    "name": "IDOBAO ID75"
+  },
+  {
+    "id": "26980:128",
+    "name": "IDOBAO ID80"
+  },
+  {
+    "id": "26980:129",
+    "name": "IDOBAO ID80 ISO"
+  },
+  {
+    "id": "26980:135",
+    "name": "IDOBAO ID87"
+  },
+  {
+    "id": "26980:150",
+    "name": "IDOBAO ID96"
+  },
+  {
+    "id": "26980:295",
+    "name": "IDOBAO Montex RGB"
+  },
+  {
+    "id": "26980:551",
+    "name": "IDOBAO Montex V2"
+  },
+  {
+    "id": "26980:615",
+    "name": "IDOBAO ID67"
+  },
+  {
+    "id": "26980:647",
+    "name": "IDOBAO ID87v2"
+  },
+  {
+    "id": "26980:896",
+    "name": "IDOBAO ID80v3"
+  },
+  {
+    "id": "26980:24672",
+    "name": "IDOBAO Montex27"
+  },
+  {
+    "id": "26985:1",
+    "name": "FM2U 1 Key Macropad"
+  },
+  {
+    "id": "26987:3",
+    "name": "ikki68"
+  },
+  {
+    "id": "27014:50563",
+    "name": "Kira80"
+  },
+  {
+    "id": "27129:5",
+    "name": "Momokai Tap Duo"
+  },
+  {
+    "id": "27129:6",
+    "name": "Momokai Tap Trio"
+  },
+  {
+    "id": "27129:9",
+    "name": "Momokai Aurora"
+  },
+  {
+    "id": "27242:12",
+    "name": "Chalice"
+  },
+  {
+    "id": "27242:17428",
+    "name": "Hub20"
+  },
+  {
+    "id": "27242:18448",
+    "name": "Hub16"
+  },
+  {
+    "id": "27246:1",
+    "name": "OM60"
+  },
+  {
+    "id": "27490:5993",
+    "name": "Discipad"
+  },
+  {
+    "id": "27490:16489",
+    "name": "Romeo"
+  },
+  {
+    "id": "27490:26729",
+    "name": "Discipline"
+  },
+  {
+    "id": "27490:34665",
+    "name": "Mysterium"
+  },
+  {
+    "id": "27490:35209",
+    "name": "Basketweave"
+  },
+  {
+    "id": "27494:4115",
+    "name": "KeebsForAll FreebirdNP Lite"
+  },
+  {
+    "id": "27494:4116",
+    "name": "KeebsForAll FreebirdNP Pro"
+  },
+  {
+    "id": "27494:21313",
+    "name": "Coarse60"
+  },
+  {
+    "id": "27494:30069",
+    "name": "KeebsForAll Freebird75"
+  },
+  {
+    "id": "27499:1",
+    "name": "KK65"
+  },
+  {
+    "id": "27502:0",
+    "name": "pisces"
+  },
+  {
+    "id": "27502:1",
+    "name": "barracuda"
+  },
+  {
+    "id": "27504:25203",
+    "name": "Big Smooth Knob"
+  },
+  {
+    "id": "27511:1",
+    "name": "Bloop65"
+  },
+  {
+    "id": "27619:41257",
+    "name": "Odelia"
+  },
+  {
+    "id": "27747:27753",
+    "name": "latin60RGB"
+  },
+  {
+    "id": "27747:27760",
+    "name": "latinpad"
+  },
+  {
+    "id": "27747:27761",
+    "name": "latin64ble"
+  },
+  {
+    "id": "27747:27762",
+    "name": "latin47ble"
+  },
+  {
+    "id": "27758:28784",
+    "name": "Pumpkinpad"
+  },
+  {
+    "id": "27770:2",
+    "name": "LZ-Erghost"
+  },
+  {
+    "id": "28004:8995",
+    "name": "m3n3van"
+  },
+  {
+    "id": "28004:10249",
+    "name": "Txuu"
+  },
+  {
+    "id": "28004:25712",
+    "name": "Damapad"
+  },
+  {
+    "id": "28004:28022",
+    "name": "model-v"
+  },
+  {
+    "id": "28005:24672",
+    "name": "Kikkou"
+  },
+  {
+    "id": "28006:2152",
+    "name": "VN"
+  },
+  {
+    "id": "28006:2172",
+    "name": "POKER-87C"
+  },
+  {
+    "id": "28006:2173",
+    "name": "POKER-87D"
+  },
+  {
+    "id": "28013:22356",
+    "name": "Timber Wolf"
+  },
+  {
+    "id": "28023:5889",
+    "name": "BIG DILL EXTENDED - Lefty"
+  },
+  {
+    "id": "28023:5890",
+    "name": "BIG DILL EXTENDED - Righty"
+  },
+  {
+    "id": "28023:5891",
+    "name": "MechWild Mercutio"
+  },
+  {
+    "id": "28023:5893",
+    "name": "MechWild MurphPad"
+  },
+  {
+    "id": "28023:5895",
+    "name": "MechWild OBE"
+  },
+  {
+    "id": "28023:5897",
+    "name": "MechWild Waka60"
+  },
+  {
+    "id": "28023:5898",
+    "name": "BIG DILL EXTENDED - Rev2"
+  },
+  {
+    "id": "28023:5899",
+    "name": "MechWild Mokulua"
+  },
+  {
+    "id": "28023:5900",
+    "name": "MechWild Mokulua"
+  },
+  {
+    "id": "28023:5904",
+    "name": "Sugar Glider"
+  },
+  {
+    "id": "28023:5905",
+    "name": "Clunker"
+  },
+  {
+    "id": "28023:5906",
+    "name": "MechWild BB65"
+  },
+  {
+    "id": "28023:50262",
+    "name": "Chocolate Bar"
+  },
+  {
+    "id": "28116:29953",
+    "name": "Moondrop Dash75"
+  },
+  {
+    "id": "28257:24672",
+    "name": "NIBBLE"
+  },
+  {
+    "id": "28257:24674",
+    "name": "SCRAMBLE"
+  },
+  {
+    "id": "28257:24675",
+    "name": "SNAP"
+  },
+  {
+    "id": "28257:24676",
+    "name": "TIDBIT"
+  },
+  {
+    "id": "28257:25452",
+    "name": "sodium62"
+  },
+  {
+    "id": "28260:19766",
+    "name": "Meow65"
+  },
+  {
+    "id": "28268:1",
+    "name": "null65ansi"
+  },
+  {
+    "id": "28268:16",
+    "name": "null65iso"
+  },
+  {
+    "id": "28268:17",
+    "name": "nullpad"
+  },
+  {
+    "id": "28269:1",
+    "name": "niu_mini"
+  },
+  {
+    "id": "28276:12384",
+    "name": "uzu42"
+  },
+  {
+    "id": "28280:14384",
+    "name": "OXALYS80"
+  },
+  {
+    "id": "28522:19540",
+    "name": "LGBTKL"
+  },
+  {
+    "id": "28522:25206",
+    "name": "Beatervan"
+  },
+  {
+    "id": "28522:25717",
+    "name": "Demiurge"
+  },
+  {
+    "id": "28522:25908",
+    "name": "Edc40"
+  },
+  {
+    "id": "28533:353",
+    "name": "sweet16 v1"
+  },
+  {
+    "id": "28533:354",
+    "name": "sweet16 v2"
+  },
+  {
+    "id": "28533:21782",
+    "name": "Super16"
+  },
+  {
+    "id": "28533:21783",
+    "name": "Super16 V2"
+  },
+  {
+    "id": "28533:22016",
+    "name": "pi40"
+  },
+  {
+    "id": "28533:22018",
+    "name": "pi60_rgb"
+  },
+  {
+    "id": "28533:22019",
+    "name": "pi60_hse"
+  },
+  {
+    "id": "28533:22020",
+    "name": "pi60"
+  },
+  {
+    "id": "28533:22022",
+    "name": "pi40"
+  },
+  {
+    "id": "28533:22023",
+    "name": "1upocarina"
+  },
+  {
+    "id": "28533:22032",
+    "name": "Super16 V3"
+  },
+  {
+    "id": "28533:22033",
+    "name": "1up Slider8"
+  },
+  {
+    "id": "28533:22034",
+    "name": "1up_pi60_rgb_v2"
+  },
+  {
+    "id": "28533:26739",
+    "name": "1up60hse"
+  },
+  {
+    "id": "28533:26740",
+    "name": "1up60hte"
+  },
+  {
+    "id": "28533:26880",
+    "name": "Let's Split v3"
+  },
+  {
+    "id": "28533:29287",
+    "name": "1up60rgb"
+  },
+  {
+    "id": "28535:2",
+    "name": "let's split"
+  },
+  {
+    "id": "28723:13672",
+    "name": "Glitch"
+  },
+  {
+    "id": "28723:18249",
+    "name": "Barleycorn SMD"
+  },
+  {
+    "id": "28778:2",
+    "name": "Lumberjack"
+  },
+  {
+    "id": "28779:17",
+    "name": "ikki68 AURORA"
+  },
+  {
+    "id": "28780:30977",
+    "name": "Lune"
+  },
+  {
+    "id": "28780:30978",
+    "name": "Ahgase"
+  },
+  {
+    "id": "28780:30979",
+    "name": "Allaro"
+  },
+  {
+    "id": "28780:30980",
+    "name": "Ji-Eun"
+  },
+  {
+    "id": "28780:30981",
+    "name": "ply8x"
+  },
+  {
+    "id": "28780:30997",
+    "name": "ply8x"
+  },
+  {
+    "id": "28784:5142",
+    "name": "NOP60"
+  },
+  {
+    "id": "28784:5664",
+    "name": "Pursuit40"
+  },
+  {
+    "id": "28784:6217",
+    "name": "Phoenix45_Ortho"
+  },
+  {
+    "id": "28784:9238",
+    "name": "SNOP60"
+  },
+  {
+    "id": "28784:12821",
+    "name": "Candybar_Ortho"
+  },
+  {
+    "id": "28784:13576",
+    "name": "G_IDB60"
+  },
+  {
+    "id": "28784:21304",
+    "name": "Plexus75"
+  },
+  {
+    "id": "28784:21305",
+    "name": "Plexus75_HE"
+  },
+  {
+    "id": "28784:21312",
+    "name": "Quark"
+  },
+  {
+    "id": "28784:21314",
+    "name": "Quark²"
+  },
+  {
+    "id": "28784:21316",
+    "name": "Quark_Plus"
+  },
+  {
+    "id": "28784:21332",
+    "name": "Quark_LP"
+  },
+  {
+    "id": "28784:28720",
+    "name": "UD40_Ortho_Alt"
+  },
+  {
+    "id": "28785:25393",
+    "name": "Cosmo65"
+  },
+  {
+    "id": "28786:28516",
+    "name": "Proteus67"
+  },
+  {
+    "id": "28788:1",
+    "name": "Bolsa65"
+  },
+  {
+    "id": "28788:2",
+    "name": "LDK65"
+  },
+  {
+    "id": "28788:6",
+    "name": "KF87"
+  },
+  {
+    "id": "28788:16",
+    "name": "Absolute Designs 65"
+  },
+  {
+    "id": "28788:20",
+    "name": "7V Hotswap"
+  },
+  {
+    "id": "28788:21",
+    "name": "Avalon"
+  },
+  {
+    "id": "28788:23",
+    "name": "Solanis"
+  },
+  {
+    "id": "28788:32",
+    "name": "Peaker"
+  },
+  {
+    "id": "28788:36",
+    "name": "Swordfish"
+  },
+  {
+    "id": "28788:153",
+    "name": "BKS65 Solder"
+  },
+  {
+    "id": "28788:4097",
+    "name": "BKS65"
+  },
+  {
+    "id": "28788:4098",
+    "name": "Midway60"
+  },
+  {
+    "id": "28788:4099",
+    "name": "Ready100"
+  },
+  {
+    "id": "28788:4100",
+    "name": "FJLabs TF60 ANSI"
+  },
+  {
+    "id": "28788:4101",
+    "name": "FJLabs TF60 RGB V2"
+  },
+  {
+    "id": "28788:4103",
+    "name": "FJLabs TF65 RGB V2"
+  },
+  {
+    "id": "28788:4113",
+    "name": "Mechanical Keyboards, LLC MK61-RGB-ANSI"
+  },
+  {
+    "id": "28788:4114",
+    "name": "Kyuu Hotswap"
+  },
+  {
+    "id": "28788:4130",
+    "name": "Sinanju"
+  },
+  {
+    "id": "28788:4131",
+    "name": "Sinanju WK"
+  },
+  {
+    "id": "28788:36865",
+    "name": "Polaris HS and Solder"
+  },
+  {
+    "id": "28790:1",
+    "name": "FLXLB Zplit"
+  },
+  {
+    "id": "28793:61707",
+    "name": "Program Yoink!"
+  },
+  {
+    "id": "29035:1",
+    "name": "Calice"
+  },
+  {
+    "id": "29041:2",
+    "name": "Lily58 Pro"
+  },
+  {
+    "id": "29041:3",
+    "name": "CRKBD Pro"
+  },
+  {
+    "id": "29041:4",
+    "name": "Sofle Pro"
+  },
+  {
+    "id": "29049:33909",
+    "name": "gok TypeK"
+  },
+  {
+    "id": "29229:1",
+    "name": "OR87"
+  },
+  {
+    "id": "29230:1",
+    "name": "Alish40"
+  },
+  {
+    "id": "29282:24",
+    "name": "ryanbaekr rb18"
+  },
+  {
+    "id": "29282:105",
+    "name": "ryanbaekr rb69"
+  },
+  {
+    "id": "29282:134",
+    "name": "ryanbaekr rb86"
+  },
+  {
+    "id": "29282:135",
+    "name": "ryanbaekr rb87"
+  },
+  {
+    "id": "29291:25692",
+    "name": "Delilah"
+  },
+  {
+    "id": "29291:29291",
+    "name": "rainkeeb"
+  },
+  {
+    "id": "29291:31091",
+    "name": "Yasui"
+  },
+  {
+    "id": "29294:29547",
+    "name": "Runes Skjoldr"
+  },
+  {
+    "id": "29294:30305",
+    "name": "Runes Vaengr"
+  },
+  {
+    "id": "29295:2",
+    "name": "Polarity Works CRBN"
+  },
+  {
+    "id": "29298:61499",
+    "name": "Katana60 v2"
+  },
+  {
+    "id": "29300:1",
+    "name": "Torn"
+  },
+  {
+    "id": "29539:4628",
+    "name": "Stream Cheap 2x4"
+  },
+  {
+    "id": "29540:11919",
+    "name": "craftwalk"
+  },
+  {
+    "id": "29547:30069",
+    "name": "Singa"
+  },
+  {
+    "id": "29549:10",
+    "name": "Albacore"
+  },
+  {
+    "id": "29554:28516",
+    "name": "Ashwing66"
+  },
+  {
+    "id": "29556:38768",
+    "name": "arc60h"
+  },
+  {
+    "id": "29745:1",
+    "name": "QAZ"
+  },
+  {
+    "id": "29745:13057",
+    "name": "_33 Rev1"
+  },
+  {
+    "id": "29745:13058",
+    "name": "_33 Rev2"
+  },
+  {
+    "id": "29745:54853",
+    "name": "Le Chiffre"
+  },
+  {
+    "id": "29746:1624",
+    "name": "KB Paradise v60 Type R"
+  },
+  {
+    "id": "29803:29547",
+    "name": "SIXKEYBOARD"
+  },
+  {
+    "id": "29808:1",
+    "name": "tlprt NumPad"
+  },
+  {
+    "id": "29808:2",
+    "name": "Anvil Native"
+  },
+  {
+    "id": "29808:3",
+    "name": "Anvil Native"
+  },
+  {
+    "id": "29812:25200",
+    "name": "bradpad"
+  },
+  {
+    "id": "29974:20740",
+    "name": "Handwired K552 Kumara"
+  },
+  {
+    "id": "29974:24577",
+    "name": "Caticorn Solder"
+  },
+  {
+    "id": "29974:24578",
+    "name": "Caticorn Hotswap"
+  },
+  {
+    "id": "29974:24672",
+    "name": "Paws 60"
+  },
+  {
+    "id": "29974:28673",
+    "name": "Devil68 Pro"
+  },
+  {
+    "id": "30202:136",
+    "name": "FreebirdTKL"
+  },
+  {
+    "id": "30292:96",
+    "name": "0-Sixty by ven0mtr0n"
+  },
+  {
+    "id": "30311:1",
+    "name": "Phantom"
+  },
+  {
+    "id": "30311:2",
+    "name": "Phantom"
+  },
+  {
+    "id": "30311:3",
+    "name": "KBD8X HS"
+  },
+  {
+    "id": "30311:4",
+    "name": "Scarlet"
+  },
+  {
+    "id": "30311:5",
+    "name": "Alexa"
+  },
+  {
+    "id": "30311:6",
+    "name": "Alexa Solder"
+  },
+  {
+    "id": "30311:7",
+    "name": "Velvet Solder"
+  },
+  {
+    "id": "30311:8",
+    "name": "Velvet Hotswap"
+  },
+  {
+    "id": "30312:45173",
+    "name": "BOX75"
+  },
+  {
+    "id": "30564:19539",
+    "name": "LagomStudio Plane60"
+  },
+  {
+    "id": "30564:19556",
+    "name": "kelowna RGB64"
+  },
+  {
+    "id": "30564:21575",
+    "name": "tiger910"
+  },
+  {
+    "id": "30564:26477",
+    "name": "Geminate60"
+  },
+  {
+    "id": "30564:28772",
+    "name": "NP-64"
+  },
+  {
+    "id": "30564:28776",
+    "name": "NP-hhkb"
+  },
+  {
+    "id": "30564:28781",
+    "name": "NP-minila"
+  },
+  {
+    "id": "30580:1",
+    "name": "werk.technica's One"
+  },
+  {
+    "id": "30598:257",
+    "name": "Umbra"
+  },
+  {
+    "id": "30598:258",
+    "name": "Umbra"
+  },
+  {
+    "id": "30664:1",
+    "name": "7c8 Framework"
+  },
+  {
+    "id": "30727:56523",
+    "name": "Reviung41"
+  },
+  {
+    "id": "30788:24672",
+    "name": "XD60 rev 2"
+  },
+  {
+    "id": "30788:25443",
+    "name": "XD60 rev 3"
+  },
+  {
+    "id": "30788:26728",
+    "name": "XD68"
+  },
+  {
+    "id": "30788:30069",
+    "name": "KPrepublic XD75"
+  },
+  {
+    "id": "30788:33872",
+    "name": "XD84 Pro"
+  },
+  {
+    "id": "30788:34695",
+    "name": "XD87"
+  },
+  {
+    "id": "30788:38550",
+    "name": "xd96"
+  },
+  {
+    "id": "30806:24931",
+    "name": "LCK75"
+  },
+  {
+    "id": "30821:3701",
+    "name": "Evolv75 CE"
+  },
+  {
+    "id": "30839:2",
+    "name": "Mino (Hotswap)"
+  },
+  {
+    "id": "30839:3",
+    "name": "Mino Plus"
+  },
+  {
+    "id": "30839:4096",
+    "name": "Riotpad"
+  },
+  {
+    "id": "31028:27988",
+    "name": "Mikeneko 65"
+  },
+  {
+    "id": "31107:20560",
+    "name": "Plaid-Pad"
+  },
+  {
+    "id": "31353:135",
+    "name": "Fuyu"
+  },
+  {
+    "id": "31353:16993",
+    "name": "Bahrnob65"
+  },
+  {
+    "id": "31353:17992",
+    "name": "Fuyu Hotswap"
+  },
+  {
+    "id": "31353:20560",
+    "name": "PizzaPad"
+  },
+  {
+    "id": "31353:21384",
+    "name": "Slime88"
+  },
+  {
+    "id": "31353:21584",
+    "name": "Tinny50 RGB"
+  },
+  {
+    "id": "31649:12289",
+    "name": "MMK_3"
+  },
+  {
+    "id": "31649:12801",
+    "name": "AliceKK"
+  },
+  {
+    "id": "31649:25856",
+    "name": "MW65"
+  },
+  {
+    "id": "31649:25858",
+    "name": "MW65"
+  },
+  {
+    "id": "31649:25861",
+    "name": "MMKZOO65"
+  },
+  {
+    "id": "31649:26113",
+    "name": "MW660"
+  },
+  {
+    "id": "31649:29953",
+    "name": "MW75"
+  },
+  {
+    "id": "31649:29954",
+    "name": "MW75"
+  },
+  {
+    "id": "31649:32769",
+    "name": "MW80"
+  },
+  {
+    "id": "31760:357",
+    "name": "Nascent"
+  },
+  {
+    "id": "31760:1793",
+    "name": "Nue"
+  },
+  {
+    "id": "31760:3972",
+    "name": "FRL84"
+  },
+  {
+    "id": "31760:24577",
+    "name": "Cascade"
+  },
+  {
+    "id": "31760:29953",
+    "name": "Bourgeau"
+  },
+  {
+    "id": "31760:34564",
+    "name": "LINE FRIENDS TKL"
+  },
+  {
+    "id": "31760:34817",
+    "name": "Galatea Rev1"
+  },
+  {
+    "id": "31760:34818",
+    "name": "Galatea Rev2"
+  },
+  {
+    "id": "31760:34819",
+    "name": "Galatea Rev3"
+  },
+  {
+    "id": "31863:31862",
+    "name": "smallkeyboard"
+  },
+  {
+    "id": "31880:31895",
+    "name": "latin17rgb"
+  },
+  {
+    "id": "31880:31896",
+    "name": "latinpadble"
+  },
+  {
+    "id": "31880:31897",
+    "name": "10bleoledhub"
+  },
+  {
+    "id": "32876:5",
+    "name": "zoom65"
+  },
+  {
+    "id": "32877:6",
+    "name": "zoom75"
+  },
+  {
+    "id": "32892:5",
+    "name": "nemui65"
+  },
+  {
+    "id": "33025:18016",
+    "name": "BIOI F60"
+  },
+  {
+    "id": "33025:21349",
+    "name": "BIOI S65"
+  },
+  {
+    "id": "33025:24704",
+    "name": "BIOI G60 BLE"
+  },
+  {
+    "id": "33025:25985",
+    "name": "BIOI MORGAN65 BLE"
+  },
+  {
+    "id": "33153:1",
+    "name": "Reverb"
+  },
+  {
+    "id": "33620:33648",
+    "name": "arc60"
+  },
+  {
+    "id": "33639:30595",
+    "name": "Sauce - Mild"
+  },
+  {
+    "id": "33668:4480",
+    "name": "Smith and Rune IRON180"
+  },
+  {
+    "id": "33668:5704",
+    "name": "Smith and Rune I160-H"
+  },
+  {
+    "id": "33668:5714",
+    "name": "Smith and Rune Iron165 R2"
+  },
+  {
+    "id": "33668:5715",
+    "name": "Smith and Rune I160-S"
+  },
+  {
+    "id": "33668:5749",
+    "name": "Smith and Rune Magnus"
+  },
+  {
+    "id": "33668:5750",
+    "name": "SnR Magnus M75H"
+  },
+  {
+    "id": "33910:117",
+    "name": "Taleguers75"
+  },
+  {
+    "id": "33936:10241",
+    "name": "Z40 Ortho"
+  },
+  {
+    "id": "33936:15361",
+    "name": "Z60 Solder"
+  },
+  {
+    "id": "33936:15362",
+    "name": "Z60 Hotswap"
+  },
+  {
+    "id": "33936:16641",
+    "name": "Z67 Solder"
+  },
+  {
+    "id": "33936:16642",
+    "name": "Z67 Hotswap"
+  },
+  {
+    "id": "34419:2167",
+    "name": "Viendi8L"
+  },
+  {
+    "id": "34438:1",
+    "name": "XR63GL"
+  },
+  {
+    "id": "34663:24457",
+    "name": "IBM 122M"
+  },
+  {
+    "id": "34994:34994",
+    "name": "HHKB Lite 2"
+  },
+  {
+    "id": "35156:34928",
+    "name": "aeroboard"
+  },
+  {
+    "id": "35176:12600",
+    "name": "MNK1800s"
+  },
+  {
+    "id": "35176:14392",
+    "name": "Hand 88"
+  },
+  {
+    "id": "35176:16694",
+    "name": "Aurora 65"
+  },
+  {
+    "id": "35176:16716",
+    "name": "Alas"
+  },
+  {
+    "id": "35176:16717",
+    "name": "Allison"
+  },
+  {
+    "id": "35176:16718",
+    "name": "Allison Numpad"
+  },
+  {
+    "id": "35176:16722",
+    "name": "Argyle"
+  },
+  {
+    "id": "35176:16952",
+    "name": "Baion 808"
+  },
+  {
+    "id": "35176:17194",
+    "name": "Cyberstar"
+  },
+  {
+    "id": "35176:17206",
+    "name": "Carbo65"
+  },
+  {
+    "id": "35176:17217",
+    "name": "Cassini"
+  },
+  {
+    "id": "35176:17229",
+    "name": "Crypt Macro"
+  },
+  {
+    "id": "35176:17236",
+    "name": "CT87"
+  },
+  {
+    "id": "35176:17718",
+    "name": "Emery65"
+  },
+  {
+    "id": "35176:17992",
+    "name": "Event Horizon"
+  },
+  {
+    "id": "35176:18248",
+    "name": "Gingham"
+  },
+  {
+    "id": "35176:18249",
+    "name": "Barleycorn"
+  },
+  {
+    "id": "35176:18256",
+    "name": "Seigaiha"
+  },
+  {
+    "id": "35176:18515",
+    "name": "HS60 ISO"
+  },
+  {
+    "id": "35176:18516",
+    "name": "HS60 ANSI"
+  },
+  {
+    "id": "35176:18517",
+    "name": "HS60 HHKB"
+  },
+  {
+    "id": "35176:19265",
+    "name": "Keebwerk MEGA ANSI"
+  },
+  {
+    "id": "35176:19510",
+    "name": "Loki65"
+  },
+  {
+    "id": "35176:19542",
+    "name": "LvL Type-01/80"
+  },
+  {
+    "id": "35176:19543",
+    "name": "Stratum 80"
+  },
+  {
+    "id": "35176:19765",
+    "name": "MNK50"
+  },
+  {
+    "id": "35176:19767",
+    "name": "Tomo - MNK75"
+  },
+  {
+    "id": "35176:19779",
+    "name": "MC-76K"
+  },
+  {
+    "id": "35176:20043",
+    "name": "NK65"
+  },
+  {
+    "id": "35176:20044",
+    "name": "NK87"
+  },
+  {
+    "id": "35176:20045",
+    "name": "NK1"
+  },
+  {
+    "id": "35176:20046",
+    "name": "NK20"
+  },
+  {
+    "id": "35176:20047",
+    "name": "NK65B"
+  },
+  {
+    "id": "35176:20048",
+    "name": "NK87B"
+  },
+  {
+    "id": "35176:20049",
+    "name": "NK+"
+  },
+  {
+    "id": "35176:20050",
+    "name": "NK+ Solder"
+  },
+  {
+    "id": "35176:20051",
+    "name": "Nasu"
+  },
+  {
+    "id": "35176:20052",
+    "name": "NK_ Classic TKL"
+  },
+  {
+    "id": "35176:20053",
+    "name": "NK_ Classic TKL ISO"
+  },
+  {
+    "id": "35176:20054",
+    "name": "NK65 Gen2"
+  },
+  {
+    "id": "35176:20277",
+    "name": "ODIN65 ANSI"
+  },
+  {
+    "id": "35176:20278",
+    "name": "ODIN65 ISO"
+  },
+  {
+    "id": "35176:20529",
+    "name": "P.01"
+  },
+  {
+    "id": "35176:20552",
+    "name": "Phoenix"
+  },
+  {
+    "id": "35176:21298",
+    "name": "NEBULA12B"
+  },
+  {
+    "id": "35176:21302",
+    "name": "NEBULA68"
+  },
+  {
+    "id": "35176:21303",
+    "name": "NEBULA12"
+  },
+  {
+    "id": "35176:21304",
+    "name": "NEBULA68B"
+  },
+  {
+    "id": "35176:22356",
+    "name": "W1-AT"
+  },
+  {
+    "id": "35176:22357",
+    "name": "EE-AT"
+  },
+  {
+    "id": "35176:25397",
+    "name": "Keycult 65"
+  },
+  {
+    "id": "35176:25398",
+    "name": "Keycult TKL"
+  },
+  {
+    "id": "35176:25399",
+    "name": "Keycult Zero"
+  },
+  {
+    "id": "35176:25400",
+    "name": "Keycult 1800"
+  },
+  {
+    "id": "35176:25401",
+    "name": "Keycult 60"
+  },
+  {
+    "id": "35176:26679",
+    "name": "Hyper7 v4"
+  },
+  {
+    "id": "35176:29494",
+    "name": "Skelett 60"
+  },
+  {
+    "id": "35176:29495",
+    "name": "Skelett 40"
+  },
+  {
+    "id": "35476:36720",
+    "name": "cycle8"
+  },
+  {
+    "id": "35879:13385",
+    "name": "Paragon"
+  },
+  {
+    "id": "36125:40349",
+    "name": "SplitKB Kyria"
+  },
+  {
+    "id": "36125:63323",
+    "name": "SplitKB Zima"
+  },
+  {
+    "id": "36701:21080",
+    "name": "Ziggurat"
+  },
+  {
+    "id": "36971:3",
+    "name": "serneity65"
+  },
+  {
+    "id": "36973:5",
+    "name": "Promise 87"
+  },
+  {
+    "id": "36973:6",
+    "name": "Promise 87"
+  },
+  {
+    "id": "36975:7",
+    "name": "Zoom 87"
+  },
+  {
+    "id": "37171:27307",
+    "name": "Conone65"
+  },
+  {
+    "id": "37229:1",
+    "name": "Creek 70"
+  },
+  {
+    "id": "38436:3",
+    "name": "Yuri"
+  },
+  {
+    "id": "38436:4",
+    "name": "Wang V2"
+  },
+  {
+    "id": "38436:5",
+    "name": "Gin V2"
+  },
+  {
+    "id": "38436:8",
+    "name": "Wang Ergo"
+  },
+  {
+    "id": "38436:9",
+    "name": "Sus"
+  },
+  {
+    "id": "38436:16",
+    "name": "Stealth"
+  },
+  {
+    "id": "38436:17",
+    "name": "Slamz"
+  },
+  {
+    "id": "38436:18",
+    "name": "AddOn"
+  },
+  {
+    "id": "38926:39311",
+    "name": "GREATSWORD80"
+  },
+  {
+    "id": "38998:28784",
+    "name": "Gamdias Hermes 7 Colors"
+  },
+  {
+    "id": "39175:21350",
+    "name": "Southpaw66"
+  },
+  {
+    "id": "39252:39280",
+    "name": "ANGLE65"
+  },
+  {
+    "id": "39313:36920",
+    "name": "I/O Keyboards Aves65"
+  },
+  {
+    "id": "39313:54280",
+    "name": "I/O Keyboards Aves 60"
+  },
+  {
+    "id": "39572:40816",
+    "name": "Cycle 7"
+  },
+  {
+    "id": "39954:35312",
+    "name": "Percent Canoe Gen2"
+  },
+  {
+    "id": "41049:17764",
+    "name": "fine!40"
+  },
+  {
+    "id": "41067:4",
+    "name": "mammoth75x"
+  },
+  {
+    "id": "41219:1",
+    "name": "Lunar"
+  },
+  {
+    "id": "41219:2",
+    "name": "Polaris"
+  },
+  {
+    "id": "41219:4",
+    "name": "Equinox"
+  },
+  {
+    "id": "41219:5",
+    "name": "KBD8X-MKII"
+  },
+  {
+    "id": "41219:6",
+    "name": "KBDPad MKII"
+  },
+  {
+    "id": "41219:7",
+    "name": "LB75"
+  },
+  {
+    "id": "41219:10",
+    "name": "Andromeda"
+  },
+  {
+    "id": "41219:17",
+    "name": "Vulcan"
+  },
+  {
+    "id": "41219:18",
+    "name": "is0"
+  },
+  {
+    "id": "41219:19",
+    "name": "KBD67 MkII (Soldered)"
+  },
+  {
+    "id": "41219:20",
+    "name": "Orbit-X"
+  },
+  {
+    "id": "41219:21",
+    "name": "Vega"
+  },
+  {
+    "id": "41219:22",
+    "name": "Lunar II"
+  },
+  {
+    "id": "41219:23",
+    "name": "Southpaw Fullsize"
+  },
+  {
+    "id": "41219:24",
+    "name": "Soyuz"
+  },
+  {
+    "id": "41219:32",
+    "name": "Equinox XL"
+  },
+  {
+    "id": "41219:34",
+    "name": "Altair"
+  },
+  {
+    "id": "41219:35",
+    "name": "Altair-X"
+  },
+  {
+    "id": "41219:36",
+    "name": "JP60"
+  },
+  {
+    "id": "41219:38",
+    "name": "Lily"
+  },
+  {
+    "id": "41219:1138",
+    "name": "ut472"
+  },
+  {
+    "id": "41219:1546",
+    "name": "Voyager60-Alps"
+  },
+  {
+    "id": "41250:45173",
+    "name": "BLASTER75"
+  },
+  {
+    "id": "41275:8",
+    "name": "S7 Elephant Rev2"
+  },
+  {
+    "id": "41275:10",
+    "name": "Bear 65 Ergo"
+  },
+  {
+    "id": "41275:4097",
+    "name": "Piggy60"
+  },
+  {
+    "id": "42069:1",
+    "name": "SPIN Macropad"
+  },
+  {
+    "id": "42148:17409",
+    "name": "np12"
+  },
+  {
+    "id": "42636:7600",
+    "name": "Noah"
+  },
+  {
+    "id": "42636:27463",
+    "name": "Vertex"
+  },
+  {
+    "id": "42636:39033",
+    "name": "Twelvekey"
+  },
+  {
+    "id": "42636:53310",
+    "name": "67mk_E"
+  },
+  {
+    "id": "42636:56146",
+    "name": "AEK II"
+  },
+  {
+    "id": "42636:58045",
+    "name": "Sesame"
+  },
+  {
+    "id": "43256:6184",
+    "name": "TBK Mini"
+  },
+  {
+    "id": "43256:6185",
+    "name": "Scylla"
+  },
+  {
+    "id": "43256:6192",
+    "name": "Skeletyl"
+  },
+  {
+    "id": "43256:6194",
+    "name": "Charybdis Nano"
+  },
+  {
+    "id": "43256:6195",
+    "name": "Charybdis"
+  },
+  {
+    "id": "43256:6196",
+    "name": "Charybdis Mini"
+  },
+  {
+    "id": "43256:6198",
+    "name": "Dilemma v2"
+  },
+  {
+    "id": "43256:6199",
+    "name": "Dilemma Max"
+  },
+  {
+    "id": "43524:47876",
+    "name": "Kalice"
+  },
+  {
+    "id": "43525:47877",
+    "name": "Best"
+  },
+  {
+    "id": "43670:43532",
+    "name": "YR6095_Y&R"
+  },
+  {
+    "id": "43670:43533",
+    "name": "YR80_Y&R"
+  },
+  {
+    "id": "43670:43631",
+    "name": "Transition TKL"
+  },
+  {
+    "id": "43670:43651",
+    "name": "NZ67V2_Y&R"
+  },
+  {
+    "id": "43670:43655",
+    "name": "nightstar75_Y&R"
+  },
+  {
+    "id": "43670:43656",
+    "name": "65%_Y&R"
+  },
+  {
+    "id": "43670:43661",
+    "name": "TG67_Y&R"
+  },
+  {
+    "id": "43670:43662",
+    "name": "wave75_Y&R"
+  },
+  {
+    "id": "43670:43689",
+    "name": "hotdox76-v2"
+  },
+  {
+    "id": "43670:43693",
+    "name": "zhou65_Y&R"
+  },
+  {
+    "id": "43670:43695",
+    "name": "NZ64_Y&R"
+  },
+  {
+    "id": "43670:43725",
+    "name": "eau75_Y&R"
+  },
+  {
+    "id": "43670:43755",
+    "name": "Hercules80_Y&R"
+  },
+  {
+    "id": "43943:1",
+    "name": "Nayeon"
+  },
+  {
+    "id": "43981:1",
+    "name": "Nyhxis NFR-70"
+  },
+  {
+    "id": "44049:16757",
+    "name": "Acheron Austin"
+  },
+  {
+    "id": "44049:21352",
+    "name": "Acheron Shark"
+  },
+  {
+    "id": "44049:21576",
+    "name": "Acheron Themis 87H rev. Alpha"
+  },
+  {
+    "id": "44049:21577",
+    "name": "Acheron Themis 87HTSC rev. Alpha"
+  },
+  {
+    "id": "44049:21584",
+    "name": "Acheron Themis 88H-T-SC rev. Alpha"
+  },
+  {
+    "id": "44049:25988",
+    "name": "Acheron Athena"
+  },
+  {
+    "id": "44049:25989",
+    "name": "Acheron Athena rev. Beta"
+  },
+  {
+    "id": "44050:8758",
+    "name": "RPK-001"
+  },
+  {
+    "id": "44257:21577",
+    "name": "Titan 60"
+  },
+  {
+    "id": "44416:65381",
+    "name": "ENTER80"
+  },
+  {
+    "id": "44461:64352",
+    "name": "KeebsForAll Freebird60"
+  },
+  {
+    "id": "44801:1",
+    "name": "handwire"
+  },
+  {
+    "id": "44953:51776",
+    "name": "Mechmini V2"
+  },
+  {
+    "id": "44994:49090",
+    "name": "kafkaSplit"
+  },
+  {
+    "id": "45067:65261",
+    "name": "Absinthe"
+  },
+  {
+    "id": "45104:1",
+    "name": "Soulstone"
+  },
+  {
+    "id": "45108:65302",
+    "name": "Rocketboard 16"
+  },
+  {
+    "id": "45163:5",
+    "name": "mammoth20x"
+  },
+  {
+    "id": "45419:177",
+    "name": "SquishyTKL"
+  },
+  {
+    "id": "45419:179",
+    "name": "Wete R2"
+  },
+  {
+    "id": "45419:181",
+    "name": "Wete"
+  },
+  {
+    "id": "45419:255",
+    "name": "TKL-FF"
+  },
+  {
+    "id": "45419:1253",
+    "name": "Herringbone"
+  },
+  {
+    "id": "45419:4277",
+    "name": "Squishy65"
+  },
+  {
+    "id": "45419:4351",
+    "name": "TKL-FF"
+  },
+  {
+    "id": "45419:16434",
+    "name": "Mona"
+  },
+  {
+    "id": "45419:16458",
+    "name": "Mona"
+  },
+  {
+    "id": "45419:16459",
+    "name": "Mona"
+  },
+  {
+    "id": "45419:17419",
+    "name": "Herringbone Pro"
+  },
+  {
+    "id": "45419:19429",
+    "name": "SquishyFRL"
+  },
+  {
+    "id": "45419:50414",
+    "name": "Chevron"
+  },
+  {
+    "id": "45419:57505",
+    "name": "EQUATOR"
+  },
+  {
+    "id": "45419:58464",
+    "name": "AELITH"
+  },
+  {
+    "id": "45627:5768",
+    "name": "Chaos65"
+  },
+  {
+    "id": "46636:24902",
+    "name": "croxsplit44"
+  },
+  {
+    "id": "47607:46156",
+    "name": "olli.works Neito"
+  },
+  {
+    "id": "47616:34561",
+    "name": "Aster Ergo"
+  },
+  {
+    "id": "47712:43782",
+    "name": "Rena"
+  },
+  {
+    "id": "47806:8210",
+    "name": "Alisaie"
+  },
+  {
+    "id": "48107:54467",
+    "name": "Swift 65 Solder"
+  },
+  {
+    "id": "48107:54468",
+    "name": "Swift 65 Hotswap"
+  },
+  {
+    "id": "48194:3",
+    "name": "meishi2"
+  },
+  {
+    "id": "48593:6425",
+    "name": "doksin"
+  },
+  {
+    "id": "48608:45397",
+    "name": "modelh"
+  },
+  {
+    "id": "48813:1",
+    "name": "Igloo"
+  },
+  {
+    "id": "49153:13927",
+    "name": "K3 QMK"
+  },
+  {
+    "id": "49181:64647",
+    "name": "Ghoul"
+  },
+  {
+    "id": "49328:24672",
+    "name": "Gas75"
+  },
+  {
+    "id": "49374:4919",
+    "name": "Jian rev2"
+  },
+  {
+    "id": "49645:8961",
+    "name": "Clueboard 66% rev1"
+  },
+  {
+    "id": "49645:8992",
+    "name": "Clueboard 66% rev2"
+  },
+  {
+    "id": "49645:9072",
+    "name": "Clueboard 66% rev3"
+  },
+  {
+    "id": "49645:9104",
+    "name": "Clueboard 66% rev4"
+  },
+  {
+    "id": "49835:14649",
+    "name": "Ferris Sweep"
+  },
+  {
+    "id": "50091:12601",
+    "name": "Sweeq"
+  },
+  {
+    "id": "50092:12608",
+    "name": "Span"
+  },
+  {
+    "id": "50115:50017",
+    "name": "Simpler61"
+  },
+  {
+    "id": "50115:50020",
+    "name": "Simpler64"
+  },
+  {
+    "id": "50204:1",
+    "name": "Ciel"
+  },
+  {
+    "id": "50204:2",
+    "name": "Ciel65"
+  },
+  {
+    "id": "51716:1",
+    "name": "Sagittarius"
+  },
+  {
+    "id": "51716:2",
+    "name": "Tsukuyomi"
+  },
+  {
+    "id": "51716:3",
+    "name": "Onyx"
+  },
+  {
+    "id": "51716:4",
+    "name": "Vicious40"
+  },
+  {
+    "id": "51716:5",
+    "name": "Adelie"
+  },
+  {
+    "id": "51716:6",
+    "name": "Hoodrow-G"
+  },
+  {
+    "id": "51716:7",
+    "name": "Aella"
+  },
+  {
+    "id": "51716:8",
+    "name": "Brutal V2 65"
+  },
+  {
+    "id": "51716:9",
+    "name": "Malicious Ergo"
+  },
+  {
+    "id": "51716:10",
+    "name": "Cloudline"
+  },
+  {
+    "id": "51716:11",
+    "name": "Brutal v2 60"
+  },
+  {
+    "id": "51716:12",
+    "name": "Vector"
+  },
+  {
+    "id": "51716:13",
+    "name": "Brutal v2 1800"
+  },
+  {
+    "id": "51716:15",
+    "name": "Gentoo"
+  },
+  {
+    "id": "51716:16",
+    "name": "Gentoo HS"
+  },
+  {
+    "id": "51716:17",
+    "name": "Satisfaction75 HS"
+  },
+  {
+    "id": "51716:18",
+    "name": "Crin"
+  },
+  {
+    "id": "51716:19",
+    "name": "Moment HS"
+  },
+  {
+    "id": "51716:20",
+    "name": "Moment"
+  },
+  {
+    "id": "51716:21",
+    "name": "Ellipse"
+  },
+  {
+    "id": "51716:22",
+    "name": "Ellipse HS"
+  },
+  {
+    "id": "51716:23",
+    "name": "Serenity"
+  },
+  {
+    "id": "51716:24",
+    "name": "Ortho48v2"
+  },
+  {
+    "id": "51716:25",
+    "name": "Ortho60v2"
+  },
+  {
+    "id": "51716:26",
+    "name": "Satisfaction75 Rev 2"
+  },
+  {
+    "id": "51716:27",
+    "name": "Type B"
+  },
+  {
+    "id": "51716:28",
+    "name": "Caerdroia"
+  },
+  {
+    "id": "51716:29",
+    "name": "Chimera65 HS"
+  },
+  {
+    "id": "51716:30",
+    "name": "Bakeneko60 ISO HS"
+  },
+  {
+    "id": "51716:31",
+    "name": "Bakeneko65 ISO HS"
+  },
+  {
+    "id": "51716:32",
+    "name": "Bastion60"
+  },
+  {
+    "id": "51716:33",
+    "name": "Bastion65"
+  },
+  {
+    "id": "51716:34",
+    "name": "Bastion75"
+  },
+  {
+    "id": "51716:35",
+    "name": "BastionTKL"
+  },
+  {
+    "id": "51716:36",
+    "name": "Leviatan"
+  },
+  {
+    "id": "51716:37",
+    "name": "Ripple"
+  },
+  {
+    "id": "51716:38",
+    "name": "Ripple HS"
+  },
+  {
+    "id": "51716:41",
+    "name": "Petrichor"
+  },
+  {
+    "id": "51716:44",
+    "name": "OGR 65XT"
+  },
+  {
+    "id": "51716:45",
+    "name": "OGR 65XT HS"
+  },
+  {
+    "id": "51716:46",
+    "name": "OGR FRL TKL"
+  },
+  {
+    "id": "51716:47",
+    "name": "OGR FRL TKL HS"
+  },
+  {
+    "id": "51716:48",
+    "name": "Reverie"
+  },
+  {
+    "id": "51716:49",
+    "name": "Cerberus"
+  },
+  {
+    "id": "51716:50",
+    "name": "Vida"
+  },
+  {
+    "id": "51716:51",
+    "name": "Reverie HS"
+  },
+  {
+    "id": "51716:52",
+    "name": "Cerberus HS"
+  },
+  {
+    "id": "51716:53",
+    "name": "Vida HS"
+  },
+  {
+    "id": "51716:2933",
+    "name": "Obliterated75"
+  },
+  {
+    "id": "51716:5477",
+    "name": "Instant65"
+  },
+  {
+    "id": "51716:5632",
+    "name": "Instant60"
+  },
+  {
+    "id": "51716:8227",
+    "name": "CK Meetup Pad 2023"
+  },
+  {
+    "id": "51716:9079",
+    "name": "Rekt1800"
+  },
+  {
+    "id": "51716:20296",
+    "name": "Ortho48"
+  },
+  {
+    "id": "51716:20320",
+    "name": "Ortho60"
+  },
+  {
+    "id": "51716:22517",
+    "name": "Satisfaction75"
+  },
+  {
+    "id": "51716:23141",
+    "name": "Savage65"
+  },
+  {
+    "id": "51716:24672",
+    "name": "Practice60"
+  },
+  {
+    "id": "51716:28914",
+    "name": "TMOv2"
+  },
+  {
+    "id": "51716:40972",
+    "name": "AN-C"
+  },
+  {
+    "id": "51716:42917",
+    "name": "Atlas"
+  },
+  {
+    "id": "51716:47735",
+    "name": "Balance"
+  },
+  {
+    "id": "51716:49188",
+    "name": "Chimera65"
+  },
+  {
+    "id": "51716:56160",
+    "name": "CannonKeys DB60"
+  },
+  {
+    "id": "51716:56161",
+    "name": "CannonKeys DB60v2"
+  },
+  {
+    "id": "51716:56162",
+    "name": "CannonKeys DB60 Hotswap"
+  },
+  {
+    "id": "51716:56919",
+    "name": "DevastatingTKL"
+  },
+  {
+    "id": "51966:4013",
+    "name": "Curiosity Cheshire"
+  },
+  {
+    "id": "51968:4919",
+    "name": "0xCB 1337"
+  },
+  {
+    "id": "51968:42069",
+    "name": "0xCB Static"
+  },
+  {
+    "id": "51968:61599",
+    "name": "TutelPad"
+  },
+  {
+    "id": "51984:4113",
+    "name": "Big Switch Seat"
+  },
+  {
+    "id": "51984:4369",
+    "name": "BAMFK-1"
+  },
+  {
+    "id": "51984:4380",
+    "name": "The Stick Rev. 1"
+  },
+  {
+    "id": "51984:4403",
+    "name": "BDN9 Rev. 1"
+  },
+  {
+    "id": "51984:4420",
+    "name": "Chocopad Rev. 1"
+  },
+  {
+    "id": "51984:4436",
+    "name": "Choconum Rev. 1"
+  },
+  {
+    "id": "51984:4457",
+    "name": "Keeb.io BFO-9000"
+  },
+  {
+    "id": "51984:4625",
+    "name": "BAMFK-1"
+  },
+  {
+    "id": "51984:4694",
+    "name": "Iris Rev. 1"
+  },
+  {
+    "id": "51984:4695",
+    "name": "Quefrency Rev. 1"
+  },
+  {
+    "id": "51984:4696",
+    "name": "FoldKB Rev. 1"
+  },
+  {
+    "id": "51984:4711",
+    "name": "Sinc Rev. 1"
+  },
+  {
+    "id": "51984:4714",
+    "name": "KBO-5000 Rev. 1"
+  },
+  {
+    "id": "51984:4919",
+    "name": "WTF60 Rev. 1"
+  },
+  {
+    "id": "51984:4950",
+    "name": "Nyquistpad Rev. 1"
+  },
+  {
+    "id": "51984:4952",
+    "name": "FoldKB Rev. 1a"
+  },
+  {
+    "id": "51984:4967",
+    "name": "Sinc Rev. 1a"
+  },
+  {
+    "id": "51984:4970",
+    "name": "KBO-5000 Rev. 1a"
+  },
+  {
+    "id": "51984:5196",
+    "name": "DSP40 Rev. 1"
+  },
+  {
+    "id": "51984:5215",
+    "name": "Convolution Rev. 1"
+  },
+  {
+    "id": "51984:5446",
+    "name": "Chiri CE Rev. 1"
+  },
+  {
+    "id": "51984:5462",
+    "name": "Iris CE Rev. 1"
+  },
+  {
+    "id": "51984:5463",
+    "name": "Cepstrum Rev. 1"
+  },
+  {
+    "id": "51984:5716",
+    "name": "Demod LM Rev. 1"
+  },
+  {
+    "id": "51984:5718",
+    "name": "Iris LM-G Rev. 1"
+  },
+  {
+    "id": "51984:5974",
+    "name": "Iris LM-K Rev. 1"
+  },
+  {
+    "id": "51984:6230",
+    "name": "Nyquist LM Rev. 1"
+  },
+  {
+    "id": "51984:8499",
+    "name": "BDN9 Rev. 2"
+  },
+  {
+    "id": "51984:8516",
+    "name": "Chocopad Rev. 2"
+  },
+  {
+    "id": "51984:8518",
+    "name": "Levinson Rev. 2"
+  },
+  {
+    "id": "51984:8534",
+    "name": "Nyquist Rev. 2"
+  },
+  {
+    "id": "51984:8535",
+    "name": "Keebio Viterbi Rev2"
+  },
+  {
+    "id": "51984:8790",
+    "name": "Iris Rev. 2"
+  },
+  {
+    "id": "51984:8791",
+    "name": "Quefrency Rev. 2"
+  },
+  {
+    "id": "51984:8807",
+    "name": "Sinc Rev. 2"
+  },
+  {
+    "id": "51984:9048",
+    "name": "FoldKB Rev. 2"
+  },
+  {
+    "id": "51984:9063",
+    "name": "Sinc Rev. 2a"
+  },
+  {
+    "id": "51984:12595",
+    "name": "BDN9 Rev. 3"
+  },
+  {
+    "id": "51984:12614",
+    "name": "Levinson Rev. 3"
+  },
+  {
+    "id": "51984:12630",
+    "name": "Nyquist Rev. 3"
+  },
+  {
+    "id": "51984:12886",
+    "name": "Iris Rev. 3"
+  },
+  {
+    "id": "51984:12887",
+    "name": "Quefrency Rev. 3"
+  },
+  {
+    "id": "51984:12903",
+    "name": "Sinc Rev. 3"
+  },
+  {
+    "id": "51984:13143",
+    "name": "Quefrency Rev. 3"
+  },
+  {
+    "id": "51984:16691",
+    "name": "BDN9 Rev. 4"
+  },
+  {
+    "id": "51984:16726",
+    "name": "Nyquist Rev. 4"
+  },
+  {
+    "id": "51984:16982",
+    "name": "Iris Rev. 4"
+  },
+  {
+    "id": "51984:16983",
+    "name": "Quefrency Rev. 4"
+  },
+  {
+    "id": "51984:16999",
+    "name": "Sinc Rev. 4"
+  },
+  {
+    "id": "51984:17239",
+    "name": "Quefrency Rev. 4"
+  },
+  {
+    "id": "51984:20822",
+    "name": "Nyquist Rev. 5"
+  },
+  {
+    "id": "51984:21078",
+    "name": "Iris Rev. 5"
+  },
+  {
+    "id": "51984:21079",
+    "name": "Quefrency Rev. 5"
+  },
+  {
+    "id": "51984:21334",
+    "name": "Iris Rev. 5a"
+  },
+  {
+    "id": "51984:21335",
+    "name": "Quefrency Rev. 5"
+  },
+  {
+    "id": "51984:25174",
+    "name": "Iris Rev. 6"
+  },
+  {
+    "id": "51984:25430",
+    "name": "Iris Rev. 6a"
+  },
+  {
+    "id": "51984:25431",
+    "name": "Quefrency Rev. 6"
+  },
+  {
+    "id": "51984:25686",
+    "name": "Iris Rev. 6b"
+  },
+  {
+    "id": "51984:29270",
+    "name": "Iris Rev. 7"
+  },
+  {
+    "id": "51984:33366",
+    "name": "Iris Rev. 8"
+  },
+  {
+    "id": "51984:33622",
+    "name": "Irispad Rev. 8"
+  },
+  {
+    "id": "52026:49450",
+    "name": "Coban Pad 12A"
+  },
+  {
+    "id": "52026:52282",
+    "name": "Coban Pad 3A"
+  },
+  {
+    "id": "52026:52378",
+    "name": "Coban Pad 9A"
+  },
+  {
+    "id": "52156:49408",
+    "name": "Deck-8"
+  },
+  {
+    "id": "52156:49409",
+    "name": "Deck-8 RGB"
+  },
+  {
+    "id": "52176:49152",
+    "name": "Curve0 ANSI"
+  },
+  {
+    "id": "52176:49153",
+    "name": "Curve0 75% ANSI"
+  },
+  {
+    "id": "52429:48060",
+    "name": "Split67"
+  },
+  {
+    "id": "52685:21303",
+    "name": "Boardwalk"
+  },
+  {
+    "id": "52685:21304",
+    "name": "Boardrun Classic"
+  },
+  {
+    "id": "52685:21305",
+    "name": "Boardrun Bizarre"
+  },
+  {
+    "id": "53264:769",
+    "name": "KB03-01"
+  },
+  {
+    "id": "53264:1025",
+    "name": "DOIO KB04-01"
+  },
+  {
+    "id": "53264:2305",
+    "name": "DOIO KB09-01"
+  },
+  {
+    "id": "53264:4609",
+    "name": "DOIO KB12-01"
+  },
+  {
+    "id": "53264:5633",
+    "name": "KB16-01"
+  },
+  {
+    "id": "53264:6401",
+    "name": "DOIO KB19-01"
+  },
+  {
+    "id": "53264:12289",
+    "name": "DOIO"
+  },
+  {
+    "id": "53264:14337",
+    "name": "DOIO KB38-01"
+  },
+  {
+    "id": "53264:16129",
+    "name": "DOIO KB3x"
+  },
+  {
+    "id": "53571:7",
+    "name": "6key"
+  },
+  {
+    "id": "53745:256",
+    "name": "FnRow v1"
+  },
+  {
+    "id": "54736:39213",
+    "name": "Stratos"
+  },
+  {
+    "id": "54797:12544",
+    "name": "DURGOD Taurus K310"
+  },
+  {
+    "id": "54797:12800",
+    "name": "DURGOD Taurus K320"
+  },
+  {
+    "id": "54797:19155",
+    "name": "DURGOD Hades"
+  },
+  {
+    "id": "54797:19156",
+    "name": "DURGOD Hades"
+  },
+  {
+    "id": "54797:27162",
+    "name": "DURGOD Galaxy"
+  },
+  {
+    "id": "54797:32453",
+    "name": "DURGOD Venus"
+  },
+  {
+    "id": "55154:10",
+    "name": "dyz60"
+  },
+  {
+    "id": "55154:11",
+    "name": "dyz40"
+  },
+  {
+    "id": "55154:12",
+    "name": "dyz.tkl"
+  },
+  {
+    "id": "55154:18",
+    "name": "selka40"
+  },
+  {
+    "id": "55154:23",
+    "name": "Synthesis60 rev2"
+  },
+  {
+    "id": "55154:26",
+    "name": "dyz60-hs"
+  },
+  {
+    "id": "55314:4",
+    "name": "Nightly Boards Octopad"
+  },
+  {
+    "id": "55314:7",
+    "name": "Nightly Boards [n]60-S"
+  },
+  {
+    "id": "55314:9",
+    "name": "Nightly Boards [n]40-o"
+  },
+  {
+    "id": "55314:16",
+    "name": "Nightly Boards Adellein"
+  },
+  {
+    "id": "55314:18",
+    "name": "Paraluman"
+  },
+  {
+    "id": "55314:19",
+    "name": "DeskDaily Alter"
+  },
+  {
+    "id": "55314:20",
+    "name": "Octopad+"
+  },
+  {
+    "id": "55314:21",
+    "name": "Conde60"
+  },
+  {
+    "id": "55314:36",
+    "name": "Daily60"
+  },
+  {
+    "id": "56478:4845",
+    "name": "Red Herring"
+  },
+  {
+    "id": "56478:6010",
+    "name": "Masonry"
+  },
+  {
+    "id": "56832:3952",
+    "name": "Alveus"
+  },
+  {
+    "id": "56855:24816",
+    "name": "De60fs"
+  },
+  {
+    "id": "56855:33009",
+    "name": "DE80"
+  },
+  {
+    "id": "56873:29477",
+    "name": "REVPAD"
+  },
+  {
+    "id": "56873:29506",
+    "name": "Thirty"
+  },
+  {
+    "id": "56899:4740",
+    "name": "Iskar"
+  },
+  {
+    "id": "57007:2323",
+    "name": "dumbpad"
+  },
+  {
+    "id": "57012:24811",
+    "name": "Monoflex 60"
+  },
+  {
+    "id": "57069:1",
+    "name": "punk75"
+  },
+  {
+    "id": "57365:50054",
+    "name": "Emu"
+  },
+  {
+    "id": "57365:50055",
+    "name": "Emu Hotswap"
+  },
+  {
+    "id": "57623:24929",
+    "name": "61Key by 0xC7"
+  },
+  {
+    "id": "59168:1",
+    "name": "Gen One G1_65"
+  },
+  {
+    "id": "60240:60242",
+    "name": "Cherish 75"
+  },
+  {
+    "id": "60265:14080",
+    "name": "kt3700"
+  },
+  {
+    "id": "60265:16385",
+    "name": "Lisa"
+  },
+  {
+    "id": "60265:24577",
+    "name": "kt60-M"
+  },
+  {
+    "id": "60265:24579",
+    "name": "Diablo"
+  },
+  {
+    "id": "60265:24580",
+    "name": "kt60HS-T"
+  },
+  {
+    "id": "60265:24581",
+    "name": "imi60"
+  },
+  {
+    "id": "60265:24582",
+    "name": "kt60-MU"
+  },
+  {
+    "id": "60265:24583",
+    "name": "kt60HS-T v2"
+  },
+  {
+    "id": "60265:24584",
+    "name": "kt356 Mini"
+  },
+  {
+    "id": "60265:24585",
+    "name": "imi60-HS"
+  },
+  {
+    "id": "60265:24592",
+    "name": "kt60HS-T v3"
+  },
+  {
+    "id": "60265:25857",
+    "name": "Aperture"
+  },
+  {
+    "id": "60265:36865",
+    "name": "Ortho Slayer"
+  },
+  {
+    "id": "60653:13923",
+    "name": "FancyAlice66"
+  },
+  {
+    "id": "60909:101",
+    "name": "MelGeek MJ65 REV3"
+  },
+  {
+    "id": "60909:104",
+    "name": "MelGeek MoJo68 rev1"
+  },
+  {
+    "id": "60909:128",
+    "name": "MelGeek Mach80 rev1"
+  },
+  {
+    "id": "60909:129",
+    "name": "MelGeek tegic rev1"
+  },
+  {
+    "id": "60909:24672",
+    "name": "MJ6XY"
+  },
+  {
+    "id": "60909:24675",
+    "name": "MelGeek MJ63 REV1"
+  },
+  {
+    "id": "60909:24676",
+    "name": "MelGeek MJ64 REV1"
+  },
+  {
+    "id": "60909:25968",
+    "name": "MelGeek Z70 Ultra Rev1"
+  },
+  {
+    "id": "60909:28789",
+    "name": "MelGeek MOJO75 REV1"
+  },
+  {
+    "id": "60909:60769",
+    "name": "MelGeek MJ61 REV1"
+  },
+  {
+    "id": "61696:44408",
+    "name": "Adelheid"
+  },
+  {
+    "id": "61937:37",
+    "name": "Winry25T"
+  },
+  {
+    "id": "61937:789",
+    "name": "Winry315"
+  },
+  {
+    "id": "61982:28270",
+    "name": "Capsule65"
+  },
+  {
+    "id": "62183:4646",
+    "name": "IK75"
+  },
+  {
+    "id": "62299:64176",
+    "name": "customMK Genesis"
+  },
+  {
+    "id": "62299:64177",
+    "name": "customMK Genesis Rev2"
+  },
+  {
+    "id": "62299:64181",
+    "name": "customMK EVO70"
+  },
+  {
+    "id": "62299:64182",
+    "name": "customMK EVO70 R2"
+  },
+  {
+    "id": "62299:64184",
+    "name": "customMK ErgoStrafer"
+  },
+  {
+    "id": "62299:64185",
+    "name": "customMK ErgoStrafer RGB"
+  },
+  {
+    "id": "62299:64186",
+    "name": "customMK cmk11"
+  },
+  {
+    "id": "63456:1042",
+    "name": "Microdox"
+  },
+  {
+    "id": "63745:63746",
+    "name": "Zodiark"
+  },
+  {
+    "id": "63876:46568",
+    "name": "Skeletn87"
+  },
+  {
+    "id": "63876:46569",
+    "name": "Skeletn87 Hotswap"
+  },
+  {
+    "id": "64126:0",
+    "name": "ARISU"
+  },
+  {
+    "id": "64412:16194",
+    "name": "Novus"
+  },
+  {
+    "id": "64412:19739",
+    "name": "HAND Engineering Fidelity"
+  },
+  {
+    "id": "64412:28042",
+    "name": "Borsdorf"
+  },
+  {
+    "id": "64412:29878",
+    "name": "Cupar19 Giant Macro Pad"
+  },
+  {
+    "id": "64412:45664",
+    "name": "Keebcats Denis"
+  },
+  {
+    "id": "64412:45669",
+    "name": "Keebcats Dougal"
+  },
+  {
+    "id": "64507:80",
+    "name": "tmo50"
+  },
+  {
+    "id": "64562:647",
+    "name": "Sofle v1"
+  },
+  {
+    "id": "64562:4743",
+    "name": "Sofle v2 RGB"
+  },
+  {
+    "id": "65198:34884",
+    "name": "Minivan"
+  },
+  {
+    "id": "65198:34904",
+    "name": "JetVan"
+  },
+  {
+    "id": "65198:34928",
+    "name": "Bananasplit"
+  },
+  {
+    "id": "65278:13448",
+    "name": "SKMT 15k"
+  },
+  {
+    "id": "65313:43523",
+    "name": "Prophet"
+  },
+  {
+    "id": "65534:2",
+    "name": "MK47"
+  },
+  {
+    "id": "65534:5",
+    "name": "MonsGeek M1"
+  },
+  {
+    "id": "65534:7",
+    "name": "KB83"
+  },
+  {
+    "id": "65534:10",
+    "name": "MonsGeek M5"
+  },
+  {
+    "id": "65534:13",
+    "name": "Akko 5108"
+  },
+  {
+    "id": "65534:14",
+    "name": "Akko Top40"
+  },
+  {
+    "id": "65534:16",
+    "name": "Akko ACR87"
+  },
+  {
+    "id": "65534:17",
+    "name": "MonsGeek M6"
+  },
+  {
+    "id": "65534:18",
+    "name": "CHOSFOX CF81"
+  },
+  {
+    "id": "65534:16725",
+    "name": "Vermillion's Ergo - Armored Edition"
+  }
+]

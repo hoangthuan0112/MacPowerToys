@@ -23,8 +23,7 @@ final class KeyboardRemapManager {
     /// JSON last pushed per device key during this run (nil entry = nothing pushed).
     private var pushed: [String: String] = [:]
     private var lastKeyboards: [ConnectedKeyboardDevice] = []
-    private var lastProfiles: [KeyboardProfile] = []
-    private var lastEnabled = false
+    private var lastPlan = KeyboardRemapPlan()
     private var wakeObserver: NSObjectProtocol?
 
     init(settings: SharedSettingsStore = .shared) {
@@ -40,25 +39,23 @@ final class KeyboardRemapManager {
         }
     }
 
-    /// Reconciles the system state with the desired profiles for the currently connected keyboards.
-    func apply(enabled: Bool, profiles: [KeyboardProfile], keyboards: [ConnectedKeyboardDevice]) {
+    /// Reconciles the system state with the plan for the currently connected keyboards.
+    func apply(plan: KeyboardRemapPlan, keyboards: [ConnectedKeyboardDevice]) {
         // Keyboards that (re)appeared have a fresh HID service with no mapping.
         let previousKeys = Set(lastKeyboards.map(\.deviceKey))
         for keyboard in keyboards where !previousKeys.contains(keyboard.deviceKey) {
             pushed.removeValue(forKey: keyboard.deviceKey)
         }
 
-        lastEnabled = enabled
-        lastProfiles = profiles
+        lastPlan = plan
         lastKeyboards = keyboards
 
         var applied = settings.appliedKeyboardRemapDeviceKeys
-        let profilesByKey = Dictionary(profiles.map { ($0.deviceKey, $0) }, uniquingKeysWith: { _, last in last })
 
         for keyboard in keyboards {
             let key = keyboard.deviceKey
-            let rules = profilesByKey[key].flatMap { $0.isEnabled ? $0.effectiveRules : nil } ?? []
-            let desired: String? = (enabled && !rules.isEmpty) ? KeyboardRemapEncoder.userKeyMappingJSON(rules) : nil
+            let pairs = plan.hidPairs[key] ?? []
+            let desired: String? = pairs.isEmpty ? nil : KeyboardRemapEncoder.userKeyMappingJSON(pairs: pairs)
 
             if let desired {
                 guard pushed[key] != desired else { continue }
@@ -79,7 +76,7 @@ final class KeyboardRemapManager {
     /// Pushes every mapping again (after wake, or from the "Áp dụng lại" button).
     func reapplyAll() {
         pushed.removeAll()
-        apply(enabled: lastEnabled, profiles: lastProfiles, keyboards: lastKeyboards)
+        apply(plan: lastPlan, keyboards: lastKeyboards)
     }
 
     /// Removes the mapping from one connected keyboard right away.

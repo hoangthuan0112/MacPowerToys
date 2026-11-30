@@ -96,6 +96,11 @@
 "settings.extKeyboard.addPreset" = "Thêm preset";
 "settings.extKeyboard.moreOptions" = "Thêm tùy chọn";
 "settings.extKeyboard.addRule" = "Thêm quy tắc…";
+"settings.extKeyboard.rename" = "Đổi tên bàn phím…";
+"settings.extKeyboard.renameDialog.title" = "Đổi tên bàn phím";
+"settings.extKeyboard.renameDialog.message" = "Nhập tên hiển thị cho “%@”.";
+"settings.extKeyboard.renameDialog.placeholder" = "VD: Akko SPR 75";
+"settings.extKeyboard.renameDialog.reset" = "Dùng tên mặc định";
 "settings.extKeyboard.resetDialog.title" = "Khôi phục keymap mặc định cho “%@”?";
 "settings.extKeyboard.resetDialog.message" = "Tất cả quy tắc của bàn phím này sẽ bị xóa.";
 
@@ -129,6 +134,7 @@
 "settings.common.importJSON" = "Import JSON…";
 "settings.common.exportJSON" = "Export JSON…";
 "settings.common.cancel" = "Hủy";
+"settings.common.save" = "Lưu";
 "settings.common.add" = "Thêm";
 "settings.common.replace" = "Thay thế";
 "settings.list.moreHelp" = "Đồng bộ, Import/Export…";
@@ -144,17 +150,35 @@
 "settings.addMacro.replacement" = "Thay thế bằng";
 "settings.addMacro.replacementPlaceholder" = "Việt Nam";
 "settings.addMacro.duplicate" = "“%@” đã tồn tại, nội dung cũ sẽ bị thay thế.";
+"settings.extKeyboard.editRule" = "Sửa quy tắc";
+"settings.addRemap.editTitle" = "Sửa quy tắc đổi phím";
+"settings.addRemap.save" = "Lưu";
 "settings.addRemap.title" = "Thêm quy tắc đổi phím";
 "settings.addRemap.message" = "Khi nhấn phím gốc trên bàn phím này, macOS sẽ nhận phím đích.";
 "settings.addRemap.fromKey" = "Phím gốc";
 "settings.addRemap.toKey" = "Đổi thành";
 "settings.addRemap.sameKey" = "Phím gốc và phím đích phải khác nhau.";
 "settings.addRemap.duplicate" = "Đã có quy tắc cho phím này, quy tắc cũ sẽ bị thay thế.";
+"settings.addRemap.pressKey" = "Nhấn phím…";
+"settings.addRemap.recording" = "Đang chờ phím… (bấm để hủy)";
+"settings.addRemap.targetKind" = "Đổi thành";
+"settings.addRemap.targetKey" = "Một phím";
+"settings.addRemap.targetShortcut" = "Tổ hợp phím";
+"settings.addRemap.shortcut" = "Tổ hợp";
+"settings.addRemap.recordShortcut" = "Ghi tổ hợp…";
+"settings.addRemap.modifiers" = "Phím bổ trợ";
+"settings.addRemap.shortcutKey" = "Phím";
+"settings.addRemap.shortcutNote" = "Tổ hợp được gửi qua bộ bắt phím của app nên cần quyền Trợ năng, và không chạy trong ô mật khẩu (Secure Input). Phím gốc được đổi tạm thành một phím F13–F20 trên bàn phím này.";
+"settings.addRemap.ambiguousKey" = "macOS báo phím này giống F13–F15/Help. Nếu bàn phím của bạn có phím F13 thật, hãy chọn lại trong danh sách.";
+"settings.addRemap.unknownKey" = "Không nhận diện được phím (mã %d). Hãy chọn trong danh sách.";
+"settings.extKeyboard.warnings.shortcutAccessibility" = "Có quy tắc đổi phím thành tổ hợp nhưng app chưa có quyền Trợ năng nên các quy tắc đó chưa chạy.";
+"settings.extKeyboard.warnings.tooManyShortcuts" = "Chỉ hỗ trợ tối đa 8 tổ hợp khác nhau; %d quy tắc tổ hợp đang bị bỏ qua.";
 
 /* Sync & Import Status */
 "sync.added.excludedApps" = "+%d app loại trừ";
 "sync.added.games" = "+%d game";
 "sync.added.macros" = "+%d gõ tắt";
+"sync.added.keyboards" = "%d tên bàn phím";
 "sync.upToDate" = "Đã cập nhật mới nhất từ GitHub";
 "sync.synced" = "Đã đồng bộ: %@";
 "sync.failed" = "Không thể đồng bộ: %@";
