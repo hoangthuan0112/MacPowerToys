@@ -156,6 +156,7 @@ public final class VietnameseEngine: @unchecked Sendable {
                 clearCurrentWord()
             } else {
                 displayedWord = String(rawChars)
+                restoreVietnameseStateIfPossible()
             }
             return
         }
@@ -172,6 +173,58 @@ public final class VietnameseEngine: @unchecked Sendable {
         }
         rebuildRawCharsFromState()
         displayedWord = renderWord()
+    }
+
+    /// After Backspace in a word that had fallen back to literal text (e.g. "cái" + "s" -> "cais",
+    /// then Backspace -> "cai"), re-derive the Vietnamese state from the text still on screen so the
+    /// next tone/modifier key applies again ("cai" + "s" -> "cái") instead of staying literal.
+    /// Only adopted when replaying the keystrokes reproduces exactly the on-screen text, so the
+    /// engine never goes out of sync with what the user sees.
+    private func restoreVietnameseStateIfPossible() {
+        let onScreen = displayedWord
+        guard let keystrokes = Self.telexKeystrokes(for: onScreen) else { return }
+        let saved = (units, rawChars, isNonVietnamese, currentTone, displayedWord, lastToneTrigger, lastModifierUndoKey)
+        let savedMethod = inputMethod
+
+        // Units are input-method agnostic; replay with Telex keys derived from the on-screen text.
+        inputMethod = .telex
+        clearCurrentWord()
+        for ch in keystrokes {
+            _ = processCharacter(ch)
+        }
+        inputMethod = savedMethod
+
+        if isNonVietnamese || displayedWord != onScreen {
+            (units, rawChars, isNonVietnamese, currentTone, displayedWord, lastToneTrigger, lastModifierUndoKey) = saved
+        }
+    }
+
+    /// Turns on-screen text (e.g. "viêt", "đươc") into Telex keystrokes ("vieet", "dduwowc"),
+    /// with any tone key appended at the end. Returns nil for text it cannot express.
+    private static func telexKeystrokes(for text: String) -> String? {
+        var keys = ""
+        var toneKey: Character?
+        for scalar in text.decomposedStringWithCanonicalMapping.unicodeScalars {
+            switch scalar.value {
+            case 0x0301: toneKey = "s"
+            case 0x0300: toneKey = "f"
+            case 0x0309: toneKey = "r"
+            case 0x0303: toneKey = "x"
+            case 0x0323: toneKey = "j"
+            case 0x0302: // circumflex: â ê ô -> aa ee oo
+                guard let base = keys.last else { return nil }
+                keys.append(base)
+            case 0x0306, 0x031B: // breve (ă) / horn (ơ ư) -> w
+                keys.append("w")
+            case 0x0111: keys += "dd"
+            case 0x0110: keys += "DD"
+            default:
+                guard scalar.isASCII, CharacterSet.alphanumerics.contains(scalar) else { return nil }
+                keys.unicodeScalars.append(scalar)
+            }
+        }
+        if let toneKey { keys.append(toneKey) }
+        return keys
     }
 
     /// Processes a single character typed by the user.
