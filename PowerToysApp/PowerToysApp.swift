@@ -166,7 +166,10 @@ private struct MenuBarPopoverView: View {
 
             // Section 3: Bàn phím ngoài
             VStack(alignment: .leading, spacing: 2) {
-                MenuPopoverDeviceHeader(title: L("menubar.externalKeyboard"), deviceNames: appState.connectedExternalKeyboards.map(\.name))
+                MenuPopoverDeviceHeader(
+                    title: L("menubar.externalKeyboard"),
+                    deviceNames: appState.connectedExternalKeyboards.map { appState.displayName(for: $0) }
+                )
 
                 if appState.connectedExternalKeyboards.isEmpty {
                     MenuPopoverPlaceholderRow(systemImage: "keyboard", text: L("menubar.noExternalKeyboard"))
@@ -181,10 +184,11 @@ private struct MenuBarPopoverView: View {
                     if appState.keyboardRemapEnabled {
                         ForEach(appState.connectedExternalKeyboards) { keyboard in
                             let ruleCount = appState.profile(for: keyboard)?.effectiveRules.count ?? 0
+                            let keyboardName = appState.displayName(for: keyboard)
                             MenuPopoverToggleRow(
                                 title: ruleCount > 0
-                                    ? L("menubar.keyboardRulesCount", keyboard.name, ruleCount)
-                                    : L("menubar.keyboardNoRules", keyboard.name),
+                                    ? L("menubar.keyboardRulesCount", keyboardName, ruleCount)
+                                    : L("menubar.keyboardNoRules", keyboardName),
                                 systemImage: "keyboard.fill",
                                 tint: .teal,
                                 isOn: Binding(

@@ -142,10 +142,19 @@ final class AppState: ObservableObject {
             applyKeyboardRemap()
         }
     }
+    @Published var knownKeyboardNames: [String: String] {
+        didSet {
+            guard !isReloading else { return }
+            settings.knownKeyboardNames = knownKeyboardNames
+        }
+    }
     @Published var connectedExternalKeyboards: [ConnectedKeyboardDevice] = []
     @Published var keyboardRemapStatus: String?
     @Published var hasGlobalUserKeyMapping = false
     @Published var isKarabinerRunning = false
+    /// Shortcut rules that could not get a slot key (too many distinct shortcuts).
+    @Published var droppedShortcutRules = 0
+    private var keyCaptureDeviceKey: String?
 
     @Published var hasAccessibilityPermission: Bool = false
     @Published var connectedExternalMice: [ConnectedMouseDevice] = []
@@ -181,6 +190,7 @@ final class AppState: ObservableObject {
         self.autoSyncCommunityEnabled = settings.autoSyncCommunityEnabled
         self.keyboardRemapEnabled = settings.keyboardRemapEnabled
         self.keyboardProfiles = settings.keyboardProfiles
+        self.knownKeyboardNames = settings.knownKeyboardNames
         refreshAccessibilityAndHook()
         setUpKeyboardRemap()
         startHIDMonitoring()
@@ -247,6 +257,7 @@ final class AppState: ObservableObject {
         autoSyncCommunityEnabled = settings.autoSyncCommunityEnabled
         keyboardRemapEnabled = settings.keyboardRemapEnabled
         keyboardProfiles = settings.keyboardProfiles
+        knownKeyboardNames = settings.knownKeyboardNames
         hookManager.syncFromSettings()
         applyKeyboardRemap()
     }
@@ -279,11 +290,41 @@ final class AppState: ObservableObject {
     }
 
     private func applyKeyboardRemap() {
-        keyboardRemapper.apply(
-            enabled: keyboardRemapEnabled,
-            profiles: keyboardProfiles,
-            keyboards: connectedExternalKeyboards
-        )
+        // While a key is being captured for a keyboard, its mapping is lifted so the physical key
+        // (not its remapped result) is what reaches the app.
+        let profiles = keyboardProfiles.map { profile in
+            var profile = profile
+            if profile.deviceKey == keyCaptureDeviceKey { profile.isEnabled = false }
+            return profile
+        }
+        let plan = KeyboardRemapPlanner.plan(enabled: keyboardRemapEnabled, profiles: profiles)
+        keyboardRemapper.apply(plan: plan, keyboards: connectedExternalKeyboards)
+        hookManager.shortcutSlots = plan.shortcutSlots
+        droppedShortcutRules = plan.droppedShortcutRules
+    }
+
+    /// Lifts the mapping of `keyboard` while the user presses a key to capture it.
+    func beginKeyCapture(for keyboard: ConnectedKeyboardDevice) {
+        keyCaptureDeviceKey = keyboard.deviceKey
+        applyKeyboardRemap()
+    }
+
+    /// Records the next shortcut through the event tap. Returns false when the tap isn't running
+    /// (no Accessibility permission); the caller then falls back to an in-app monitor.
+    func beginShortcutCapture(_ handler: @escaping (UInt16, UInt64) -> Void) -> Bool {
+        guard hookManager.isRunning else { return false }
+        hookManager.shortcutCaptureHandler = handler
+        return true
+    }
+
+    func endShortcutCapture() {
+        hookManager.shortcutCaptureHandler = nil
+    }
+
+    func endKeyCapture() {
+        guard keyCaptureDeviceKey != nil else { return }
+        keyCaptureDeviceKey = nil
+        applyKeyboardRemap()
     }
 
     func reapplyKeyboardRemap() {
@@ -292,6 +333,24 @@ final class AppState: ObservableObject {
 
     func profile(for keyboard: ConnectedKeyboardDevice) -> KeyboardProfile? {
         keyboardProfiles.first { $0.deviceKey == keyboard.deviceKey }
+    }
+
+    func displayName(for keyboard: ConnectedKeyboardDevice) -> String {
+        KeyboardProfile.resolvedDisplayName(
+            rawName: keyboard.name,
+            vendorID: keyboard.vendorID,
+            productID: keyboard.productID,
+            customName: profile(for: keyboard)?.customName,
+            syncedCatalog: knownKeyboardNames
+        )
+    }
+
+    func renameKeyboard(_ keyboard: ConnectedKeyboardDevice, customName: String?) {
+        let trimmed = customName?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let resolved = (trimmed?.isEmpty == false) ? trimmed : nil
+        updateProfile(for: keyboard) { profile in
+            profile.customName = resolved
+        }
     }
 
     func updateProfile(for keyboard: ConnectedKeyboardDevice, _ mutate: (inout KeyboardProfile) -> Void) {
@@ -417,12 +476,26 @@ final class AppState: ObservableObject {
                 macroAdded = macroMerge.addedCount
             }
 
+            var keyboardsUpdated = 0
+            if let keyboardData = try? await fetchData(from: CommunitySync.knownKeyboardsURL),
+               let remoteKeyboards = try? CommunitySync.decodeKnownKeyboards(from: keyboardData) {
+                let keyboardMerge = CommunitySync.mergeKnownKeyboards(
+                    existing: knownKeyboardNames,
+                    incoming: remoteKeyboards
+                )
+                if keyboardMerge.updatedCount > 0 {
+                    knownKeyboardNames = keyboardMerge.merged
+                }
+                keyboardsUpdated = keyboardMerge.updatedCount
+            }
+
             settings.lastCommunitySyncDate = Date()
 
             var parts: [String] = []
             if excludedMerge.addedCount > 0 { parts.append(L("sync.added.excludedApps", excludedMerge.addedCount)) }
             if gameMerge.addedCount > 0 { parts.append(L("sync.added.games", gameMerge.addedCount)) }
             if macroAdded > 0 { parts.append(L("sync.added.macros", macroAdded)) }
+            if keyboardsUpdated > 0 { parts.append(L("sync.added.keyboards", keyboardsUpdated)) }
 
             communitySyncStatus = parts.isEmpty
                 ? L("sync.upToDate")

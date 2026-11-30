@@ -22,7 +22,7 @@ public struct HIDKey: Codable, Hashable, Identifiable, Sendable {
     public var id: UInt64 { encoded }
 
     public var displayName: String {
-        HIDKey.catalog.first { $0.key == self }?.name
+        MacKeyTable.name(for: self)
             ?? String(format: "Usage 0x%02X:0x%02X", usagePage, usage)
     }
 
@@ -60,38 +60,47 @@ public struct HIDKey: Codable, Hashable, Identifiable, Sendable {
     public static let rightCommand = keyboard(0xE7)
     public static let fn = HIDKey(usagePage: 0xFF, usage: 0x03) // Apple vendor page: Fn / Globe
 
-    public static let catalog: [(key: HIDKey, name: String)] = [
-        (leftCommand, "Left Command (⌘) / Win"),
-        (rightCommand, "Right Command (⌘) / Win"),
-        (leftOption, "Left Option (⌥) / Alt"),
-        (rightOption, "Right Option (⌥) / AltGr"),
-        (leftControl, "Left Control (⌃)"),
-        (rightControl, "Right Control (⌃)"),
-        (leftShift, "Left Shift (⇧)"),
-        (rightShift, "Right Shift (⇧)"),
-        (fn, "Fn / Globe 🌐"),
-        (capsLock, "Caps Lock"),
-        (escape, "Escape"),
-        (tab, "Tab"),
-        (backspace, "Backspace (Delete)"),
-        (returnKey, "Return"),
-        (deleteForward, "Forward Delete"),
-        (insert, "Insert"),
-        (home, "Home"),
-        (end, "End"),
-        (pageUp, "Page Up"),
-        (pageDown, "Page Down"),
-        (printScreen, "Print Screen"),
-        (scrollLock, "Scroll Lock"),
-        (pause, "Pause / Break"),
-        (application, "Menu (Application)"),
-        (f13, "F13"),
-        (f14, "F14"),
-        (f15, "F15"),
-        (f16, "F16"),
-        (f17, "F17"),
-        (f18, "F18"),
-        (f19, "F19")
+    /// Keys offered in pickers: the usual remap targets first, then every other known key.
+    public static let catalog: [(key: HIDKey, name: String)] = {
+        let common = commonKeys
+        let commonSet = Set(common)
+        let rest = MacKeyTable.entries.map(\.key).filter { !commonSet.contains($0) }
+        var seen = Set<HIDKey>()
+        return (common + rest).filter { seen.insert($0).inserted }.map { ($0, $0.displayName) }
+    }()
+
+    private static let commonKeys: [HIDKey] = [
+        leftCommand,
+        rightCommand,
+        leftOption,
+        rightOption,
+        leftControl,
+        rightControl,
+        leftShift,
+        rightShift,
+        fn,
+        capsLock,
+        escape,
+        tab,
+        backspace,
+        returnKey,
+        deleteForward,
+        insert,
+        home,
+        end,
+        pageUp,
+        pageDown,
+        printScreen,
+        scrollLock,
+        pause,
+        application,
+        f13,
+        f14,
+        f15,
+        f16,
+        f17,
+        f18,
+        f19
     ]
 }
 
@@ -99,26 +108,49 @@ public struct KeyRemapRule: Codable, Hashable, Identifiable, Sendable {
     public var id: UUID
     public var from: HIDKey
     public var to: HIDKey
+    /// When set the key sends this combination (through the event tap) and `to` is ignored.
+    public var shortcut: KeyShortcut?
 
     public init(id: UUID = UUID(), from: HIDKey, to: HIDKey) {
         self.id = id
         self.from = from
         self.to = to
     }
+
+    public init(id: UUID = UUID(), from: HIDKey, shortcut: KeyShortcut) {
+        self.id = id
+        self.from = from
+        self.to = from
+        self.shortcut = shortcut
+    }
+
+    public var targetDisplayName: String {
+        shortcut?.displayName ?? to.displayName
+    }
+
+    var isIdentity: Bool { shortcut == nil && from == to }
 }
 
 /// Per-keyboard remap profile, keyed by `vendorID:productID`.
 public struct KeyboardProfile: Codable, Hashable, Identifiable, Sendable {
     public var deviceKey: String
     public var deviceName: String
+    public var customName: String?
     public var isEnabled: Bool
     public var rules: [KeyRemapRule]
 
     public var id: String { deviceKey }
 
-    public init(deviceKey: String, deviceName: String, isEnabled: Bool = true, rules: [KeyRemapRule] = []) {
+    public init(
+        deviceKey: String,
+        deviceName: String,
+        customName: String? = nil,
+        isEnabled: Bool = true,
+        rules: [KeyRemapRule] = []
+    ) {
         self.deviceKey = deviceKey
         self.deviceName = deviceName
+        self.customName = customName
         self.isEnabled = isEnabled
         self.rules = rules
     }
@@ -127,17 +159,78 @@ public struct KeyboardProfile: Codable, Hashable, Identifiable, Sendable {
         "\(vendorID):\(productID)"
     }
 
+    /// Resolves the user-facing name for a keyboard:
+    /// 1. User-defined custom alias (`customName`), if non-empty
+    /// 2. Updatable community catalog (`syncedCatalog`), if available
+    /// 3. Built-in `VendorID:ProductID` catalog name, if available
+    /// 4. Raw HID product name reported by macOS
+    public static func resolvedDisplayName(
+        rawName: String,
+        vendorID: Int,
+        productID: Int,
+        customName: String?,
+        syncedCatalog: [String: String] = [:]
+    ) -> String {
+        if let custom = customName?.trimmingCharacters(in: .whitespacesAndNewlines), !custom.isEmpty {
+            return custom
+        }
+        if let catalogName = KnownKeyboardCatalog.name(
+            vendorID: vendorID,
+            productID: productID,
+            syncedCatalog: syncedCatalog
+        ) {
+            return catalogName
+        }
+        return rawName
+    }
+
     /// Rules that will actually be sent: identity rules dropped, last rule wins per source key.
     public var effectiveRules: [KeyRemapRule] {
         var seen = Set<HIDKey>()
         var result: [KeyRemapRule] = []
-        for rule in rules.reversed() where rule.from != rule.to {
+        for rule in rules.reversed() where !rule.isIdentity {
             if seen.insert(rule.from).inserted {
                 result.append(rule)
             }
         }
         return result.reversed()
     }
+}
+
+/// Built-in lookup table for common external keyboards whose USB/HID descriptor
+/// reports a generic name (e.g. "Akko keyboard" for multiple Rongyuan-based models).
+public enum KnownKeyboardCatalog {
+    public static func name(
+        vendorID: Int,
+        productID: Int,
+        syncedCatalog: [String: String] = [:]
+    ) -> String? {
+        let key = "\(vendorID):\(productID)"
+        if let synced = syncedCatalog[key]?.trimmingCharacters(in: .whitespacesAndNewlines), !synced.isEmpty {
+            return synced
+        }
+        return defaultNamesByKey[key]
+    }
+
+    public static let defaultNamesByKey: [String: String] = {
+        var map = fallbackNamesByKey
+        if let url = Bundle.module.url(forResource: "known-keyboards", withExtension: "json"),
+           let data = try? Data(contentsOf: url),
+           let items = try? JSONDecoder().decode([ExcludedApp].self, from: data) {
+            for item in items {
+                let key = item.id.trimmingCharacters(in: .whitespacesAndNewlines)
+                let name = item.name.trimmingCharacters(in: .whitespacesAndNewlines)
+                if !key.isEmpty, !name.isEmpty {
+                    map[key] = name
+                }
+            }
+        }
+        return map
+    }()
+
+    private static let fallbackNamesByKey: [String: String] = [
+        "12625:16387": "Akko SPR 75"
+    ]
 }
 
 public struct KeyboardRemapPreset: Identifiable, Sendable {
@@ -189,7 +282,11 @@ public enum KeyboardRemapEncoder {
     }
 
     public static func userKeyMappingJSON(_ rules: [KeyRemapRule]) -> String {
-        let items = rules.map {
+        userKeyMappingJSON(pairs: rules.map { KeyboardRemapPlan.Pair(from: $0.from, to: $0.to) })
+    }
+
+    public static func userKeyMappingJSON(pairs: [KeyboardRemapPlan.Pair]) -> String {
+        let items = pairs.map {
             "{\"HIDKeyboardModifierMappingSrc\":\($0.from.encoded),\"HIDKeyboardModifierMappingDst\":\($0.to.encoded)}"
         }
         return "{\"UserKeyMapping\":[\(items.joined(separator: ","))]}"

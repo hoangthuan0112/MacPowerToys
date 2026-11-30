@@ -15,6 +15,10 @@ public enum CommunitySync {
         URL(string: "\(baseURL)/macros-presets.json")!
     }
 
+    public static var knownKeyboardsURL: URL {
+        URL(string: "\(baseURL)/known-keyboards.json")!
+    }
+
     /// Merges incoming apps into `existing` without duplicating existing IDs
     /// and without re-adding IDs the user explicitly dismissed.
     public static func mergeApps(
@@ -65,6 +69,31 @@ public enum CommunitySync {
 
     public static func decodeMacros(from data: Data) throws -> [MacroEntry] {
         try JSONDecoder().decode([MacroEntry].self, from: data)
+    }
+
+    public static func decodeKnownKeyboards(from data: Data) throws -> [ExcludedApp] {
+        try JSONDecoder().decode([ExcludedApp].self, from: data)
+    }
+
+    /// Merges incoming `VID:PID` → keyboard name entries into the synced catalog.
+    /// Existing keys are updated when the remote name changes so catalog corrections propagate.
+    public static func mergeKnownKeyboards(
+        existing: [String: String],
+        incoming: [ExcludedApp]
+    ) -> (merged: [String: String], updatedCount: Int) {
+        var result = existing
+        var updated = 0
+
+        for item in incoming {
+            let key = item.id.trimmingCharacters(in: .whitespacesAndNewlines)
+            let name = item.name.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !key.isEmpty, !name.isEmpty else { continue }
+            if result[key] != name {
+                result[key] = name
+                updated += 1
+            }
+        }
+        return (result, updated)
     }
 
     public static func encodePrettyJSON<T: Encodable>(_ value: T) throws -> Data {

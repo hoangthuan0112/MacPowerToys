@@ -297,8 +297,7 @@ private struct MouseSettingsTab: View {
                 } else {
                     ForEach(appState.connectedExternalMice) { mouse in
                         HStack {
-                            Image(systemName: "computermouse.fill")
-                                .foregroundStyle(.orange)
+                            DeviceIconTile(systemImage: "computermouse.fill", tint: SettingsSection.mouse.badgeColor)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(mouse.name)
                                     .font(.body)
@@ -340,6 +339,11 @@ private struct MouseSettingsTab: View {
 private struct ExternalKeyboardTab: View {
     @ObservedObject var appState: AppState
 
+    private var needsAccessibilityForShortcuts: Bool {
+        !appState.hasAccessibilityPermission
+            && appState.keyboardProfiles.contains { $0.isEnabled && $0.rules.contains { $0.shortcut != nil } }
+    }
+
     var body: some View {
         Form {
             Section {
@@ -349,8 +353,15 @@ private struct ExternalKeyboardTab: View {
                     .foregroundStyle(.secondary)
             }
 
-            if appState.isKarabinerRunning || appState.hasGlobalUserKeyMapping || appState.keyboardRemapStatus != nil {
+            if appState.isKarabinerRunning || appState.hasGlobalUserKeyMapping || appState.keyboardRemapStatus != nil
+                || needsAccessibilityForShortcuts || appState.droppedShortcutRules > 0 {
                 Section(L("settings.extKeyboard.warnings.section")) {
+                    if needsAccessibilityForShortcuts {
+                        WarningRow(text: L("settings.extKeyboard.warnings.shortcutAccessibility"))
+                    }
+                    if appState.droppedShortcutRules > 0 {
+                        WarningRow(text: L("settings.extKeyboard.warnings.tooManyShortcuts", appState.droppedShortcutRules))
+                    }
                     if appState.isKarabinerRunning {
                         WarningRow(text: L("settings.extKeyboard.warnings.karabiner"))
                     }
@@ -407,22 +418,62 @@ private struct WarningRow: View {
     }
 }
 
+/// Leading icon for a device row: white glyph on a tinted rounded tile, matching the sidebar
+/// badges and System Settings' list icons.
+private struct DeviceIconTile: View {
+    let systemImage: String
+    let tint: Color
+
+    var body: some View {
+        Image(systemName: systemImage)
+            .font(.system(size: 14, weight: .medium))
+            .foregroundStyle(.white)
+            .frame(width: 28, height: 28)
+            .background(tint.gradient, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+            .accessibilityHidden(true)
+    }
+}
+
+private struct RuleSheetRequest: Identifiable {
+    let id = UUID()
+    /// nil = add a new rule.
+    let rule: KeyRemapRule?
+}
+
 private struct KeyboardProfileEditor: View {
     @ObservedObject var appState: AppState
     let keyboard: ConnectedKeyboardDevice
-    @State private var isAddingRule = false
+    @State private var ruleSheet: RuleSheetRequest?
     @State private var isConfirmingReset = false
+    @State private var isRenaming = false
+    @State private var renameDraft = ""
 
     private var profile: KeyboardProfile? { appState.profile(for: keyboard) }
+    private var displayName: String { appState.displayName(for: keyboard) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Image(systemName: "keyboard.fill")
-                    .foregroundStyle(.teal)
+                DeviceIconTile(systemImage: "keyboard.fill", tint: SettingsSection.externalKeyboard.badgeColor)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(keyboard.name)
-                    Text([keyboard.manufacturer, String(format: "%04X:%04X", keyboard.vendorID, keyboard.productID)]
+                    HStack(spacing: 4) {
+                        Text(displayName)
+                        Button {
+                            renameDraft = profile?.customName ?? displayName
+                            isRenaming = true
+                        } label: {
+                            Image(systemName: "pencil")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        .buttonStyle(.borderless)
+                        .help(L("settings.extKeyboard.rename"))
+                    }
+                    Text([
+                        displayName != keyboard.name ? keyboard.name : nil,
+                        keyboard.manufacturer,
+                        String(format: "%04X:%04X", keyboard.vendorID, keyboard.productID)
+                    ]
                         .compactMap { $0 }
                         .joined(separator: " · "))
                         .font(.caption)
@@ -443,24 +494,43 @@ private struct KeyboardProfileEditor: View {
             }
 
             if let rules = profile?.rules, !rules.isEmpty {
-                ForEach(rules) { rule in
-                    HStack {
-                        Text(rule.from.displayName)
-                        Image(systemName: "arrow.right")
-                            .foregroundStyle(.secondary)
-                        Text(rule.to.displayName)
-                        Spacer()
-                        Button {
-                            appState.updateProfile(for: keyboard) { profile in
-                                profile.rules.removeAll { $0.id == rule.id }
-                            }
-                        } label: {
-                            Image(systemName: "trash")
+                VStack(spacing: 0) {
+                    ForEach(Array(rules.enumerated()), id: \.element.id) { index, rule in
+                        if index > 0 {
+                            Divider()
                         }
-                        .buttonStyle(.borderless)
-                        .help(L("settings.extKeyboard.deleteRule"))
+                        HStack {
+                            Text(rule.from.displayName)
+                            Image(systemName: "arrow.right")
+                                .foregroundStyle(.secondary)
+                            if let shortcut = rule.shortcut {
+                                ShortcutKeycaps(shortcut: shortcut)
+                            } else {
+                                Text(rule.targetDisplayName)
+                            }
+                            Spacer()
+                            Button {
+                                ruleSheet = RuleSheetRequest(rule: rule)
+                            } label: {
+                                Image(systemName: "pencil")
+                            }
+                            .buttonStyle(.borderless)
+                            .help(L("settings.extKeyboard.editRule"))
+                            Button {
+                                appState.updateProfile(for: keyboard) { profile in
+                                    profile.rules.removeAll { $0.id == rule.id }
+                                }
+                            } label: {
+                                Image(systemName: "trash")
+                            }
+                            .buttonStyle(.borderless)
+                            .help(L("settings.extKeyboard.deleteRule"))
+                        }
+                        .font(.callout)
+                        .padding(.vertical, 8)
+                        .contentShape(Rectangle())
+                        .onTapGesture(count: 2) { ruleSheet = RuleSheetRequest(rule: rule) }
                     }
-                    .font(.callout)
                 }
             } else {
                 Text(L("settings.extKeyboard.noRules"))
@@ -477,6 +547,10 @@ private struct KeyboardProfileEditor: View {
                         }
                     }
                     Divider()
+                    Button(L("settings.extKeyboard.rename")) {
+                        renameDraft = profile?.customName ?? displayName
+                        isRenaming = true
+                    }
                     Button(L("settings.common.restoreDefaults"), role: .destructive) {
                         isConfirmingReset = true
                     }
@@ -487,20 +561,47 @@ private struct KeyboardProfileEditor: View {
                 .moreMenuStyle()
                 .help(L("settings.extKeyboard.moreOptions"))
 
-                Button(L("settings.extKeyboard.addRule")) { isAddingRule = true }
+                Button(L("settings.extKeyboard.addRule")) { ruleSheet = RuleSheetRequest(rule: nil) }
             }
         }
         .padding(.vertical, 4)
-        .sheet(isPresented: $isAddingRule) {
-            AddRemapRuleSheet(existingRules: profile?.rules ?? []) { rule in
+        .sheet(item: $ruleSheet) { request in
+            AddRemapRuleSheet(
+                existingRules: profile?.rules ?? [],
+                editing: request.rule,
+                onBeginCapture: { appState.beginKeyCapture(for: keyboard) },
+                onEndCapture: { appState.endKeyCapture() },
+                onBeginShortcutCapture: { appState.beginShortcutCapture($0) },
+                onEndShortcutCapture: { appState.endShortcutCapture() }
+            ) { rule in
                 appState.updateProfile(for: keyboard) { profile in
-                    profile.rules.removeAll { $0.from == rule.from }
-                    profile.rules.append(rule)
+                    if let index = profile.rules.firstIndex(where: { $0.id == rule.id }) {
+                        // Edit in place, keeping the row's position.
+                        profile.rules[index] = rule
+                        profile.rules.removeAll { $0.from == rule.from && $0.id != rule.id }
+                    } else {
+                        profile.rules.removeAll { $0.from == rule.from }
+                        profile.rules.append(rule)
+                    }
                 }
             }
         }
+        .alert(L("settings.extKeyboard.renameDialog.title"), isPresented: $isRenaming) {
+            TextField(L("settings.extKeyboard.renameDialog.placeholder"), text: $renameDraft)
+            Button(L("settings.common.save")) {
+                appState.renameKeyboard(keyboard, customName: renameDraft)
+            }
+            if profile?.customName != nil {
+                Button(L("settings.extKeyboard.renameDialog.reset"), role: .destructive) {
+                    appState.renameKeyboard(keyboard, customName: nil)
+                }
+            }
+            Button(L("settings.common.cancel"), role: .cancel) {}
+        } message: {
+            Text(L("settings.extKeyboard.renameDialog.message", keyboard.name))
+        }
         .confirmationDialog(
-            L("settings.extKeyboard.resetDialog.title", keyboard.name),
+            L("settings.extKeyboard.resetDialog.title", displayName),
             isPresented: $isConfirmingReset
         ) {
             Button(L("settings.common.restore"), role: .destructive) { appState.resetKeyboard(keyboard) }
@@ -528,7 +629,103 @@ private struct KeyPicker: View {
             ForEach(HIDKey.catalog, id: \.key) { item in
                 Text(item.name).tag(item.key)
             }
+            if !HIDKey.catalog.contains(where: { $0.key == selection }) {
+                Text(selection.displayName).tag(selection)
+            }
         }
+    }
+}
+
+/// Listens for the next key press in the app's windows and swallows it.
+/// Modifier keys (incl. Caps Lock and Fn) arrive as `flagsChanged`.
+@MainActor
+private final class KeyPressRecorder: ObservableObject {
+    enum Mode { case singleKey, shortcut }
+
+    @Published private(set) var isRecording = false
+    private var monitor: Any?
+    private var onFinish: (() -> Void)?
+
+    func start(mode: Mode, onStart: () -> Void = {}, onFinish: @escaping () -> Void = {},
+               onKey: @escaping (UInt16, NSEvent.ModifierFlags) -> Void) {
+        stop()
+        onStart()
+        isRecording = true
+        self.onFinish = onFinish
+        monitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .flagsChanged]) { [weak self] event in
+            guard let self, self.isRecording else { return event }
+            let code = event.keyCode
+            switch (mode, event.type) {
+            case (_, .keyDown) where !event.isARepeat:
+                onKey(code, event.modifierFlags)
+                self.stop()
+            case (.singleKey, .flagsChanged) where Self.isPress(event):
+                onKey(code, [])
+                self.stop()
+            default:
+                break
+            }
+            return nil
+        }
+    }
+
+    func stop() {
+        if let monitor { NSEvent.removeMonitor(monitor) }
+        monitor = nil
+        if isRecording {
+            isRecording = false
+            onFinish?()
+        }
+        onFinish = nil
+    }
+
+    /// A `flagsChanged` for a modifier going down (Caps Lock toggles, so any change counts).
+    private static func isPress(_ event: NSEvent) -> Bool {
+        let flags = event.modifierFlags
+        switch event.keyCode {
+        case 0x39: return true
+        case 0x38, 0x3C: return flags.contains(.shift)
+        case 0x3B, 0x3E: return flags.contains(.control)
+        case 0x3A, 0x3D: return flags.contains(.option)
+        case 0x37, 0x36: return flags.contains(.command)
+        case 0x3F: return flags.contains(.function)
+        default: return false
+        }
+    }
+}
+
+/// A shortcut drawn as separate keycaps: [⌘] [Space].
+private struct ShortcutKeycaps: View {
+    let shortcut: KeyShortcut
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(Array(shortcut.displayParts.enumerated()), id: \.offset) { _, part in
+                Text(part)
+                    .font(.callout.weight(.medium))
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .frame(minWidth: 22)
+                    .background(.quaternary, in: RoundedRectangle(cornerRadius: 5))
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(shortcut.displayName)
+    }
+}
+
+private struct RecordKeyButton: View {
+    let isRecording: Bool
+    let idleTitle: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Label(isRecording ? L("settings.addRemap.recording") : idleTitle,
+                  systemImage: isRecording ? "record.circle" : "keyboard")
+        }
+        .tint(isRecording ? .red : nil)
+        .foregroundStyle(isRecording ? .red : .primary)
     }
 }
 
@@ -958,27 +1155,147 @@ private struct AddMacroSheet: View {
 }
 
 private struct AddRemapRuleSheet: View {
+    enum Target: Hashable { case key, shortcut }
+
     let existingRules: [KeyRemapRule]
+    var editing: KeyRemapRule?
+    var onBeginCapture: () -> Void = {}
+    var onEndCapture: () -> Void = {}
+    var onBeginShortcutCapture: (@escaping (UInt16, UInt64) -> Void) -> Bool = { _ in false }
+    var onEndShortcutCapture: () -> Void = {}
     let onAdd: (KeyRemapRule) -> Void
 
     @State private var from: HIDKey = .capsLock
     @State private var to: HIDKey = .escape
+    @State private var target: Target = .key
+    @State private var shortcutKey: HIDKey = .keyboard(0x2C) // Space
+    @State private var shortcutModifiers: UInt64 = KeyShortcut.commandFlag
+    @State private var captureNote: String?
+    @StateObject private var fromRecorder = KeyPressRecorder()
+    @StateObject private var shortcutRecorder = KeyPressRecorder()
 
-    private var replacesExisting: Bool { existingRules.contains { $0.from == from } }
+    init(
+        existingRules: [KeyRemapRule],
+        editing: KeyRemapRule? = nil,
+        onBeginCapture: @escaping () -> Void = {},
+        onEndCapture: @escaping () -> Void = {},
+        onBeginShortcutCapture: @escaping (@escaping (UInt16, UInt64) -> Void) -> Bool = { _ in false },
+        onEndShortcutCapture: @escaping () -> Void = {},
+        onAdd: @escaping (KeyRemapRule) -> Void
+    ) {
+        self.existingRules = existingRules
+        self.editing = editing
+        self.onBeginCapture = onBeginCapture
+        self.onEndCapture = onEndCapture
+        self.onBeginShortcutCapture = onBeginShortcutCapture
+        self.onEndShortcutCapture = onEndShortcutCapture
+        self.onAdd = onAdd
+        if let rule = editing {
+            _from = State(initialValue: rule.from)
+            if let shortcut = rule.shortcut {
+                _target = State(initialValue: .shortcut)
+                _shortcutKey = State(initialValue: MacKeyTable.appleKey(forKeyCode: shortcut.keyCode) ?? .keyboard(0x2C))
+                _shortcutModifiers = State(initialValue: shortcut.modifiers)
+            } else {
+                _to = State(initialValue: rule.to)
+            }
+        }
+    }
+
+    private var replacesExisting: Bool {
+        existingRules.contains { $0.from == from && $0.id != editing?.id }
+    }
+    private var isSameKey: Bool { target == .key && from == to }
+    private var canConfirm: Bool {
+        switch target {
+        case .key: return from != to
+        case .shortcut: return shortcut != nil
+        }
+    }
+
+    private var shortcut: KeyShortcut? {
+        guard let code = MacKeyTable.keyCode(for: shortcutKey), !MacKeyTable.isModifier(keyCode: code) else { return nil }
+        return KeyShortcut(keyCode: code, modifiers: shortcutModifiers)
+    }
+
+    private func modifierBinding(_ flag: UInt64) -> Binding<Bool> {
+        Binding(
+            get: { shortcutModifiers & flag != 0 },
+            set: { on in shortcutModifiers = on ? (shortcutModifiers | flag) : (shortcutModifiers & ~flag) }
+        )
+    }
 
     var body: some View {
         SettingsSheet(
-            title: L("settings.addRemap.title"),
+            title: editing == nil ? L("settings.addRemap.title") : L("settings.addRemap.editTitle"),
             message: L("settings.addRemap.message"),
             systemImage: "keyboard.fill",
             tint: .teal,
-            confirmTitle: replacesExisting ? L("settings.common.replace") : L("settings.common.add"),
-            canConfirm: from != to,
-            onConfirm: { onAdd(KeyRemapRule(from: from, to: to)) }
+            confirmTitle: replacesExisting ? L("settings.common.replace")
+                : (editing == nil ? L("settings.common.add") : L("settings.addRemap.save")),
+            canConfirm: canConfirm && !fromRecorder.isRecording && !shortcutRecorder.isRecording,
+            onConfirm: {
+                let id = editing?.id ?? UUID()
+                if target == .shortcut, let shortcut {
+                    onAdd(KeyRemapRule(id: id, from: from, shortcut: shortcut))
+                } else {
+                    onAdd(KeyRemapRule(id: id, from: from, to: to))
+                }
+            }
         ) {
-            KeyPicker(title: L("settings.addRemap.fromKey"), selection: $from)
-            KeyPicker(title: L("settings.addRemap.toKey"), selection: $to)
-            if from == to {
+            HStack {
+                KeyPicker(title: L("settings.addRemap.fromKey"), selection: $from)
+                RecordKeyButton(isRecording: fromRecorder.isRecording, idleTitle: L("settings.addRemap.pressKey")) {
+                    toggleFromRecording()
+                }
+            }
+            if let captureNote {
+                Text(captureNote)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Picker(L("settings.addRemap.targetKind"), selection: $target) {
+                Text(L("settings.addRemap.targetKey")).tag(Target.key)
+                Text(L("settings.addRemap.targetShortcut")).tag(Target.shortcut)
+            }
+            .pickerStyle(.segmented)
+
+            switch target {
+            case .key:
+                KeyPicker(title: L("settings.addRemap.toKey"), selection: $to)
+            case .shortcut:
+                LabeledContent(L("settings.addRemap.shortcut")) {
+                    HStack {
+                        if let shortcut {
+                            ShortcutKeycaps(shortcut: shortcut)
+                        } else {
+                            Text("—").foregroundStyle(.secondary)
+                        }
+                        RecordKeyButton(
+                            isRecording: shortcutRecorder.isRecording,
+                            idleTitle: L("settings.addRemap.recordShortcut")
+                        ) {
+                            toggleShortcutRecording()
+                        }
+                    }
+                }
+                LabeledContent(L("settings.addRemap.modifiers")) {
+                    HStack(spacing: 6) {
+                        Toggle("⌃", isOn: modifierBinding(KeyShortcut.controlFlag))
+                        Toggle("⌥", isOn: modifierBinding(KeyShortcut.optionFlag))
+                        Toggle("⇧", isOn: modifierBinding(KeyShortcut.shiftFlag))
+                        Toggle("⌘", isOn: modifierBinding(KeyShortcut.commandFlag))
+                    }
+                    .toggleStyle(.button)
+                }
+                KeyPicker(title: L("settings.addRemap.shortcutKey"), selection: $shortcutKey)
+                Text(L("settings.addRemap.shortcutNote"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            if isSameKey {
                 Text(L("settings.addRemap.sameKey"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -987,6 +1304,59 @@ private struct AddRemapRuleSheet: View {
                     .font(.caption)
                     .foregroundStyle(.orange)
             }
+        }
+        .onDisappear {
+            fromRecorder.stop()
+            shortcutRecorder.stop()
+        }
+    }
+
+    private func toggleFromRecording() {
+        if fromRecorder.isRecording {
+            fromRecorder.stop()
+            return
+        }
+        shortcutRecorder.stop()
+        captureNote = nil
+        fromRecorder.start(mode: .singleKey, onStart: onBeginCapture, onFinish: onEndCapture) { code, _ in
+            if let key = MacKeyTable.hidKey(forKeyCode: code) {
+                from = key
+                if key == .printScreen || key == .scrollLock || key == .pause || key == .insert || key == .application {
+                    captureNote = L("settings.addRemap.ambiguousKey")
+                }
+            } else {
+                captureNote = L("settings.addRemap.unknownKey", Int(code))
+            }
+        }
+    }
+
+    private func toggleShortcutRecording() {
+        if shortcutRecorder.isRecording {
+            shortcutRecorder.stop()
+            return
+        }
+        fromRecorder.stop()
+        let recorder = shortcutRecorder
+        let apply: (UInt16, UInt64) -> Void = { code, modifiers in
+            guard recorder.isRecording else { return }
+            if let key = MacKeyTable.appleKey(forKeyCode: code) {
+                shortcutKey = key
+                shortcutModifiers = modifiers & KeyShortcut.allFlags
+            }
+            recorder.stop()
+        }
+        // The event tap sees system shortcuts (⇧⌘4…) first; the in-app monitor is the fallback.
+        recorder.start(
+            mode: .shortcut,
+            onStart: { _ = onBeginShortcutCapture { code, flags in apply(code, flags) } },
+            onFinish: onEndShortcutCapture
+        ) { code, flags in
+            var modifiers: UInt64 = 0
+            if flags.contains(.command) { modifiers |= KeyShortcut.commandFlag }
+            if flags.contains(.option) { modifiers |= KeyShortcut.optionFlag }
+            if flags.contains(.control) { modifiers |= KeyShortcut.controlFlag }
+            if flags.contains(.shift) { modifiers |= KeyShortcut.shiftFlag }
+            apply(code, modifiers)
         }
     }
 }
