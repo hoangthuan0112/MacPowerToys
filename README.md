@@ -2,15 +2,20 @@
 
 Bộ công cụ tiện ích dành cho power user trên macOS (viết bằng Swift 6 / SwiftUI / WidgetKit), kết hợp:
 
-- **Bộ gõ Tiếng Việt (`CGEventTap`)**: Hỗ trợ Telex & VNI, gõ tắt (Macro), loại trừ ứng dụng, tránh lỗi gạch chân/lặp chữ trên Chrome & Electron.
-- **Cài đặt Chuột ngoài**: Đảo chiều cuộn độc lập cho chuột ngoài (giữ nguyên Trackpad), tùy chỉnh tốc độ cuộn, gán nút hông chuột (Back/Forward → `Cmd+[` / `Cmd+]`).
+- **Bộ gõ Tiếng Việt (`CGEventTap`)**: Hỗ trợ Telex, VNI, VIQR, Simple Telex, trộn Telex + VNI và tự định nghĩa; gõ tắt (Macro), loại trừ ứng dụng/Terminal tích hợp, Game Mode (`Enter` để chat), tránh lỗi gạch chân/lặp chữ trên Chrome & Electron.
+- **Chuột ngoài**: Đảo chiều cuộn độc lập cho chuột ngoài (giữ nguyên Trackpad), cuộn mượt (Smooth Scrolling), tùy chỉnh tốc độ cuộn, gán nút hông chuột (Back/Forward → `Cmd+[` / `Cmd+]`).
+- **Đổi phím bàn phím rời (`hidutil`)**: Remap phím ở tầng HID theo từng bàn phím ngoài (`VendorID:ProductID`) mà không ảnh hưởng bàn phím tích hợp của MacBook; hỗ trợ sẵn các preset (Windows → Mac, Caps Lock → Escape/Control, Menu → Fn/Globe).
 - **Control Center (`ControlWidget`)**: Nút bật/tắt nhanh Tiếng Việt, chuyển Telex/VNI, và bật/tắt đảo cuộn chuột ngoài ngay trong Control Center của macOS.
+- **Đa ngôn ngữ (Tiếng Việt / English)**: Tự động theo ngôn ngữ hệ thống macOS và hỗ trợ chọn ngôn ngữ riêng trong *Cài đặt chung → Ngôn ngữ*.
+- **Đồng bộ cộng đồng**: Tự động/thủ công cập nhật danh sách app loại trừ, game và bộ gõ tắt mẫu từ GitHub, hỗ trợ Import/Export JSON.
 
 ## Cấu trúc thư mục
 
-- `PowerToysCore/` — Swift Package chứa lõi xử lý tiếng Việt, macro, logic cuộn chuột, và `SharedSettingsStore`.
-- `PowerToysApp/` — Ứng dụng Menu Bar macOS, cửa sổ Cài đặt, và `InputHookManager` (`CGEventTap`).
-- `PowerToysControlExtension/` — WidgetKit extension cho Control Center.
+- `PowerToysCore/` — Swift Package chứa lõi xử lý tiếng Việt, macro, logic cuộn chuột, remap bàn phím, đa ngôn ngữ (`L10n`), và `SharedSettingsStore`.
+- `PowerToysApp/` — Ứng dụng Menu Bar macOS, cửa sổ Cài đặt, `InputHookManager` (`CGEventTap`), `HIDDeviceMonitor`, `KeyboardRemapManager`, và tài nguyên `en.lproj` / `vi.lproj`.
+- `PowerToysControlExtension/` — WidgetKit extension cho Control Center (kèm `en.lproj` / `vi.lproj`).
+- `Config/` — Cấu hình ký code cục bộ (`Signing.xcconfig`, `Signing.local.xcconfig.example`).
+- `community/` — Danh sách app loại trừ, game và macro mẫu do cộng đồng đóng góp.
 - `project.yml` — Cấu hình `xcodegen` để sinh `MacPowerToys.xcodeproj`.
 
 ## Build & Chạy thử
