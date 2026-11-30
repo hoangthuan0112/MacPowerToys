@@ -23,6 +23,7 @@ targets:
     info:
       path: PowerToysApp/Info.plist
       properties:
+        CFBundleDisplayName: Mac PowerToys
         LSUIElement: true
     entitlements:
       path: PowerToysApp/PowerToysApp.entitlements

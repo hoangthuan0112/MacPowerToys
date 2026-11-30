@@ -1,7 +1,7 @@
 /* Window & Menu Bar */
-"settings.window.title" = "Cài đặt MacPowerToys";
-"menubar.accessibility.vi" = "MacPowerToys: Tiếng Việt";
-"menubar.accessibility.en" = "MacPowerToys: Tiếng Anh";
+"settings.window.title" = "Cài đặt Mac PowerToys";
+"menubar.accessibility.vi" = "Mac PowerToys: Tiếng Việt";
+"menubar.accessibility.en" = "Mac PowerToys: Tiếng Anh";
 "menubar.accessibilityBanner" = "Cần cấp quyền Trợ năng…";
 "menubar.vietnameseIME" = "Bộ gõ Tiếng Việt";
 "menubar.imeOptions" = "Tùy chọn bộ gõ";
@@ -19,8 +19,8 @@
 "menubar.keyboardRemap" = "Đổi phím (Keymap)";
 "menubar.keyboardRulesCount" = "%@ (%d phím)";
 "menubar.keyboardNoRules" = "%@ (chưa có keymap)";
-"menubar.openSettings" = "Cài đặt MacPowerToys…";
-"menubar.quit" = "Thoát MacPowerToys";
+"menubar.openSettings" = "Cài đặt Mac PowerToys…";
+"menubar.quit" = "Thoát Mac PowerToys";
 
 /* Settings Sections */
 "settings.section.general" = "Cài đặt chung";
@@ -35,8 +35,8 @@
 "settings.general.language.section" = "Ngôn ngữ";
 "settings.general.language.picker" = "Ngôn ngữ ứng dụng";
 "settings.general.startup.section" = "Khởi động";
-"settings.general.startup.launchAtLogin" = "Mở MacPowerToys khi đăng nhập";
-"settings.general.startup.requiresApproval" = "Cần cho phép MacPowerToys trong Mục đăng nhập của Cài đặt hệ thống.";
+"settings.general.startup.launchAtLogin" = "Mở Mac PowerToys khi đăng nhập";
+"settings.general.startup.requiresApproval" = "Cần cho phép Mac PowerToys trong Mục đăng nhập của Cài đặt hệ thống.";
 "settings.general.startup.openSettings" = "Mở Cài đặt…";
 "settings.general.startup.error" = "Không thể thay đổi: %@";
 "settings.general.permissions.section" = "Quyền hệ thống";
