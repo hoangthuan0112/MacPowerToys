@@ -138,9 +138,28 @@ struct KeyboardRemapTests {
             existing: ["12625:16387": "Old Name"],
             incoming: incoming
         )
-        #expect(merge.updatedCount == 2)
+        #expect(merge.addedCount == 1)
+        #expect(merge.updatedCount == 1)
+        #expect(merge.addedIDs == ["9999:1"])
         #expect(merge.merged["12625:16387"] == "Akko SPR 75")
         #expect(merge.merged["9999:1"] == "Custom Board")
+
+        // A remote catalog identical to the bundled one adds nothing to the synced catalog.
+        let builtIn = ["12625:16387": "Akko SPR 75", "9999:1": "Custom Board"]
+        let sameAsBuiltIn = CommunitySync.mergeKnownKeyboards(existing: [:], incoming: incoming, builtIn: builtIn)
+        #expect(sameAsBuiltIn.merged.isEmpty)
+        #expect(sameAsBuiltIn.addedCount == 0 && sameAsBuiltIn.updatedCount == 0)
+
+        // Overrides that now match the bundled name are dropped; dismissed keys are skipped.
+        let cleaned = CommunitySync.mergeKnownKeyboards(
+            existing: ["12625:16387": "Old Name"],
+            incoming: incoming,
+            builtIn: ["12625:16387": "Akko SPR 75"],
+            dismissedIDs: ["9999:1"]
+        )
+        #expect(cleaned.merged.isEmpty)
+        #expect(cleaned.updatedCount == 1)
+        #expect(CommunitySync.pruneKnownKeyboards(["a": "x", "b": "y"], builtIn: ["a": "x"]) == ["b": "y"])
 
         #expect(
             KeyboardProfile.resolvedDisplayName(

@@ -158,8 +158,16 @@ final class AppState: ObservableObject {
 
     @Published var hasAccessibilityPermission: Bool = false
     @Published var connectedExternalMice: [ConnectedMouseDevice] = []
-    @Published var isSyncingCommunity: Bool = false
+    /// Combined result of "Sync Now" (General tab).
     @Published var communitySyncStatus: String = ""
+    @Published var isSyncingAll = false
+    /// Lists currently being synced and the latest result for each, shown under that list only.
+    @Published var syncingLists: Set<CommunityList> = []
+    @Published var syncStatus: [CommunityList: String] = [:]
+    /// Provenance: which items were added by GitHub sync, by the last sync, or removed by the user.
+    @Published private(set) var syncedIDs: [CommunityList: Set<String>] = [:]
+    @Published private(set) var lastSyncAddedIDs: [CommunityList: Set<String>] = [:]
+    @Published private(set) var dismissedIDs: [CommunityList: Set<String>] = [:]
 
     private let settings = SharedSettingsStore.shared
     private let hookManager = InputHookManager()
@@ -191,6 +199,7 @@ final class AppState: ObservableObject {
         self.keyboardRemapEnabled = settings.keyboardRemapEnabled
         self.keyboardProfiles = settings.keyboardProfiles
         self.knownKeyboardNames = settings.knownKeyboardNames
+        loadSyncProvenance()
         refreshAccessibilityAndHook()
         setUpKeyboardRemap()
         startHIDMonitoring()
@@ -258,6 +267,7 @@ final class AppState: ObservableObject {
         keyboardRemapEnabled = settings.keyboardRemapEnabled
         keyboardProfiles = settings.keyboardProfiles
         knownKeyboardNames = settings.knownKeyboardNames
+        refreshSyncProvenance()
         hookManager.syncFromSettings()
         applyKeyboardRemap()
     }
@@ -387,7 +397,84 @@ final class AppState: ObservableObject {
     enum AppListKind {
         case excluded
         case game
+
+        var list: CommunityList { self == .excluded ? .excludedApps : .gameApps }
     }
+
+    /// One row in the "Manage Synced Items" sheet.
+    struct SyncedItem: Identifiable, Hashable {
+        let id: String
+        let title: String
+        let subtitle: String
+        let isFromLastSync: Bool
+    }
+
+    // Provenance helpers: which items came from GitHub sync (vs. added by the user or defaults).
+
+    func isSynced(_ id: String, in list: CommunityList) -> Bool {
+        syncedIDs[list, default: []].contains(id)
+    }
+
+    private func currentIDs(of list: CommunityList) -> Set<String> {
+        switch list {
+        case .excludedApps: return Set(excludedApps.map(\.id))
+        case .gameApps: return Set(gameApps.map(\.id))
+        case .macros: return Set(macros.map(\.trigger))
+        case .keyboards: return Set(knownKeyboardNames.keys)
+        }
+    }
+
+    private func setSyncedIDs(_ ids: Set<String>, for list: CommunityList) {
+        // Only keep IDs that are still in the list.
+        let kept = ids.intersection(currentIDs(of: list))
+        syncedIDs[list] = kept
+        settings.setSyncedIDs(kept, for: list)
+    }
+
+    private func setLastSyncAddedIDs(_ ids: Set<String>, for list: CommunityList) {
+        lastSyncAddedIDs[list] = ids
+        settings.setLastSyncAddedIDs(ids, for: list)
+    }
+
+    private func dismiss(_ ids: Set<String>, in list: CommunityList) {
+        guard !ids.isEmpty else { return }
+        settings.setDismissedIDs(settings.dismissedIDs(for: list).union(ids), for: list)
+        dismissedIDs[list] = settings.dismissedIDs(for: list)
+    }
+
+    private func undismiss(_ ids: Set<String>, in list: CommunityList) {
+        settings.setDismissedIDs(settings.dismissedIDs(for: list).subtracting(ids), for: list)
+        dismissedIDs[list] = settings.dismissedIDs(for: list)
+    }
+
+    /// Marks items as the user's own: they lose the GitHub tag and are never touched by undo/remove-synced.
+    private func claimAsUserItems(_ ids: Set<String>, in list: CommunityList) {
+        setSyncedIDs(syncedIDs[list, default: []].subtracting(ids), for: list)
+        setLastSyncAddedIDs(lastSyncAddedIDs[list, default: []].subtracting(ids), for: list)
+        undismiss(ids, in: list)
+    }
+
+    private func loadSyncProvenance() {
+        // Older versions stored the whole bundled catalog as "synced"; keep only real overrides.
+        let pruned = CommunitySync.pruneKnownKeyboards(knownKeyboardNames, builtIn: KnownKeyboardCatalog.defaultNamesByKey)
+        if pruned.count != knownKeyboardNames.count {
+            knownKeyboardNames = pruned
+        }
+        refreshSyncProvenance()
+    }
+
+    private func refreshSyncProvenance() {
+        for list in CommunityList.allCases {
+            // Every entry in the synced keyboard catalog came from GitHub (user aliases live in profiles).
+            syncedIDs[list] = list == .keyboards
+                ? currentIDs(of: list)
+                : settings.syncedIDs(for: list).intersection(currentIDs(of: list))
+            lastSyncAddedIDs[list] = settings.lastSyncAddedIDs(for: list)
+            dismissedIDs[list] = settings.dismissedIDs(for: list)
+        }
+    }
+
+    // App lists
 
     func addApp(id: String, name: String, kind: AppListKind) {
         let trimmedID = id.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -399,110 +486,261 @@ final class AppState: ObservableObject {
         case .excluded:
             guard !excludedApps.contains(where: { $0.id == trimmedID }) else { return }
             excludedApps.append(entry)
-            var dismissed = settings.dismissedExcludedAppIDs
-            dismissed.remove(trimmedID)
-            settings.dismissedExcludedAppIDs = dismissed
         case .game:
             guard !gameApps.contains(where: { $0.id == trimmedID }) else { return }
             gameApps.append(entry)
-            var dismissed = settings.dismissedGameAppIDs
-            dismissed.remove(trimmedID)
-            settings.dismissedGameAppIDs = dismissed
         }
+        claimAsUserItems([trimmedID], in: kind.list)
     }
 
     func removeApp(id: String, kind: AppListKind) {
+        removeApps([id], kind: kind)
+    }
+
+    private func removeApps(_ ids: Set<String>, kind: AppListKind) {
         switch kind {
-        case .excluded:
-            excludedApps.removeAll { $0.id == id }
-            var dismissed = settings.dismissedExcludedAppIDs
-            dismissed.insert(id)
-            settings.dismissedExcludedAppIDs = dismissed
-        case .game:
-            gameApps.removeAll { $0.id == id }
-            var dismissed = settings.dismissedGameAppIDs
-            dismissed.insert(id)
-            settings.dismissedGameAppIDs = dismissed
+        case .excluded: excludedApps.removeAll { ids.contains($0.id) }
+        case .game: gameApps.removeAll { ids.contains($0.id) }
+        }
+        // Removed items stay removed: a later sync won't bring them back.
+        dismiss(ids, in: kind.list)
+        setSyncedIDs(syncedIDs[kind.list, default: []], for: kind.list)
+    }
+
+    func restoreDefaultApps(kind: AppListKind) {
+        switch kind {
+        case .excluded: excludedApps = SharedSettingsStore.defaultExcludedApps
+        case .game: gameApps = SharedSettingsStore.defaultGameApps
+        }
+        setSyncedIDs([], for: kind.list)
+        setLastSyncAddedIDs([], for: kind.list)
+        syncStatus[kind.list] = nil
+    }
+
+    // Macros
+
+    func addMacro(trigger: String, replacement: String) {
+        macros.removeAll { $0.trigger == trigger }
+        macros.append(MacroEntry(trigger: trigger, replacement: replacement))
+        claimAsUserItems([trigger], in: .macros)
+    }
+
+    func removeMacro(_ macro: MacroEntry) {
+        removeMacros(triggers: [macro.trigger])
+    }
+
+    private func removeMacros(triggers: Set<String>) {
+        let wasSynced = triggers.intersection(syncedIDs[.macros, default: []])
+        macros.removeAll { triggers.contains($0.trigger) }
+        // Only synced presets need remembering; user macros are never re-added by sync anyway.
+        dismiss(wasSynced, in: .macros)
+        setSyncedIDs(syncedIDs[.macros, default: []], for: .macros)
+    }
+
+    // Keyboard names
+
+    func removeSyncedKeyboardNames(_ keys: Set<String>) {
+        for key in keys { knownKeyboardNames.removeValue(forKey: key) }
+        dismiss(keys, in: .keyboards)
+        setSyncedIDs(syncedIDs[.keyboards, default: []], for: .keyboards)
+    }
+
+    // Manage synced items
+
+    func syncedItems(in list: CommunityList) -> [SyncedItem] {
+        let synced = syncedIDs[list, default: []]
+        let recent = lastSyncAddedIDs[list, default: []]
+        switch list {
+        case .excludedApps, .gameApps:
+            let apps = list == .excludedApps ? excludedApps : gameApps
+            return apps.filter { synced.contains($0.id) }.map {
+                SyncedItem(id: $0.id, title: $0.name, subtitle: $0.id, isFromLastSync: recent.contains($0.id))
+            }
+        case .macros:
+            return macros.filter { synced.contains($0.trigger) }.map {
+                SyncedItem(id: $0.trigger, title: $0.trigger, subtitle: $0.replacement, isFromLastSync: recent.contains($0.trigger))
+            }
+        case .keyboards:
+            return knownKeyboardNames.sorted { $0.value.localizedStandardCompare($1.value) == .orderedAscending }.map { entry in
+                let subtitle = KnownKeyboardCatalog.defaultNamesByKey[entry.key]
+                    .map { "\(entry.key) · \(L("settings.sync.builtInName", $0))" } ?? entry.key
+                return SyncedItem(id: entry.key, title: entry.value, subtitle: subtitle, isFromLastSync: recent.contains(entry.key))
+            }
         }
     }
+
+    func hiddenItems(in list: CommunityList) -> [SyncedItem] {
+        dismissedIDs[list, default: []].sorted().map {
+            let title = (list == .keyboards ? KnownKeyboardCatalog.defaultNamesByKey[$0] : nil) ?? $0
+            return SyncedItem(id: $0, title: title, subtitle: title == $0 ? "" : $0, isFromLastSync: false)
+        }
+    }
+
+    func canUndoLastSync(_ list: CommunityList) -> Bool {
+        if list == .keyboards { return settings.knownKeyboardNamesBeforeLastSync != nil }
+        return !lastSyncAddedIDs[list, default: []].intersection(syncedIDs[list, default: []]).isEmpty
+    }
+
+    func removeSyncedItems(_ ids: Set<String>, in list: CommunityList) {
+        let targets = ids.intersection(syncedIDs[list, default: []])
+        guard !targets.isEmpty else { return }
+        switch list {
+        case .excludedApps: removeApps(targets, kind: .excluded)
+        case .gameApps: removeApps(targets, kind: .game)
+        case .macros: removeMacros(triggers: targets)
+        case .keyboards: removeSyncedKeyboardNames(targets)
+        }
+        syncStatus[list] = L("sync.removed", targets.count)
+    }
+
+    func removeAllSyncedItems(in list: CommunityList) {
+        removeSyncedItems(syncedIDs[list, default: []], in: list)
+        setLastSyncAddedIDs([], for: list)
+        if list == .keyboards { settings.knownKeyboardNamesBeforeLastSync = nil }
+    }
+
+    /// Puts the list back the way it was before the last sync. Items the user added are never touched.
+    func undoLastSync(_ list: CommunityList) {
+        if list == .keyboards {
+            guard let previous = settings.knownKeyboardNamesBeforeLastSync else { return }
+            knownKeyboardNames = previous
+            settings.knownKeyboardNamesBeforeLastSync = nil
+            setSyncedIDs(Set(previous.keys), for: .keyboards)
+            setLastSyncAddedIDs([], for: .keyboards)
+            syncStatus[list] = L("sync.undo.keyboards")
+            return
+        }
+        let targets = lastSyncAddedIDs[list, default: []].intersection(syncedIDs[list, default: []])
+        removeSyncedItems(targets, in: list)
+        setLastSyncAddedIDs([], for: list)
+        syncStatus[list] = L("sync.undo.done", targets.count)
+    }
+
+    /// Lets sync add a removed item again on the next sync.
+    func allowAgain(_ ids: Set<String>, in list: CommunityList) {
+        undismiss(ids, in: list)
+    }
+
+    // Sync
 
     private func scheduleAutoSyncIfNeeded() {
         guard autoSyncCommunityEnabled else { return }
         let lastSync = settings.lastCommunitySyncDate ?? .distantPast
         guard Date().timeIntervalSince(lastSync) >= 86_400 else { return }
         Task { @MainActor [weak self] in
-            await self?.syncCommunityLists(includeMacroPresets: false)
+            await self?.syncAll(includeMacroPresets: false)
         }
     }
 
-    func syncCommunityLists(includeMacroPresets: Bool = false) async {
-        guard !isSyncingCommunity else { return }
-        isSyncingCommunity = true
-        defer { isSyncingCommunity = false }
+    private enum SyncOutcome {
+        case changed(String)
+        case upToDate
+        case failed(String)
+    }
 
-        do {
-            async let excludedData = fetchData(from: CommunitySync.excludedAppsURL)
-            async let gameData = fetchData(from: CommunitySync.gameAppsURL)
+    /// Syncs a single list from GitHub and reports the result under that list only.
+    func sync(_ list: CommunityList) async {
+        guard !syncingLists.contains(list) else { return }
+        syncingLists.insert(list)
+        defer { syncingLists.remove(list) }
 
-            let remoteExcluded = try CommunitySync.decodeApps(from: await excludedData)
-            let remoteGames = try CommunitySync.decodeApps(from: await gameData)
-
-            let excludedMerge = CommunitySync.mergeApps(
-                existing: excludedApps,
-                incoming: remoteExcluded,
-                dismissedIDs: settings.dismissedExcludedAppIDs
-            )
-            if excludedMerge.addedCount > 0 {
-                excludedApps = excludedMerge.merged
-            }
-
-            let gameMerge = CommunitySync.mergeApps(
-                existing: gameApps,
-                incoming: remoteGames,
-                dismissedIDs: settings.dismissedGameAppIDs
-            )
-            if gameMerge.addedCount > 0 {
-                gameApps = gameMerge.merged
-            }
-
-            var macroAdded = 0
-            if includeMacroPresets {
-                let macroData = try await fetchData(from: CommunitySync.macroPresetsURL)
-                let remoteMacros = try CommunitySync.decodeMacros(from: macroData)
-                let macroMerge = CommunitySync.mergeMacros(existing: macros, incoming: remoteMacros)
-                if macroMerge.addedCount > 0 {
-                    macros = macroMerge.merged
-                }
-                macroAdded = macroMerge.addedCount
-            }
-
-            var keyboardsUpdated = 0
-            if let keyboardData = try? await fetchData(from: CommunitySync.knownKeyboardsURL),
-               let remoteKeyboards = try? CommunitySync.decodeKnownKeyboards(from: keyboardData) {
-                let keyboardMerge = CommunitySync.mergeKnownKeyboards(
-                    existing: knownKeyboardNames,
-                    incoming: remoteKeyboards
-                )
-                if keyboardMerge.updatedCount > 0 {
-                    knownKeyboardNames = keyboardMerge.merged
-                }
-                keyboardsUpdated = keyboardMerge.updatedCount
-            }
-
-            settings.lastCommunitySyncDate = Date()
-
-            var parts: [String] = []
-            if excludedMerge.addedCount > 0 { parts.append(L("sync.added.excludedApps", excludedMerge.addedCount)) }
-            if gameMerge.addedCount > 0 { parts.append(L("sync.added.games", gameMerge.addedCount)) }
-            if macroAdded > 0 { parts.append(L("sync.added.macros", macroAdded)) }
-            if keyboardsUpdated > 0 { parts.append(L("sync.added.keyboards", keyboardsUpdated)) }
-
-            communitySyncStatus = parts.isEmpty
-                ? L("sync.upToDate")
-                : L("sync.synced", parts.joined(separator: ", "))
-        } catch {
-            communitySyncStatus = L("sync.failed", error.localizedDescription)
+        switch await performSync(list) {
+        case .changed(let detail): syncStatus[list] = detail
+        case .upToDate: syncStatus[list] = L("sync.\(list.rawValue).upToDate")
+        case .failed(let message): syncStatus[list] = L("sync.failed", message)
         }
+    }
+
+    /// Syncs every community list (General tab and the daily auto-sync).
+    func syncAll(includeMacroPresets: Bool = false) async {
+        guard !isSyncingAll else { return }
+        isSyncingAll = true
+        defer { isSyncingAll = false }
+
+        var lists: [CommunityList] = [.excludedApps, .gameApps, .keyboards]
+        if includeMacroPresets { lists.insert(.macros, at: 2) }
+
+        var parts: [String] = []
+        var anySucceeded = false
+        for list in lists where !syncingLists.contains(list) {
+            syncingLists.insert(list)
+            let outcome = await performSync(list)
+            syncingLists.remove(list)
+            let name = L("sync.list.\(list.rawValue)")
+            switch outcome {
+            case .changed(let detail):
+                syncStatus[list] = detail
+                parts.append(L("sync.part.changed", name, shortChange(list)))
+                anySucceeded = true
+            case .upToDate:
+                syncStatus[list] = L("sync.\(list.rawValue).upToDate")
+                parts.append(L("sync.part.upToDate", name))
+                anySucceeded = true
+            case .failed(let message):
+                syncStatus[list] = L("sync.failed", message)
+                parts.append(L("sync.part.failed", name))
+            }
+        }
+        if anySucceeded { settings.lastCommunitySyncDate = Date() }
+        communitySyncStatus = parts.joined(separator: " · ")
+    }
+
+    /// Short "+N" / "+N, ~M" form of the last change, for the combined summary.
+    private var lastChangeSummary: [CommunityList: String] = [:]
+    private func shortChange(_ list: CommunityList) -> String { lastChangeSummary[list] ?? "" }
+
+    private func performSync(_ list: CommunityList) async -> SyncOutcome {
+        do {
+            switch list {
+            case .excludedApps, .gameApps:
+                let kind: AppListKind = list == .excludedApps ? .excluded : .game
+                let url = list == .excludedApps ? CommunitySync.excludedAppsURL : CommunitySync.gameAppsURL
+                let remote = try CommunitySync.decodeApps(from: await fetchData(from: url))
+                let existing = list == .excludedApps ? excludedApps : gameApps
+                let merge = CommunitySync.mergeApps(existing: existing, incoming: remote, dismissedIDs: settings.dismissedIDs(for: list))
+                guard merge.addedCount > 0 else { return .upToDate }
+                switch kind {
+                case .excluded: excludedApps = merge.merged
+                case .game: gameApps = merge.merged
+                }
+                recordSyncAdded(Set(merge.addedIDs), in: list)
+                lastChangeSummary[list] = "+\(merge.addedCount)"
+                return .changed(L("sync.\(list.rawValue).added", merge.addedCount))
+
+            case .macros:
+                let remote = try CommunitySync.decodeMacros(from: await fetchData(from: CommunitySync.macroPresetsURL))
+                let merge = CommunitySync.mergeMacros(existing: macros, incoming: remote, dismissedTriggers: settings.dismissedIDs(for: .macros))
+                guard merge.addedCount > 0 else { return .upToDate }
+                macros = merge.merged
+                recordSyncAdded(Set(merge.addedTriggers), in: .macros)
+                lastChangeSummary[list] = "+\(merge.addedCount)"
+                return .changed(L("sync.macros.added", merge.addedCount))
+
+            case .keyboards:
+                let remote = try CommunitySync.decodeKnownKeyboards(from: await fetchData(from: CommunitySync.knownKeyboardsURL))
+                let merge = CommunitySync.mergeKnownKeyboards(
+                    existing: knownKeyboardNames,
+                    incoming: remote,
+                    builtIn: KnownKeyboardCatalog.defaultNamesByKey,
+                    dismissedIDs: settings.dismissedIDs(for: .keyboards)
+                )
+                guard merge.merged != knownKeyboardNames else { return .upToDate }
+                settings.knownKeyboardNamesBeforeLastSync = knownKeyboardNames
+                knownKeyboardNames = merge.merged
+                // Every synced keyboard name comes from GitHub; user aliases live in the keyboard profiles.
+                setSyncedIDs(Set(merge.merged.keys), for: .keyboards)
+                setLastSyncAddedIDs(Set(merge.addedIDs), for: .keyboards)
+                lastChangeSummary[list] = "+\(merge.addedCount), ~\(merge.updatedCount)"
+                return .changed(L("sync.keyboards.changed", merge.addedCount, merge.updatedCount))
+            }
+        } catch {
+            return .failed(error.localizedDescription)
+        }
+    }
+
+    private func recordSyncAdded(_ ids: Set<String>, in list: CommunityList) {
+        setSyncedIDs(syncedIDs[list, default: []].union(ids), for: list)
+        setLastSyncAddedIDs(ids, for: list)
     }
 
     private func fetchData(from url: URL) async throws -> Data {
@@ -515,16 +753,19 @@ final class AppState: ObservableObject {
         return data
     }
 
+    // Import / export (imported items count as the user's own)
+
     func importMacrosFromFile() {
         guard let data = openJSONData() else { return }
         if let decoded = try? CommunitySync.decodeMacros(from: data) {
             let merge = CommunitySync.mergeMacros(existing: macros, incoming: decoded)
             macros = merge.merged
-            communitySyncStatus = merge.addedCount > 0
+            claimAsUserItems(Set(merge.addedTriggers), in: .macros)
+            syncStatus[.macros] = merge.addedCount > 0
                 ? L("import.macros.added", merge.addedCount)
                 : L("import.macros.none")
         } else {
-            communitySyncStatus = L("import.macros.invalid")
+            syncStatus[.macros] = L("import.macros.invalid")
         }
     }
 
@@ -536,18 +777,20 @@ final class AppState: ObservableObject {
     func importAppsFromFile(kind: AppListKind) {
         guard let data = openJSONData() else { return }
         guard let decoded = try? CommunitySync.decodeApps(from: data) else {
-            communitySyncStatus = L("import.apps.invalid")
+            syncStatus[kind.list] = L("import.apps.invalid")
             return
         }
         switch kind {
         case .excluded:
             let merge = CommunitySync.mergeApps(existing: excludedApps, incoming: decoded, dismissedIDs: [])
             excludedApps = merge.merged
-            communitySyncStatus = L("import.apps.excludedAdded", merge.addedCount)
+            claimAsUserItems(Set(merge.addedIDs), in: .excludedApps)
+            syncStatus[.excludedApps] = L("import.apps.excludedAdded", merge.addedCount)
         case .game:
             let merge = CommunitySync.mergeApps(existing: gameApps, incoming: decoded, dismissedIDs: [])
             gameApps = merge.merged
-            communitySyncStatus = L("import.apps.gameAdded", merge.addedCount)
+            claimAsUserItems(Set(merge.addedIDs), in: .gameApps)
+            syncStatus[.gameApps] = L("import.apps.gameAdded", merge.addedCount)
         }
     }
 

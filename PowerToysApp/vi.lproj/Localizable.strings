@@ -47,7 +47,7 @@
 "settings.general.permissions.grant" = "Cấp quyền…";
 "settings.general.community.section" = "Danh sách cộng đồng";
 "settings.general.community.autoSync" = "Tự động đồng bộ từ GitHub (mỗi 24h)";
-"settings.general.community.description" = "Cập nhật danh sách app loại trừ và game do cộng đồng đóng góp.";
+"settings.general.community.description" = "Cập nhật app loại trừ, game và tên bàn phím do cộng đồng đóng góp. Mỗi danh sách cũng có nút đồng bộ riêng.";
 "settings.general.community.syncNow" = "Đồng bộ ngay";
 "settings.general.about.section" = "Giới thiệu";
 "settings.general.about.version" = "Phiên bản";
@@ -175,13 +175,25 @@
 "settings.extKeyboard.warnings.tooManyShortcuts" = "Chỉ hỗ trợ tối đa 8 tổ hợp khác nhau; %d quy tắc tổ hợp đang bị bỏ qua.";
 
 /* Sync & Import Status */
-"sync.added.excludedApps" = "+%d app loại trừ";
-"sync.added.games" = "+%d game";
-"sync.added.macros" = "+%d gõ tắt";
-"sync.added.keyboards" = "%d tên bàn phím";
-"sync.upToDate" = "Đã cập nhật mới nhất từ GitHub";
-"sync.synced" = "Đã đồng bộ: %@";
+"sync.excludedApps.added" = "Đã thêm %d app loại trừ từ GitHub";
+"sync.excludedApps.upToDate" = "GitHub không có app loại trừ nào mới";
+"sync.gameApps.added" = "Đã thêm %d game từ GitHub";
+"sync.gameApps.upToDate" = "GitHub không có game nào mới";
+"sync.macros.added" = "Đã thêm %d gõ tắt mẫu từ GitHub";
+"sync.macros.upToDate" = "GitHub không có gõ tắt mẫu nào mới";
+"sync.keyboards.changed" = "Tên bàn phím từ GitHub: %d mới, %d cập nhật";
+"sync.keyboards.upToDate" = "GitHub không có tên bàn phím nào mới (danh sách có sẵn đã là mới nhất)";
+"sync.list.excludedApps" = "App loại trừ";
+"sync.list.gameApps" = "Game";
+"sync.list.macros" = "Gõ tắt";
+"sync.list.keyboards" = "Tên bàn phím";
+"sync.part.changed" = "%@: %@";
+"sync.part.upToDate" = "%@: không đổi";
+"sync.part.failed" = "%@: lỗi";
 "sync.failed" = "Không thể đồng bộ: %@";
+"sync.removed" = "Đã gỡ %d mục do đồng bộ thêm vào";
+"sync.undo.done" = "Đã hoàn tác lần đồng bộ gần nhất: gỡ %d mục";
+"sync.undo.keyboards" = "Đã khôi phục tên bàn phím như trước lần đồng bộ gần nhất";
 "import.macros.added" = "Đã nhập +%d từ gõ tắt";
 "import.macros.none" = "Không có từ gõ tắt mới để nhập";
 "import.macros.invalid" = "File JSON gõ tắt không hợp lệ";
@@ -189,3 +201,28 @@
 "import.apps.excludedAdded" = "Đã nhập +%d app loại trừ";
 "import.apps.gameAdded" = "Đã nhập +%d game";
 "keyboardRemap.applyFailed" = "Không áp dụng được keymap cho %@: %@";
+
+/* Sync provenance */
+"settings.sync.manage" = "Quản lý mục đã đồng bộ…";
+"settings.sync.badge" = "GitHub";
+"settings.sync.badgeHelp" = "Được thêm khi đồng bộ từ GitHub. Mục bạn tự thêm không có nhãn này.";
+"settings.sync.sheet.message" = "Chỉ những mục do đồng bộ GitHub thêm vào mới hiện ở đây. Mục bạn tự thêm không bao giờ bị Hoàn tác hay Gỡ.";
+"settings.sync.sheet.synced" = "Do đồng bộ thêm vào (%d)";
+"settings.sync.sheet.emptySynced" = "Danh sách này không có mục nào từ đồng bộ GitHub.";
+"settings.sync.sheet.hidden" = "Đã gỡ – đồng bộ sẽ không thêm lại (%d)";
+"settings.sync.sheet.emptyHidden" = "Chưa gỡ mục nào.";
+"settings.sync.sheet.hiddenFooter" = "Bấm Cho phép lại thì lần đồng bộ sau sẽ thêm lại mục đó.";
+"settings.sync.sheet.title.macros" = "Gõ tắt mẫu";
+"settings.sync.lastSyncTag" = "lần gần nhất";
+"settings.sync.undoLast" = "Hoàn tác lần đồng bộ gần nhất";
+"settings.sync.removeAll" = "Gỡ tất cả mục đã đồng bộ";
+"settings.sync.removeAllConfirm.title" = "Gỡ tất cả mục do đồng bộ thêm vào?";
+"settings.sync.removeAllConfirm.message" = "%d mục sẽ bị gỡ và đồng bộ sẽ không thêm lại. Mục bạn tự thêm được giữ nguyên.";
+"settings.sync.allowAgain" = "Cho phép lại";
+"settings.sync.search" = "Tìm kiếm";
+"settings.sync.done" = "Xong";
+"settings.sync.builtInName" = "có sẵn: %@";
+"settings.extKeyboard.catalog.section" = "Danh mục tên bàn phím";
+"settings.extKeyboard.catalog.builtIn" = "Tên có sẵn trong app";
+"settings.extKeyboard.catalog.fromGithub" = "Tên từ GitHub";
+"settings.extKeyboard.catalog.description" = "Tên hiển thị cho bàn phím chỉ báo tên chung chung, tra theo mã VID:PID. Tên từ GitHub ghi đè danh sách có sẵn; tên bạn tự đặt cho bàn phím luôn được ưu tiên.";

@@ -326,6 +326,7 @@ struct PowerToysCoreTests {
         let appMerge = CommunitySync.mergeApps(existing: existingApps, incoming: incomingApps, dismissedIDs: dismissed)
         #expect(appMerge.addedCount == 1)
         #expect(appMerge.merged.map(\.id) == ["com.apple.Terminal", "dev.warp.Warp-Stable"])
+        #expect(appMerge.addedIDs == ["dev.warp.Warp-Stable"])
 
         // Macro JSON without explicit "id" field must decode cleanly
         let macroJSON = Data(#"[{"trigger":"dc","replacement":"được"},{"trigger":"ko","replacement":"không"}]"#.utf8)
@@ -337,6 +338,21 @@ struct PowerToysCoreTests {
         #expect(macroMerge.addedCount == 1)
         #expect(macroMerge.merged.first(where: { $0.trigger == "dc" })?.replacement == "custom")
         #expect(macroMerge.merged.first(where: { $0.trigger == "ko" })?.replacement == "không")
+        #expect(macroMerge.addedTriggers == ["ko"])
+
+        let dismissedMacroMerge = CommunitySync.mergeMacros(existing: [], incoming: decodedMacros, dismissedTriggers: ["ko"])
+        #expect(dismissedMacroMerge.addedTriggers == ["dc"])
+
+        // Sync provenance round-trips through the settings store
+        let suite = "test.syncProvenance.\(UUID().uuidString)"
+        let store = SharedSettingsStore(defaults: UserDefaults(suiteName: suite)!)
+        store.setSyncedIDs(["dev.warp.Warp-Stable"], for: .gameApps)
+        store.setDismissedIDs(["ko"], for: .macros)
+        store.dismissedGameAppIDs = ["x"]
+        #expect(store.syncedIDs(for: .gameApps) == ["dev.warp.Warp-Stable"])
+        #expect(store.dismissedIDs(for: .macros) == ["ko"])
+        #expect(store.dismissedIDs(for: .gameApps) == ["x"])
+        UserDefaults().removePersistentDomain(forName: suite)
     }
 
     @Test("Comprehensive Vietnamese syllable, diphthong, triphthong, and typing order coverage")
