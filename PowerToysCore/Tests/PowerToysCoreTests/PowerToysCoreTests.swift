@@ -446,4 +446,25 @@ struct PowerToysCoreTests {
             #expect(vni.processString(input) == expected, "VNI failed for \(input)")
         }
     }
+
+    @Test("AppLanguage resolves system and explicit locales and persists in SharedSettingsStore")
+    func appLanguageResolutionAndPersistence() {
+        #expect(L10n.resolvedLanguageCode(for: .system, preferredLanguages: ["vi-VN", "en-US"]) == "vi")
+        #expect(L10n.resolvedLanguageCode(for: .system, preferredLanguages: ["vi", "en"]) == "vi")
+        #expect(L10n.resolvedLanguageCode(for: .system, preferredLanguages: ["en-US", "vi-VN"]) == "en")
+        #expect(L10n.resolvedLanguageCode(for: .system, preferredLanguages: ["ja-JP"]) == "en")
+        #expect(L10n.resolvedLanguageCode(for: .english, preferredLanguages: ["vi-VN"]) == "en")
+        #expect(L10n.resolvedLanguageCode(for: .vietnamese, preferredLanguages: ["en-US"]) == "vi")
+
+        let suiteName = "com.macpowertoys.tests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let store = SharedSettingsStore(defaults: defaults)
+        #expect(store.appLanguage == .system)
+        store.appLanguage = .english
+        #expect(store.appLanguage == .english)
+        store.appLanguage = .vietnamese
+        #expect(store.appLanguage == .vietnamese)
+    }
 }

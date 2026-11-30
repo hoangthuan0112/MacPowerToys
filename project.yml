@@ -4,6 +4,11 @@ options:
   deploymentTarget:
     macOS: "26.0"
   xcodeVersion: "16.0"
+  developmentLanguage: en
+  knownRegions:
+    - Base
+    - en
+    - vi
 
 packages:
   PowerToysCore:
@@ -17,14 +22,17 @@ targets:
       - path: PowerToysApp
     info:
       path: PowerToysApp/Info.plist
+      properties:
+        LSUIElement: true
     entitlements:
       path: PowerToysApp/PowerToysApp.entitlements
+    configFiles:
+      Debug: Config/Signing.xcconfig
+      Release: Config/Signing.xcconfig
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.macpowertoys.app
         SWIFT_VERSION: "6.0"
-        CODE_SIGN_IDENTITY: "-"
-        CODE_SIGNING_REQUIRED: "NO"
     dependencies:
       - package: PowerToysCore
       - target: PowerToysControlExtension
@@ -39,12 +47,13 @@ targets:
       path: PowerToysControlExtension/Info.plist
     entitlements:
       path: PowerToysControlExtension/PowerToysControlExtension.entitlements
+    configFiles:
+      Debug: Config/Signing.xcconfig
+      Release: Config/Signing.xcconfig
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.macpowertoys.app.control
         SWIFT_VERSION: "6.0"
-        CODE_SIGN_IDENTITY: "-"
-        CODE_SIGNING_REQUIRED: "NO"
     dependencies:
       - package: PowerToysCore
       - sdk: WidgetKit.framework

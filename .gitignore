@@ -6,3 +6,6 @@ PowerToysCore/.swiftpm/
 .DS_Store
 xcuserdata/
 DerivedData/
+
+# Local code signing (Team ID)
+Config/Signing.local.xcconfig

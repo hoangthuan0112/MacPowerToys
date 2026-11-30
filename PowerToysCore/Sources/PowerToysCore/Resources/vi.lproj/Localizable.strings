@@ -1,0 +1,23 @@
+"language.system" = "Theo ngôn ngữ máy";
+
+"inputMethod.telex" = "Gõ Telex";
+"inputMethod.vni" = "Gõ VNI";
+"inputMethod.viqr" = "Gõ VIQR";
+"inputMethod.simpleTelex" = "Gõ Telex đơn giản";
+"inputMethod.mixed" = "Gõ trộn Telex + VNI";
+"inputMethod.custom" = "Gõ theo tự định nghĩa";
+
+"encoding.unicode" = "Mã Unicode";
+"encoding.vniWindows" = "Mã VNI";
+"encoding.tcvn3" = "Mã TCVN3";
+"encoding.viqr" = "Mã VIQR";
+"encoding.unicodeNFD" = "Mã Unicode Tổ hợp";
+"encoding.cp1258" = "Mã Việt Nam CP1258";
+
+"toneStyle.modern" = "Hiện đại (òa, úy)";
+"toneStyle.traditional" = "Cổ điển (oà, uý)";
+
+"preset.windowsLayout" = "Layout Windows → Mac (đảo Alt ↔ Win)";
+"preset.capsEscape" = "Caps Lock → Escape";
+"preset.capsControl" = "Caps Lock → Control";
+"preset.menuFn" = "Phím Menu → Fn / Globe";

@@ -4,9 +4,9 @@ import SwiftUI
 import WidgetKit
 
 struct ToggleVietnameseIntent: SetValueIntent {
-    static let title: LocalizedStringResource = "Bật/Tắt Tiếng Việt"
+    static let title: LocalizedStringResource = "intent.toggleVietnamese.title"
 
-    @Parameter(title: "Đang bật")
+    @Parameter(title: "intent.param.enabled")
     var value: Bool
 
     func perform() async throws -> some IntentResult {
@@ -16,7 +16,7 @@ struct ToggleVietnameseIntent: SetValueIntent {
 }
 
 struct SwitchInputMethodIntent: AppIntent {
-    static let title: LocalizedStringResource = "Chuyển kiểu gõ Telex / VNI"
+    static let title: LocalizedStringResource = "intent.switchInputMethod.title"
 
     func perform() async throws -> some IntentResult {
         let store = SharedSettingsStore.shared
@@ -26,9 +26,9 @@ struct SwitchInputMethodIntent: AppIntent {
 }
 
 struct ToggleReverseMouseScrollIntent: SetValueIntent {
-    static let title: LocalizedStringResource = "Đảo cuộn chuột ngoài"
+    static let title: LocalizedStringResource = "intent.toggleReverseScroll.title"
 
-    @Parameter(title: "Đang bật")
+    @Parameter(title: "intent.param.enabled")
     var value: Bool
 
     func perform() async throws -> some IntentResult {
@@ -41,18 +41,18 @@ struct VietnameseToggleControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: "com.macpowertoys.control.vietnamese") {
             ControlWidgetToggle(
-                "Bộ gõ Việt",
+                L10n.string("control.vietnamese.title", bundle: .main),
                 isOn: SharedSettingsStore.shared.isVietnameseEnabled,
                 action: ToggleVietnameseIntent()
             ) { isEnabled in
                 Label(
-                    isEnabled ? "Tiếng Việt" : "Tiếng Anh",
+                    L10n.string(isEnabled ? "control.vietnamese.on" : "control.vietnamese.off", bundle: .main),
                     systemImage: isEnabled ? "character.textbox" : "keyboard"
                 )
             }
         }
-        .displayName("Bật/Tắt Tiếng Việt")
-        .description("Bật hoặc tắt nhanh bộ gõ Tiếng Việt từ Control Center.")
+        .displayName("control.vietnamese.displayName")
+        .description("control.vietnamese.description")
     }
 }
 
@@ -64,8 +64,8 @@ struct InputMethodControl: ControlWidget {
                 Label(method.displayName, systemImage: "keyboard.badge.ellipsis")
             }
         }
-        .displayName("Kiểu gõ (Telex / VNI)")
-        .description("Chuyển nhanh giữa kiểu gõ Telex và VNI.")
+        .displayName("control.inputMethod.displayName")
+        .description("control.inputMethod.description")
     }
 }
 
@@ -73,18 +73,18 @@ struct ReverseMouseScrollControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: "com.macpowertoys.control.reverseScroll") {
             ControlWidgetToggle(
-                "Cuộn chuột ngoài",
+                L10n.string("control.reverseScroll.title", bundle: .main),
                 isOn: SharedSettingsStore.shared.reverseMouseScroll,
                 action: ToggleReverseMouseScrollIntent()
             ) { isReversed in
                 Label(
-                    isReversed ? "Đảo cuộn: Bật" : "Đảo cuộn: Tắt",
+                    L10n.string(isReversed ? "control.reverseScroll.on" : "control.reverseScroll.off", bundle: .main),
                     systemImage: "computermouse"
                 )
             }
         }
-        .displayName("Đảo cuộn chuột ngoài")
-        .description("Đảo chiều cuộn cho chuột ngoài mà vẫn giữ nguyên Trackpad.")
+        .displayName("control.reverseScroll.displayName")
+        .description("control.reverseScroll.description")
     }
 }
 

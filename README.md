@@ -27,3 +27,11 @@ open build/Build/Products/Debug/MacPowerToys.app
 ```
 
 > **Lưu ý:** Để `CGEventTap` bắt phím & chuột toàn hệ thống, hãy cấp quyền **Accessibility (Trợ năng)** cho `MacPowerToys` trong *System Settings → Privacy & Security → Accessibility*.
+
+> **Giữ quyền Trợ năng qua các lần build:** mặc định app được ký ad-hoc nên mỗi lần build macOS coi là app mới và đòi cấp quyền lại. Để ký bằng chứng chỉ Apple Development của bạn:
+>
+> ```bash
+> cp Config/Signing.local.xcconfig.example Config/Signing.local.xcconfig
+> ```
+>
+> rồi điền Team ID (OU của chứng chỉ trong `security find-identity -v -p codesigning`). File này đã được gitignore.

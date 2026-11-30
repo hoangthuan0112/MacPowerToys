@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "PowerToysCore",
+    defaultLocalization: "en",
     platforms: [
         .macOS(.v15)
     ],
@@ -14,7 +15,10 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "PowerToysCore"
+            name: "PowerToysCore",
+            resources: [
+                .process("Resources")
+            ]
         ),
         .testTarget(
             name: "PowerToysCoreTests",
