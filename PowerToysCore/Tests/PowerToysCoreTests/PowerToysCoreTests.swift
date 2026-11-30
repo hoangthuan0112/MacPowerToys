@@ -298,6 +298,19 @@ struct PowerToysCoreTests {
         #expect(simulate("toans<l ") == "toasl ")
         // Backspace after double-key undo -> rawChars stays synced to undone word
         #expect(simulate("tess<t ") == "tet ")
+        // Mistyped extra tone key, Backspace it, then re-apply the tone -> tone comes back
+        #expect(simulate("caiss<s ") == "cái ")
+        #expect(simulate("tess<s ") == "té ")
+        #expect(simulate("vieetjj<j ") == "việt ")
+        #expect(simulate("ddd<d ") == "đ ")
+        #expect(simulate("dduwowcjj<j ") == "được ")
+        #expect(simulate("tieengs Vieetjj<j ") == "tiếng Việt ")
+        // Same flow in VNI
+        engine.inputMethod = .vni
+        #expect(simulate("cai11<1 ") == "cái ")
+        engine.inputMethod = .telex
+        // Literal keystrokes that don't replay to the same text stay literal
+        #expect(simulate("contr<x ") == "contx ")
     }
 
     @Test("CommunitySync decodes JSON and merges apps/macros without overriding dismissed or existing items")
