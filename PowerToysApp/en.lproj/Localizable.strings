@@ -1,7 +1,7 @@
 /* Window & Menu Bar */
-"settings.window.title" = "MacPowerToys Settings";
-"menubar.accessibility.vi" = "MacPowerToys: Vietnamese";
-"menubar.accessibility.en" = "MacPowerToys: English";
+"settings.window.title" = "Mac PowerToys Settings";
+"menubar.accessibility.vi" = "Mac PowerToys: Vietnamese";
+"menubar.accessibility.en" = "Mac PowerToys: English";
 "menubar.accessibilityBanner" = "Accessibility permission required…";
 "menubar.vietnameseIME" = "Vietnamese IME";
 "menubar.imeOptions" = "IME Options";
@@ -19,8 +19,8 @@
 "menubar.keyboardRemap" = "Key Remapping";
 "menubar.keyboardRulesCount" = "%@ (%d keys)";
 "menubar.keyboardNoRules" = "%@ (no keymap)";
-"menubar.openSettings" = "MacPowerToys Settings…";
-"menubar.quit" = "Quit MacPowerToys";
+"menubar.openSettings" = "Mac PowerToys Settings…";
+"menubar.quit" = "Quit Mac PowerToys";
 
 /* Settings Sections */
 "settings.section.general" = "General";
@@ -35,8 +35,8 @@
 "settings.general.language.section" = "Language";
 "settings.general.language.picker" = "App Language";
 "settings.general.startup.section" = "Startup";
-"settings.general.startup.launchAtLogin" = "Launch MacPowerToys at login";
-"settings.general.startup.requiresApproval" = "Please allow MacPowerToys in System Settings → Login Items.";
+"settings.general.startup.launchAtLogin" = "Launch Mac PowerToys at login";
+"settings.general.startup.requiresApproval" = "Please allow Mac PowerToys in System Settings → Login Items.";
 "settings.general.startup.openSettings" = "Open Settings…";
 "settings.general.startup.error" = "Unable to update: %@";
 "settings.general.permissions.section" = "System Permissions";
