@@ -13,20 +13,22 @@ struct PowerToysApp: App {
                 NSApp.activate(ignoringOtherApps: true)
                 openWindow(id: "settings")
             }
+            .environment(\.locale, appState.effectiveLocale)
         } label: {
             Image(systemName: "command")
-                .accessibilityLabel(appState.isVietnameseEnabled ? "MacPowerToys: Tiếng Việt" : "MacPowerToys: Tiếng Anh")
+                .accessibilityLabel(appState.isVietnameseEnabled ? L("menubar.accessibility.vi") : L("menubar.accessibility.en"))
         }
         .menuBarExtraStyle(.window)
 
-        Window("Cài đặt MacPowerToys", id: "settings") {
+        Window(L("settings.window.title"), id: "settings") {
             SettingsView(appState: appState)
+                .environment(\.locale, appState.effectiveLocale)
                 .onAppear {
                     NSApp.setActivationPolicy(.regular)
                 }
                 .onReceive(NotificationCenter.default.publisher(for: NSWindow.willCloseNotification)) { notification in
                     if let window = notification.object as? NSWindow,
-                       window.title == "Cài đặt MacPowerToys" {
+                       (window.identifier?.rawValue.contains("settings") == true || window.title == L("settings.window.title")) {
                         DispatchQueue.main.async {
                             NSApp.setActivationPolicy(.accessory)
                         }
@@ -50,7 +52,7 @@ private struct MenuBarPopoverView: View {
                     HStack(spacing: 8) {
                         Image(systemName: "exclamationmark.triangle.fill")
                             .foregroundStyle(.orange)
-                        Text("Cần cấp quyền Trợ năng...")
+                        Text(L("menubar.accessibilityBanner"))
                             .font(.system(size: 13, weight: .medium))
                         Spacer()
                         Image(systemName: "chevron.right")
@@ -68,7 +70,7 @@ private struct MenuBarPopoverView: View {
 
             // Header: like "Wi-Fi" + Switch
             HStack {
-                Text("Bộ gõ Tiếng Việt")
+                Text(L("menubar.vietnameseIME"))
                     .font(.system(size: 13, weight: .semibold))
                 Spacer()
                 Toggle("", isOn: $appState.isVietnameseEnabled)
@@ -84,7 +86,7 @@ private struct MenuBarPopoverView: View {
 
             // Section 1: Bộ gõ
             VStack(alignment: .leading, spacing: 2) {
-                Text("Tùy chọn bộ gõ")
+                Text(L("menubar.imeOptions"))
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 14)
@@ -92,7 +94,7 @@ private struct MenuBarPopoverView: View {
                     .padding(.bottom, 2)
 
                 MenuPopoverPickerRow(
-                    title: "Kiểu gõ",
+                    title: L("menubar.inputMethod"),
                     systemImage: "keyboard",
                     tint: .blue,
                     selection: $appState.inputMethod,
@@ -101,7 +103,7 @@ private struct MenuBarPopoverView: View {
                 )
 
                 MenuPopoverPickerRow(
-                    title: "Bảng mã",
+                    title: L("menubar.encoding"),
                     systemImage: "textformat.abc",
                     tint: .indigo,
                     selection: $appState.characterEncoding,
@@ -110,14 +112,14 @@ private struct MenuBarPopoverView: View {
                 )
 
                 MenuPopoverToggleRow(
-                    title: "Gõ tắt (Macro)",
+                    title: L("menubar.macros"),
                     systemImage: "text.badge.plus",
                     tint: .purple,
                     isOn: $appState.macrosEnabled
                 )
 
                 MenuPopoverToggleRow(
-                    title: "Game Mode (Enter để chat)",
+                    title: L("menubar.gameMode"),
                     systemImage: "gamecontroller.fill",
                     tint: .pink,
                     isOn: $appState.gameModeEnabled
@@ -130,64 +132,69 @@ private struct MenuBarPopoverView: View {
 
             // Section 2: Chuột
             VStack(alignment: .leading, spacing: 2) {
-                HStack {
-                    Text("Chuột ngoài")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(.secondary)
-                    Spacer()
-                    if let firstMouse = appState.connectedExternalMice.first {
-                        Text(appState.connectedExternalMice.count > 1
-                             ? "\(firstMouse.name) +\(appState.connectedExternalMice.count - 1)"
-                             : firstMouse.name)
-                            .font(.system(size: 11))
-                            .foregroundStyle(.tertiary)
-                            .lineLimit(1)
-                    }
-                }
-                .padding(.horizontal, 14)
-                .padding(.top, 8)
-                .padding(.bottom, 2)
+                MenuPopoverDeviceHeader(title: L("menubar.externalMouse"), deviceNames: appState.connectedExternalMice.map(\.name))
 
                 if appState.connectedExternalMice.isEmpty {
-                    HStack(spacing: 10) {
-                        ZStack {
-                            Circle()
-                                .fill(Color.primary.opacity(0.10))
-                                .frame(width: 24, height: 24)
-                            Image(systemName: "computermouse.fill")
-                                .font(.system(size: 11, weight: .semibold))
-                                .foregroundStyle(.secondary)
-                        }
-
-                        Text("Chưa kết nối chuột ngoài")
-                            .font(.system(size: 13))
-                            .foregroundStyle(.secondary)
-
-                        Spacer()
-                    }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 5)
+                    MenuPopoverPlaceholderRow(systemImage: "computermouse.fill", text: L("menubar.noExternalMouse"))
                 } else {
                     MenuPopoverToggleRow(
-                        title: "Cuộn mượt (Smooth Scroll)",
+                        title: L("menubar.smoothScroll"),
                         systemImage: "computermouse.fill",
                         tint: .orange,
                         isOn: $appState.smoothScrollingEnabled
                     )
 
                     MenuPopoverToggleRow(
-                        title: "Đảo cuộn chuột ngoài",
+                        title: L("menubar.reverseMouseScroll"),
                         systemImage: "arrow.up.arrow.down",
                         tint: .orange,
                         isOn: $appState.reverseMouseScroll
                     )
 
                     MenuPopoverToggleRow(
-                        title: "Nút hông (Back / Forward)",
+                        title: L("menubar.mouseBackForward"),
                         systemImage: "arrow.left.arrow.right",
                         tint: .orange,
                         isOn: $appState.mouseButtonBackForward
                     )
+                }
+            }
+            .padding(.bottom, 4)
+
+            Divider()
+                .padding(.horizontal, 12)
+
+            // Section 3: Bàn phím ngoài
+            VStack(alignment: .leading, spacing: 2) {
+                MenuPopoverDeviceHeader(title: L("menubar.externalKeyboard"), deviceNames: appState.connectedExternalKeyboards.map(\.name))
+
+                if appState.connectedExternalKeyboards.isEmpty {
+                    MenuPopoverPlaceholderRow(systemImage: "keyboard", text: L("menubar.noExternalKeyboard"))
+                } else {
+                    MenuPopoverToggleRow(
+                        title: L("menubar.keyboardRemap"),
+                        systemImage: "command",
+                        tint: .teal,
+                        isOn: $appState.keyboardRemapEnabled
+                    )
+
+                    if appState.keyboardRemapEnabled {
+                        ForEach(appState.connectedExternalKeyboards) { keyboard in
+                            let ruleCount = appState.profile(for: keyboard)?.effectiveRules.count ?? 0
+                            MenuPopoverToggleRow(
+                                title: ruleCount > 0
+                                    ? L("menubar.keyboardRulesCount", keyboard.name, ruleCount)
+                                    : L("menubar.keyboardNoRules", keyboard.name),
+                                systemImage: "keyboard.fill",
+                                tint: .teal,
+                                isOn: Binding(
+                                    get: { ruleCount > 0 && (appState.profile(for: keyboard)?.isEnabled ?? false) },
+                                    set: { value in appState.updateProfile(for: keyboard) { $0.isEnabled = value } }
+                                )
+                            )
+                            .disabled(ruleCount == 0)
+                        }
+                    }
                 }
             }
             .padding(.bottom, 4)
@@ -201,7 +208,7 @@ private struct MenuBarPopoverView: View {
                     openSettings()
                 } content: {
                     HStack {
-                        Text("Cài đặt MacPowerToys...")
+                        Text(L("menubar.openSettings"))
                             .font(.system(size: 13))
                         Spacer()
                         Text("⌘,")
@@ -219,7 +226,7 @@ private struct MenuBarPopoverView: View {
                     NSApplication.shared.terminate(nil)
                 } content: {
                     HStack {
-                        Text("Thoát MacPowerToys")
+                        Text(L("menubar.quit"))
                             .font(.system(size: 13))
                         Spacer()
                         Text("⌘Q")
@@ -233,6 +240,55 @@ private struct MenuBarPopoverView: View {
             .padding(.vertical, 6)
         }
         .frame(width: 300)
+    }
+}
+
+private struct MenuPopoverDeviceHeader: View {
+    let title: String
+    let deviceNames: [String]
+
+    var body: some View {
+        HStack {
+            Text(title)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(.secondary)
+            Spacer()
+            if let first = deviceNames.first {
+                Text(deviceNames.count > 1 ? "\(first) +\(deviceNames.count - 1)" : first)
+                    .font(.system(size: 11))
+                    .foregroundStyle(.tertiary)
+                    .lineLimit(1)
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.top, 8)
+        .padding(.bottom, 2)
+    }
+}
+
+private struct MenuPopoverPlaceholderRow: View {
+    let systemImage: String
+    let text: String
+
+    var body: some View {
+        HStack(spacing: 10) {
+            ZStack {
+                Circle()
+                    .fill(Color.primary.opacity(0.10))
+                    .frame(width: 24, height: 24)
+                Image(systemName: systemImage)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.secondary)
+            }
+
+            Text(text)
+                .font(.system(size: 13))
+                .foregroundStyle(.secondary)
+
+            Spacer()
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 5)
     }
 }
 

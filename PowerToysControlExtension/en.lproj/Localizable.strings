@@ -1,0 +1,19 @@
+"intent.toggleVietnamese.title" = "Toggle Vietnamese IME";
+"intent.switchInputMethod.title" = "Switch Input Method (Telex / VNI)";
+"intent.toggleReverseScroll.title" = "Reverse External Mouse Scroll";
+"intent.param.enabled" = "Enabled";
+
+"control.vietnamese.title" = "Vietnamese IME";
+"control.vietnamese.on" = "Vietnamese";
+"control.vietnamese.off" = "English";
+"control.vietnamese.displayName" = "Toggle Vietnamese IME";
+"control.vietnamese.description" = "Quickly enable or disable Vietnamese IME from Control Center.";
+
+"control.inputMethod.displayName" = "Input Method (Telex / VNI)";
+"control.inputMethod.description" = "Quickly switch between Telex and VNI input methods.";
+
+"control.reverseScroll.title" = "External Mouse Scroll";
+"control.reverseScroll.on" = "Reverse Scroll: On";
+"control.reverseScroll.off" = "Reverse Scroll: Off";
+"control.reverseScroll.displayName" = "Reverse External Mouse Scroll";
+"control.reverseScroll.description" = "Reverse scroll direction for external mice while keeping Trackpad natural.";

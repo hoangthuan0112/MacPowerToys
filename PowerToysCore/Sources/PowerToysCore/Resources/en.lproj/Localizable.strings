@@ -1,0 +1,23 @@
+"language.system" = "Follow System";
+
+"inputMethod.telex" = "Telex";
+"inputMethod.vni" = "VNI";
+"inputMethod.viqr" = "VIQR";
+"inputMethod.simpleTelex" = "Simple Telex";
+"inputMethod.mixed" = "Telex + VNI";
+"inputMethod.custom" = "Custom";
+
+"encoding.unicode" = "Unicode";
+"encoding.vniWindows" = "VNI Windows";
+"encoding.tcvn3" = "TCVN3";
+"encoding.viqr" = "VIQR";
+"encoding.unicodeNFD" = "Unicode NFD";
+"encoding.cp1258" = "Windows CP1258";
+
+"toneStyle.modern" = "Modern (òa, úy)";
+"toneStyle.traditional" = "Traditional (oà, uý)";
+
+"preset.windowsLayout" = "Windows → Mac Layout (swap Alt ↔ Win)";
+"preset.capsEscape" = "Caps Lock → Escape";
+"preset.capsControl" = "Caps Lock → Control";
+"preset.menuFn" = "Menu Key → Fn / Globe";

@@ -7,6 +7,16 @@ import WidgetKit
 
 @MainActor
 final class AppState: ObservableObject {
+    @Published var appLanguage: AppLanguage {
+        didSet {
+            guard !isReloading else { return }
+            settings.appLanguage = appLanguage
+            ControlCenter.shared.reloadAllControls()
+        }
+    }
+    var effectiveLocale: Locale {
+        Locale(identifier: L10n.resolvedLanguageCode(for: appLanguage))
+    }
     @Published var isVietnameseEnabled: Bool {
         didSet {
             guard !isReloading else { return }
@@ -117,6 +127,26 @@ final class AppState: ObservableObject {
         }
     }
 
+    // External keyboard remap
+    @Published var keyboardRemapEnabled: Bool {
+        didSet {
+            guard !isReloading else { return }
+            settings.keyboardRemapEnabled = keyboardRemapEnabled
+            applyKeyboardRemap()
+        }
+    }
+    @Published var keyboardProfiles: [KeyboardProfile] {
+        didSet {
+            guard !isReloading else { return }
+            settings.keyboardProfiles = keyboardProfiles
+            applyKeyboardRemap()
+        }
+    }
+    @Published var connectedExternalKeyboards: [ConnectedKeyboardDevice] = []
+    @Published var keyboardRemapStatus: String?
+    @Published var hasGlobalUserKeyMapping = false
+    @Published var isKarabinerRunning = false
+
     @Published var hasAccessibilityPermission: Bool = false
     @Published var connectedExternalMice: [ConnectedMouseDevice] = []
     @Published var isSyncingCommunity: Bool = false
@@ -125,11 +155,14 @@ final class AppState: ObservableObject {
     private let settings = SharedSettingsStore.shared
     private let hookManager = InputHookManager()
     private let hidMonitor = HIDDeviceMonitor()
+    private let keyboardRemapper = KeyboardRemapManager()
+    private var terminateObserver: NSObjectProtocol?
     private var darwinObserverRegistered = false
     private var isReloading = false
     private var permissionTimer: Timer?
 
     init() {
+        self.appLanguage = settings.appLanguage
         self.isVietnameseEnabled = settings.isVietnameseEnabled
         self.inputMethod = settings.inputMethod
         self.characterEncoding = settings.characterEncoding
@@ -146,7 +179,10 @@ final class AppState: ObservableObject {
         self.mouseScrollSpeed = settings.mouseScrollSpeed
         self.mouseButtonBackForward = settings.mouseButtonBackForward
         self.autoSyncCommunityEnabled = settings.autoSyncCommunityEnabled
+        self.keyboardRemapEnabled = settings.keyboardRemapEnabled
+        self.keyboardProfiles = settings.keyboardProfiles
         refreshAccessibilityAndHook()
+        setUpKeyboardRemap()
         startHIDMonitoring()
         registerDarwinObserver()
         scheduleAutoSyncIfNeeded()
@@ -155,6 +191,11 @@ final class AppState: ObservableObject {
     private func startHIDMonitoring() {
         hidMonitor.onDevicesChanged = { [weak self] devices in
             self?.connectedExternalMice = devices
+        }
+        hidMonitor.onKeyboardsChanged = { [weak self] keyboards in
+            guard let self else { return }
+            self.connectedExternalKeyboards = keyboards
+            self.applyKeyboardRemap()
         }
         hidMonitor.start()
     }
@@ -187,6 +228,7 @@ final class AppState: ObservableObject {
     func reloadFromSharedSettings() {
         isReloading = true
         defer { isReloading = false }
+        appLanguage = settings.appLanguage
         isVietnameseEnabled = settings.isVietnameseEnabled
         inputMethod = settings.inputMethod
         characterEncoding = settings.characterEncoding
@@ -203,7 +245,82 @@ final class AppState: ObservableObject {
         mouseScrollSpeed = settings.mouseScrollSpeed
         mouseButtonBackForward = settings.mouseButtonBackForward
         autoSyncCommunityEnabled = settings.autoSyncCommunityEnabled
+        keyboardRemapEnabled = settings.keyboardRemapEnabled
+        keyboardProfiles = settings.keyboardProfiles
         hookManager.syncFromSettings()
+        applyKeyboardRemap()
+    }
+
+    // MARK: - External Keyboard Remap
+
+    private func setUpKeyboardRemap() {
+        keyboardRemapper.onStatusChanged = { [weak self] status in
+            self?.keyboardRemapStatus = status
+        }
+        terminateObserver = NotificationCenter.default.addObserver(
+            forName: NSApplication.willTerminateNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated {
+                // Prototype policy: mappings only live while the app runs.
+                self?.keyboardRemapper.clearAllSynchronously()
+            }
+        }
+        refreshKeyboardRemapConflicts()
+    }
+
+    func refreshKeyboardRemapConflicts() {
+        isKarabinerRunning = KeyboardRemapManager.isKarabinerRunning()
+        Task.detached(priority: .utility) { [weak self] in
+            let hasGlobal = KeyboardRemapManager.hasGlobalUserKeyMapping()
+            await MainActor.run { self?.hasGlobalUserKeyMapping = hasGlobal }
+        }
+    }
+
+    private func applyKeyboardRemap() {
+        keyboardRemapper.apply(
+            enabled: keyboardRemapEnabled,
+            profiles: keyboardProfiles,
+            keyboards: connectedExternalKeyboards
+        )
+    }
+
+    func reapplyKeyboardRemap() {
+        keyboardRemapper.reapplyAll()
+    }
+
+    func profile(for keyboard: ConnectedKeyboardDevice) -> KeyboardProfile? {
+        keyboardProfiles.first { $0.deviceKey == keyboard.deviceKey }
+    }
+
+    func updateProfile(for keyboard: ConnectedKeyboardDevice, _ mutate: (inout KeyboardProfile) -> Void) {
+        let index = keyboardProfiles.firstIndex(where: { $0.deviceKey == keyboard.deviceKey })
+        var profile = index.map { keyboardProfiles[$0] }
+            ?? KeyboardProfile(deviceKey: keyboard.deviceKey, deviceName: keyboard.name)
+        let wasActive = Self.isActive(profile)
+        mutate(&profile)
+
+        // Turning a keyboard on (or giving it its first rule) should take effect right away,
+        // even if the global switch is still off. The global switch stays a quick "pause all".
+        if !wasActive && Self.isActive(profile) && !keyboardRemapEnabled {
+            keyboardRemapEnabled = true
+        }
+
+        if let index {
+            keyboardProfiles[index] = profile
+        } else {
+            keyboardProfiles.append(profile)
+        }
+    }
+
+    private static func isActive(_ profile: KeyboardProfile) -> Bool {
+        profile.isEnabled && !profile.effectiveRules.isEmpty
+    }
+
+    func resetKeyboard(_ keyboard: ConnectedKeyboardDevice) {
+        keyboardProfiles.removeAll { $0.deviceKey == keyboard.deviceKey }
+        keyboardRemapper.reset(keyboard: keyboard)
     }
 
     // MARK: - List Management & Community Sync
@@ -303,15 +420,15 @@ final class AppState: ObservableObject {
             settings.lastCommunitySyncDate = Date()
 
             var parts: [String] = []
-            if excludedMerge.addedCount > 0 { parts.append("+\(excludedMerge.addedCount) app loại trừ") }
-            if gameMerge.addedCount > 0 { parts.append("+\(gameMerge.addedCount) game") }
-            if macroAdded > 0 { parts.append("+\(macroAdded) gõ tắt") }
+            if excludedMerge.addedCount > 0 { parts.append(L("sync.added.excludedApps", excludedMerge.addedCount)) }
+            if gameMerge.addedCount > 0 { parts.append(L("sync.added.games", gameMerge.addedCount)) }
+            if macroAdded > 0 { parts.append(L("sync.added.macros", macroAdded)) }
 
             communitySyncStatus = parts.isEmpty
-                ? "Đã cập nhật mới nhất từ GitHub"
-                : "Đã đồng bộ: \(parts.joined(separator: ", "))"
+                ? L("sync.upToDate")
+                : L("sync.synced", parts.joined(separator: ", "))
         } catch {
-            communitySyncStatus = "Không thể đồng bộ: \(error.localizedDescription)"
+            communitySyncStatus = L("sync.failed", error.localizedDescription)
         }
     }
 
@@ -331,10 +448,10 @@ final class AppState: ObservableObject {
             let merge = CommunitySync.mergeMacros(existing: macros, incoming: decoded)
             macros = merge.merged
             communitySyncStatus = merge.addedCount > 0
-                ? "Đã nhập +\(merge.addedCount) từ gõ tắt"
-                : "Không có từ gõ tắt mới để nhập"
+                ? L("import.macros.added", merge.addedCount)
+                : L("import.macros.none")
         } else {
-            communitySyncStatus = "File JSON gõ tắt không hợp lệ"
+            communitySyncStatus = L("import.macros.invalid")
         }
     }
 
@@ -346,18 +463,18 @@ final class AppState: ObservableObject {
     func importAppsFromFile(kind: AppListKind) {
         guard let data = openJSONData() else { return }
         guard let decoded = try? CommunitySync.decodeApps(from: data) else {
-            communitySyncStatus = "File JSON danh sách app không hợp lệ"
+            communitySyncStatus = L("import.apps.invalid")
             return
         }
         switch kind {
         case .excluded:
             let merge = CommunitySync.mergeApps(existing: excludedApps, incoming: decoded, dismissedIDs: [])
             excludedApps = merge.merged
-            communitySyncStatus = "Đã nhập +\(merge.addedCount) app loại trừ"
+            communitySyncStatus = L("import.apps.excludedAdded", merge.addedCount)
         case .game:
             let merge = CommunitySync.mergeApps(existing: gameApps, incoming: decoded, dismissedIDs: [])
             gameApps = merge.merged
-            communitySyncStatus = "Đã nhập +\(merge.addedCount) game"
+            communitySyncStatus = L("import.apps.gameAdded", merge.addedCount)
         }
     }
 

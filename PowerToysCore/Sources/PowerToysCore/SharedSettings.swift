@@ -10,12 +10,12 @@ public enum InputMethod: String, Codable, CaseIterable, Sendable {
 
     public var displayName: String {
         switch self {
-        case .telex: return "Gõ Telex"
-        case .vni: return "Gõ VNI"
-        case .viqr: return "Gõ VIQR"
-        case .simpleTelex: return "Gõ Telex đơn giản"
-        case .mixed: return "Gõ trộn Telex + VNI"
-        case .custom: return "Gõ theo tự định nghĩa"
+        case .telex: return L10n.core("inputMethod.telex")
+        case .vni: return L10n.core("inputMethod.vni")
+        case .viqr: return L10n.core("inputMethod.viqr")
+        case .simpleTelex: return L10n.core("inputMethod.simpleTelex")
+        case .mixed: return L10n.core("inputMethod.mixed")
+        case .custom: return L10n.core("inputMethod.custom")
         }
     }
 }
@@ -30,12 +30,12 @@ public enum CharacterEncoding: String, Codable, CaseIterable, Sendable {
 
     public var displayName: String {
         switch self {
-        case .unicode: return "Mã Unicode"
-        case .vniWindows: return "Mã VNI"
-        case .tcvn3: return "Mã TCVN3"
-        case .viqr: return "Mã VIQR"
-        case .unicodeNFD: return "Mã Unicode Tổ hợp"
-        case .cp1258: return "Mã Việt Nam CP1258"
+        case .unicode: return L10n.core("encoding.unicode")
+        case .vniWindows: return L10n.core("encoding.vniWindows")
+        case .tcvn3: return L10n.core("encoding.tcvn3")
+        case .viqr: return L10n.core("encoding.viqr")
+        case .unicodeNFD: return L10n.core("encoding.unicodeNFD")
+        case .cp1258: return L10n.core("encoding.cp1258")
         }
     }
 }
@@ -83,8 +83,8 @@ public enum TonePlacementStyle: String, Codable, CaseIterable, Sendable {
 
     public var displayName: String {
         switch self {
-        case .modern: return "Hiện đại (òa, úy)"
-        case .traditional: return "Cổ điển (oà, uý)"
+        case .modern: return L10n.core("toneStyle.modern")
+        case .traditional: return L10n.core("toneStyle.traditional")
         }
     }
 }
@@ -149,6 +149,10 @@ public final class SharedSettingsStore: @unchecked Sendable {
         static let dismissedGameAppIDs = "powertoys.dismissedGameAppIDs"
         static let autoSyncCommunityEnabled = "powertoys.autoSyncCommunityEnabled"
         static let lastCommunitySyncDate = "powertoys.lastCommunitySyncDate"
+        static let keyboardRemapEnabled = "powertoys.keyboardRemapEnabled"
+        static let keyboardProfiles = "powertoys.keyboardProfiles"
+        static let appliedKeyboardRemapDeviceKeys = "powertoys.appliedKeyboardRemapDeviceKeys"
+        static let appLanguage = "powertoys.appLanguage"
     }
 
     private let defaults: UserDefaults
@@ -158,6 +162,22 @@ public final class SharedSettingsStore: @unchecked Sendable {
             self.defaults = defaults
         } else {
             self.defaults = UserDefaults(suiteName: Self.appGroupSuiteName) ?? .standard
+        }
+    }
+
+    // MARK: - General
+
+    public var appLanguage: AppLanguage {
+        get {
+            guard let raw = defaults.string(forKey: Keys.appLanguage),
+                  let language = AppLanguage(rawValue: raw) else {
+                return .system
+            }
+            return language
+        }
+        set {
+            defaults.set(newValue.rawValue, forKey: Keys.appLanguage)
+            postDarwinNotification()
         }
     }
 
@@ -369,6 +389,38 @@ public final class SharedSettingsStore: @unchecked Sendable {
             defaults.set(newValue, forKey: Keys.mouseButtonBackForward)
             postDarwinNotification()
         }
+    }
+
+    // MARK: - External Keyboard Remap
+
+    public var keyboardRemapEnabled: Bool {
+        get { defaults.bool(forKey: Keys.keyboardRemapEnabled) }
+        set {
+            defaults.set(newValue, forKey: Keys.keyboardRemapEnabled)
+            postDarwinNotification()
+        }
+    }
+
+    public var keyboardProfiles: [KeyboardProfile] {
+        get {
+            guard let data = defaults.data(forKey: Keys.keyboardProfiles),
+                  let decoded = try? JSONDecoder().decode([KeyboardProfile].self, from: data) else {
+                return []
+            }
+            return decoded
+        }
+        set {
+            if let data = try? JSONEncoder().encode(newValue) {
+                defaults.set(data, forKey: Keys.keyboardProfiles)
+                postDarwinNotification()
+            }
+        }
+    }
+
+    /// Device keys that currently carry a mapping pushed by the app. Used to clean up after a crash.
+    public var appliedKeyboardRemapDeviceKeys: Set<String> {
+        get { Set(defaults.stringArray(forKey: Keys.appliedKeyboardRemapDeviceKeys) ?? []) }
+        set { defaults.set(Array(newValue).sorted(), forKey: Keys.appliedKeyboardRemapDeviceKeys) }
     }
 
     // MARK: - Community Sync & Dismissed IDs

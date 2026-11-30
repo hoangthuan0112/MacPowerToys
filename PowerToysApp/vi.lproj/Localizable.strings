@@ -1,0 +1,167 @@
+/* Window & Menu Bar */
+"settings.window.title" = "Cài đặt MacPowerToys";
+"menubar.accessibility.vi" = "MacPowerToys: Tiếng Việt";
+"menubar.accessibility.en" = "MacPowerToys: Tiếng Anh";
+"menubar.accessibilityBanner" = "Cần cấp quyền Trợ năng…";
+"menubar.vietnameseIME" = "Bộ gõ Tiếng Việt";
+"menubar.imeOptions" = "Tùy chọn bộ gõ";
+"menubar.inputMethod" = "Kiểu gõ";
+"menubar.encoding" = "Bảng mã";
+"menubar.macros" = "Gõ tắt (Macro)";
+"menubar.gameMode" = "Game Mode (Enter để chat)";
+"menubar.externalMouse" = "Chuột ngoài";
+"menubar.noExternalMouse" = "Chưa kết nối chuột ngoài";
+"menubar.smoothScroll" = "Cuộn mượt (Smooth Scroll)";
+"menubar.reverseMouseScroll" = "Đảo chiều cuộn";
+"menubar.mouseBackForward" = "Nút hông (Back / Forward)";
+"menubar.externalKeyboard" = "Bàn phím rời";
+"menubar.noExternalKeyboard" = "Chưa kết nối bàn phím rời";
+"menubar.keyboardRemap" = "Đổi phím (Keymap)";
+"menubar.keyboardRulesCount" = "%@ (%d phím)";
+"menubar.keyboardNoRules" = "%@ (chưa có keymap)";
+"menubar.openSettings" = "Cài đặt MacPowerToys…";
+"menubar.quit" = "Thoát MacPowerToys";
+
+/* Settings Sections */
+"settings.section.general" = "Cài đặt chung";
+"settings.section.keyboard" = "Bộ gõ Tiếng Việt";
+"settings.section.mouse" = "Chuột ngoài";
+"settings.section.externalKeyboard" = "Bàn phím rời";
+"settings.section.macros" = "Gõ tắt (Macro)";
+"settings.section.excludedApps" = "Loại trừ App";
+"settings.section.gameMode" = "Game Mode";
+
+/* General Tab */
+"settings.general.language.section" = "Ngôn ngữ";
+"settings.general.language.picker" = "Ngôn ngữ ứng dụng";
+"settings.general.startup.section" = "Khởi động";
+"settings.general.startup.launchAtLogin" = "Mở MacPowerToys khi đăng nhập";
+"settings.general.startup.requiresApproval" = "Cần cho phép MacPowerToys trong Mục đăng nhập của Cài đặt hệ thống.";
+"settings.general.startup.openSettings" = "Mở Cài đặt…";
+"settings.general.startup.error" = "Không thể thay đổi: %@";
+"settings.general.permissions.section" = "Quyền hệ thống";
+"settings.general.permissions.accessibility" = "Trợ năng (Accessibility)";
+"settings.general.permissions.granted" = "Đã cấp quyền";
+"settings.general.permissions.required" = "Cần cấp quyền để bắt phím và chuột";
+"settings.general.permissions.recheck" = "Kiểm tra lại";
+"settings.general.permissions.grant" = "Cấp quyền…";
+"settings.general.community.section" = "Danh sách cộng đồng";
+"settings.general.community.autoSync" = "Tự động đồng bộ từ GitHub (mỗi 24h)";
+"settings.general.community.description" = "Cập nhật danh sách app loại trừ và game do cộng đồng đóng góp.";
+"settings.general.community.syncNow" = "Đồng bộ ngay";
+"settings.general.about.section" = "Giới thiệu";
+"settings.general.about.version" = "Phiên bản";
+"settings.general.about.author" = "Tác giả";
+"settings.general.about.sourceCode" = "Mã nguồn";
+
+/* Keyboard Tab */
+"settings.keyboard.enable" = "Bật bộ gõ Tiếng Việt";
+"settings.keyboard.inputMethod" = "Kiểu gõ";
+"settings.keyboard.encoding" = "Bảng mã";
+"settings.keyboard.toneStyle" = "Đặt dấu";
+"settings.keyboard.customKeys" = "Phím tự định nghĩa";
+"settings.keyboard.key.acute" = "Sắc";
+"settings.keyboard.key.grave" = "Huyền";
+"settings.keyboard.key.hook" = "Hỏi";
+"settings.keyboard.key.tilde" = "Ngã";
+"settings.keyboard.key.dot" = "Nặng";
+"settings.keyboard.key.removeTone" = "Xóa";
+"settings.keyboard.key.circumflex" = "Mũ (^)";
+"settings.keyboard.key.horn" = "Móc";
+"settings.keyboard.key.breve" = "Trăng";
+"settings.keyboard.key.dStroke" = "Đ";
+"settings.keyboard.macros" = "Bật gõ tắt (Macro)";
+
+/* Mouse Tab */
+"settings.mouse.connected.section" = "Thiết bị chuột ngoài đang kết nối";
+"settings.mouse.connected.empty" = "Chưa phát hiện chuột ngoài (chỉ có Trackpad tích hợp)";
+"settings.mouse.scroll.section" = "Cuộn chuột ngoài (External Mouse)";
+"settings.mouse.scroll.smooth" = "Cuộn mượt chuột ngoài (Smooth Scrolling)";
+"settings.mouse.scroll.reverse" = "Đảo chiều cuộn chuột ngoài (giữ nguyên Trackpad)";
+"settings.mouse.scroll.speed" = "Tốc độ cuộn: %@";
+"settings.mouse.buttons.section" = "Nút phụ trên chuột";
+"settings.mouse.buttons.backForward" = "Gán nút hông (Back / Forward) thành Cmd+[ và Cmd+]";
+
+/* External Keyboard Tab */
+"settings.extKeyboard.enable" = "Bật đổi phím (Keymap) cho bàn phím rời";
+"settings.extKeyboard.description" = "Áp dụng ở tầng HID theo từng bàn phím (VendorID:ProductID). Bàn phím tích hợp của MacBook không bị ảnh hưởng. Keymap được gỡ khi thoát app.";
+"settings.extKeyboard.warnings.section" = "Cảnh báo";
+"settings.extKeyboard.warnings.karabiner" = "Karabiner-Elements đang chạy: nó chiếm bàn phím qua thiết bị ảo nên keymap ở đây có thể không có tác dụng.";
+"settings.extKeyboard.warnings.globalMapping" = "Đã có UserKeyMapping toàn cục (hidutil/LaunchAgent). Keymap theo bàn phím sẽ thay thế nó trên bàn phím đó.";
+"settings.extKeyboard.connected.section" = "Bàn phím rời đang kết nối";
+"settings.extKeyboard.connected.empty" = "Chưa phát hiện bàn phím rời";
+"settings.extKeyboard.reapply" = "Áp dụng lại";
+"settings.extKeyboard.deleteRule" = "Xóa quy tắc";
+"settings.extKeyboard.noRules" = "Chưa có quy tắc nào";
+"settings.extKeyboard.addPreset" = "Thêm preset";
+"settings.extKeyboard.moreOptions" = "Thêm tùy chọn";
+"settings.extKeyboard.addRule" = "Thêm quy tắc…";
+"settings.extKeyboard.resetDialog.title" = "Khôi phục keymap mặc định cho “%@”?";
+"settings.extKeyboard.resetDialog.message" = "Tất cả quy tắc của bàn phím này sẽ bị xóa.";
+
+/* Macros Tab */
+"settings.macros.empty" = "Chưa có từ gõ tắt nào";
+"settings.macros.listHeader" = "Danh sách gõ tắt";
+"settings.macros.add" = "Thêm từ gõ tắt…";
+"settings.macros.loadPresets" = "Tải bộ mẫu cộng đồng";
+
+/* Excluded Apps & Game Mode */
+"settings.excludedApps.terminals" = "Tự tắt Tiếng Việt trong Terminal tích hợp (VS Code, Cursor, Xcode...)";
+"settings.excludedApps.listTitle" = "Ứng dụng đang loại trừ";
+"settings.excludedApps.empty" = "Chưa có ứng dụng nào bị loại trừ";
+"settings.excludedApps.sheet.title" = "Thêm ứng dụng loại trừ";
+"settings.excludedApps.sheet.message" = "Bộ gõ Tiếng Việt sẽ tự tắt khi ứng dụng này đang được dùng.";
+"settings.gameMode.enable" = "Bật Game Mode (tự bật Tiếng Việt khi nhấn Enter mở chat)";
+"settings.gameMode.description" = "Khi đang chơi các game bên dưới, bộ gõ tự tắt để phím skill (W, R, D, F...) hoạt động bình thường. Nhấn Enter để bật Tiếng Việt khi chat, và Enter hoặc Esc để tắt lại.";
+"settings.gameMode.listTitle" = "Danh sách Game áp dụng";
+"settings.gameMode.empty" = "Chưa có game nào được thêm";
+"settings.gameMode.sheet.title" = "Thêm game";
+"settings.gameMode.sheet.message" = "Bộ gõ tự tắt khi chơi game này, nhấn Enter để bật lại khi chat.";
+"settings.apps.add" = "Thêm ứng dụng…";
+"settings.apps.syncGithub" = "Đồng bộ từ GitHub";
+"settings.apps.resetDialog.title" = "Khôi phục danh sách mặc định?";
+"settings.apps.resetDialog.message" = "Danh sách hiện tại sẽ được thay bằng danh sách mặc định.";
+
+/* Common & Sheets */
+"settings.common.delete" = "Xóa";
+"settings.common.restoreDefaults" = "Khôi phục mặc định…";
+"settings.common.restore" = "Khôi phục";
+"settings.common.importJSON" = "Import JSON…";
+"settings.common.exportJSON" = "Export JSON…";
+"settings.common.cancel" = "Hủy";
+"settings.common.add" = "Thêm";
+"settings.common.replace" = "Thay thế";
+"settings.list.moreHelp" = "Đồng bộ, Import/Export…";
+"settings.addApp.application" = "Ứng dụng";
+"settings.addApp.choose" = "Chọn…";
+"settings.addApp.bundleID" = "Bundle ID";
+"settings.addApp.displayName" = "Tên hiển thị";
+"settings.addApp.duplicate" = "Ứng dụng này đã có trong danh sách.";
+"settings.addApp.panelPrompt" = "Chọn";
+"settings.addMacro.title" = "Thêm từ gõ tắt";
+"settings.addMacro.message" = "Gõ từ viết tắt rồi nhấn phím cách, bộ gõ sẽ thay bằng cụm từ đầy đủ.";
+"settings.addMacro.trigger" = "Từ viết tắt";
+"settings.addMacro.replacement" = "Thay thế bằng";
+"settings.addMacro.replacementPlaceholder" = "Việt Nam";
+"settings.addMacro.duplicate" = "“%@” đã tồn tại, nội dung cũ sẽ bị thay thế.";
+"settings.addRemap.title" = "Thêm quy tắc đổi phím";
+"settings.addRemap.message" = "Khi nhấn phím gốc trên bàn phím này, macOS sẽ nhận phím đích.";
+"settings.addRemap.fromKey" = "Phím gốc";
+"settings.addRemap.toKey" = "Đổi thành";
+"settings.addRemap.sameKey" = "Phím gốc và phím đích phải khác nhau.";
+"settings.addRemap.duplicate" = "Đã có quy tắc cho phím này, quy tắc cũ sẽ bị thay thế.";
+
+/* Sync & Import Status */
+"sync.added.excludedApps" = "+%d app loại trừ";
+"sync.added.games" = "+%d game";
+"sync.added.macros" = "+%d gõ tắt";
+"sync.upToDate" = "Đã cập nhật mới nhất từ GitHub";
+"sync.synced" = "Đã đồng bộ: %@";
+"sync.failed" = "Không thể đồng bộ: %@";
+"import.macros.added" = "Đã nhập +%d từ gõ tắt";
+"import.macros.none" = "Không có từ gõ tắt mới để nhập";
+"import.macros.invalid" = "File JSON gõ tắt không hợp lệ";
+"import.apps.invalid" = "File JSON danh sách app không hợp lệ";
+"import.apps.excludedAdded" = "Đã nhập +%d app loại trừ";
+"import.apps.gameAdded" = "Đã nhập +%d game";
+"keyboardRemap.applyFailed" = "Không áp dụng được keymap cho %@: %@";

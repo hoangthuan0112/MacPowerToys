@@ -1,0 +1,19 @@
+"intent.toggleVietnamese.title" = "Bật/Tắt Tiếng Việt";
+"intent.switchInputMethod.title" = "Chuyển kiểu gõ Telex / VNI";
+"intent.toggleReverseScroll.title" = "Đảo cuộn chuột ngoài";
+"intent.param.enabled" = "Đang bật";
+
+"control.vietnamese.title" = "Bộ gõ Tiếng Việt";
+"control.vietnamese.on" = "Tiếng Việt";
+"control.vietnamese.off" = "Tiếng Anh";
+"control.vietnamese.displayName" = "Bật/Tắt Tiếng Việt";
+"control.vietnamese.description" = "Bật hoặc tắt nhanh bộ gõ Tiếng Việt từ Control Center.";
+
+"control.inputMethod.displayName" = "Kiểu gõ (Telex / VNI)";
+"control.inputMethod.description" = "Chuyển nhanh giữa kiểu gõ Telex và VNI.";
+
+"control.reverseScroll.title" = "Đảo chiều cuộn chuột ngoài";
+"control.reverseScroll.on" = "Đảo cuộn: Bật";
+"control.reverseScroll.off" = "Đảo cuộn: Tắt";
+"control.reverseScroll.displayName" = "Đảo cuộn chuột ngoài";
+"control.reverseScroll.description" = "Đảo chiều cuộn cho chuột ngoài mà vẫn giữ nguyên Trackpad.";

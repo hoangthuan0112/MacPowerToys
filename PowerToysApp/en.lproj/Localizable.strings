@@ -1,0 +1,167 @@
+/* Window & Menu Bar */
+"settings.window.title" = "MacPowerToys Settings";
+"menubar.accessibility.vi" = "MacPowerToys: Vietnamese";
+"menubar.accessibility.en" = "MacPowerToys: English";
+"menubar.accessibilityBanner" = "Accessibility permission required…";
+"menubar.vietnameseIME" = "Vietnamese IME";
+"menubar.imeOptions" = "IME Options";
+"menubar.inputMethod" = "Input Method";
+"menubar.encoding" = "Encoding";
+"menubar.macros" = "Text Expansion (Macro)";
+"menubar.gameMode" = "Game Mode (Enter to chat)";
+"menubar.externalMouse" = "External Mouse";
+"menubar.noExternalMouse" = "No external mouse connected";
+"menubar.smoothScroll" = "Smooth Scrolling";
+"menubar.reverseMouseScroll" = "Reverse Scroll";
+"menubar.mouseBackForward" = "Side Buttons (Back / Forward)";
+"menubar.externalKeyboard" = "External Keyboard";
+"menubar.noExternalKeyboard" = "No external keyboard connected";
+"menubar.keyboardRemap" = "Key Remapping";
+"menubar.keyboardRulesCount" = "%@ (%d keys)";
+"menubar.keyboardNoRules" = "%@ (no keymap)";
+"menubar.openSettings" = "MacPowerToys Settings…";
+"menubar.quit" = "Quit MacPowerToys";
+
+/* Settings Sections */
+"settings.section.general" = "General";
+"settings.section.keyboard" = "Vietnamese IME";
+"settings.section.mouse" = "External Mouse";
+"settings.section.externalKeyboard" = "External Keyboard";
+"settings.section.macros" = "Text Expansion (Macro)";
+"settings.section.excludedApps" = "Excluded Apps";
+"settings.section.gameMode" = "Game Mode";
+
+/* General Tab */
+"settings.general.language.section" = "Language";
+"settings.general.language.picker" = "App Language";
+"settings.general.startup.section" = "Startup";
+"settings.general.startup.launchAtLogin" = "Launch MacPowerToys at login";
+"settings.general.startup.requiresApproval" = "Please allow MacPowerToys in System Settings → Login Items.";
+"settings.general.startup.openSettings" = "Open Settings…";
+"settings.general.startup.error" = "Unable to update: %@";
+"settings.general.permissions.section" = "System Permissions";
+"settings.general.permissions.accessibility" = "Accessibility";
+"settings.general.permissions.granted" = "Permission granted";
+"settings.general.permissions.required" = "Permission required to capture keyboard & mouse events";
+"settings.general.permissions.recheck" = "Re-check";
+"settings.general.permissions.grant" = "Grant Access…";
+"settings.general.community.section" = "Community Lists";
+"settings.general.community.autoSync" = "Auto-sync from GitHub (every 24h)";
+"settings.general.community.description" = "Updates community-contributed excluded apps and game lists.";
+"settings.general.community.syncNow" = "Sync Now";
+"settings.general.about.section" = "About";
+"settings.general.about.version" = "Version";
+"settings.general.about.author" = "Author";
+"settings.general.about.sourceCode" = "Source Code";
+
+/* Keyboard Tab */
+"settings.keyboard.enable" = "Enable Vietnamese IME";
+"settings.keyboard.inputMethod" = "Input Method";
+"settings.keyboard.encoding" = "Character Encoding";
+"settings.keyboard.toneStyle" = "Tone Placement";
+"settings.keyboard.customKeys" = "Custom Keys";
+"settings.keyboard.key.acute" = "Acute";
+"settings.keyboard.key.grave" = "Grave";
+"settings.keyboard.key.hook" = "Hook";
+"settings.keyboard.key.tilde" = "Tilde";
+"settings.keyboard.key.dot" = "Dot";
+"settings.keyboard.key.removeTone" = "Clear";
+"settings.keyboard.key.circumflex" = "Circumflex (^)";
+"settings.keyboard.key.horn" = "Horn";
+"settings.keyboard.key.breve" = "Breve";
+"settings.keyboard.key.dStroke" = "Đ";
+"settings.keyboard.macros" = "Enable Text Expansion (Macro)";
+
+/* Mouse Tab */
+"settings.mouse.connected.section" = "Connected External Mice";
+"settings.mouse.connected.empty" = "No external mouse detected (built-in Trackpad only)";
+"settings.mouse.scroll.section" = "External Mouse Scrolling";
+"settings.mouse.scroll.smooth" = "Smooth Scrolling for external mouse";
+"settings.mouse.scroll.reverse" = "Reverse external mouse scroll (keep Trackpad natural)";
+"settings.mouse.scroll.speed" = "Scroll speed: %@";
+"settings.mouse.buttons.section" = "Extra Mouse Buttons";
+"settings.mouse.buttons.backForward" = "Map side buttons (Back / Forward) to Cmd+[ and Cmd+]";
+
+/* External Keyboard Tab */
+"settings.extKeyboard.enable" = "Enable external keyboard keymap";
+"settings.extKeyboard.description" = "Applied at the HID layer per keyboard (VendorID:ProductID). Built-in MacBook keyboard is unaffected. Keymaps are cleared when the app quits.";
+"settings.extKeyboard.warnings.section" = "Warnings";
+"settings.extKeyboard.warnings.karabiner" = "Karabiner-Elements is running: it grabs keyboards via a virtual device, so keymaps here may not take effect.";
+"settings.extKeyboard.warnings.globalMapping" = "A global UserKeyMapping (hidutil/LaunchAgent) is active. Per-keyboard keymaps will override it on that keyboard.";
+"settings.extKeyboard.connected.section" = "Connected External Keyboards";
+"settings.extKeyboard.connected.empty" = "No external keyboard detected";
+"settings.extKeyboard.reapply" = "Re-apply";
+"settings.extKeyboard.deleteRule" = "Delete rule";
+"settings.extKeyboard.noRules" = "No rules yet";
+"settings.extKeyboard.addPreset" = "Add Preset";
+"settings.extKeyboard.moreOptions" = "More options";
+"settings.extKeyboard.addRule" = "Add Rule…";
+"settings.extKeyboard.resetDialog.title" = "Restore default keymap for “%@”?";
+"settings.extKeyboard.resetDialog.message" = "All rules for this keyboard will be removed.";
+
+/* Macros Tab */
+"settings.macros.empty" = "No macros yet";
+"settings.macros.listHeader" = "Macro List";
+"settings.macros.add" = "Add Macro…";
+"settings.macros.loadPresets" = "Load Community Presets";
+
+/* Excluded Apps & Game Mode */
+"settings.excludedApps.terminals" = "Auto-disable Vietnamese in integrated Terminals (VS Code, Cursor, Xcode...)";
+"settings.excludedApps.listTitle" = "Excluded Applications";
+"settings.excludedApps.empty" = "No excluded applications yet";
+"settings.excludedApps.sheet.title" = "Add Excluded Application";
+"settings.excludedApps.sheet.message" = "Vietnamese IME will automatically turn off when this app is active.";
+"settings.gameMode.enable" = "Enable Game Mode (auto-enable Vietnamese when pressing Enter to chat)";
+"settings.gameMode.description" = "While playing the games below, Vietnamese IME automatically turns off so skill keys (W, R, D, F...) work normally. Press Enter to enable Vietnamese for chat, and Enter or Esc to turn it off again.";
+"settings.gameMode.listTitle" = "Games List";
+"settings.gameMode.empty" = "No games added yet";
+"settings.gameMode.sheet.title" = "Add Game";
+"settings.gameMode.sheet.message" = "IME turns off while playing this game; press Enter to re-enable for chat.";
+"settings.apps.add" = "Add Application…";
+"settings.apps.syncGithub" = "Sync from GitHub";
+"settings.apps.resetDialog.title" = "Restore default list?";
+"settings.apps.resetDialog.message" = "The current list will be replaced with the default list.";
+
+/* Common & Sheets */
+"settings.common.delete" = "Delete";
+"settings.common.restoreDefaults" = "Restore Defaults…";
+"settings.common.restore" = "Restore";
+"settings.common.importJSON" = "Import JSON…";
+"settings.common.exportJSON" = "Export JSON…";
+"settings.common.cancel" = "Cancel";
+"settings.common.add" = "Add";
+"settings.common.replace" = "Replace";
+"settings.list.moreHelp" = "Sync, Import/Export…";
+"settings.addApp.application" = "Application";
+"settings.addApp.choose" = "Choose…";
+"settings.addApp.bundleID" = "Bundle ID";
+"settings.addApp.displayName" = "Display Name";
+"settings.addApp.duplicate" = "This application is already in the list.";
+"settings.addApp.panelPrompt" = "Choose";
+"settings.addMacro.title" = "Add Macro";
+"settings.addMacro.message" = "Type the shortcut and press Space to expand it into the full phrase.";
+"settings.addMacro.trigger" = "Shortcut";
+"settings.addMacro.replacement" = "Replace with";
+"settings.addMacro.replacementPlaceholder" = "Vietnam";
+"settings.addMacro.duplicate" = "“%@” already exists; its replacement will be overwritten.";
+"settings.addRemap.title" = "Add Key Remap Rule";
+"settings.addRemap.message" = "When pressing the source key on this keyboard, macOS will receive the target key.";
+"settings.addRemap.fromKey" = "From Key";
+"settings.addRemap.toKey" = "To Key";
+"settings.addRemap.sameKey" = "Source and target keys must be different.";
+"settings.addRemap.duplicate" = "A rule for this key already exists and will be replaced.";
+
+/* Sync & Import Status */
+"sync.added.excludedApps" = "+%d excluded apps";
+"sync.added.games" = "+%d games";
+"sync.added.macros" = "+%d macros";
+"sync.upToDate" = "Already up to date with GitHub";
+"sync.synced" = "Synced: %@";
+"sync.failed" = "Sync failed: %@";
+"import.macros.added" = "Imported +%d macros";
+"import.macros.none" = "No new macros to import";
+"import.macros.invalid" = "Invalid macros JSON file";
+"import.apps.invalid" = "Invalid apps list JSON file";
+"import.apps.excludedAdded" = "Imported +%d excluded apps";
+"import.apps.gameAdded" = "Imported +%d games";
+"keyboardRemap.applyFailed" = "Failed to apply keymap for %@: %@";

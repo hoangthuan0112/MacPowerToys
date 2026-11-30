@@ -1,0 +1,4 @@
+// Copy to Config/Signing.local.xcconfig (gitignored) and fill in your Team ID.
+CODE_SIGN_IDENTITY = Apple Development
+CODE_SIGNING_REQUIRED = YES
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
