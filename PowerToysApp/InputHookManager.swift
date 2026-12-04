@@ -481,6 +481,13 @@ final class InputHookManager {
             || lower.contains("sublime")
             || lower.contains("positron")
             || lower.contains("nova")
+            // AI apps with a built-in terminal pane (Claude, ChatGPT/Codex, Gemini, Kiro, Trae, Qoder)
+            || lower.contains("anthropic")
+            || lower.contains("openai")
+            || lower.contains("gemini")
+            || lower.contains("kiro")
+            || lower.contains("trae")
+            || lower.contains("qoder")
     }
 
     private func isFocusInsideIntegratedTerminal(pid: pid_t) -> Bool {
