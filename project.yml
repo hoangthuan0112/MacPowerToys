@@ -10,6 +10,15 @@ options:
     - en
     - vi
 
+settings:
+  base:
+    # Bump MARKETING_VERSION by hand for a release. The build number
+    # (CFBundleVersion) is set from the git commit count at build time.
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Scripts/set-build-number.sh runs git and edits the built Info.plist.
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
 packages:
   PowerToysCore:
     path: PowerToysCore
@@ -24,6 +33,8 @@ targets:
       path: PowerToysApp/Info.plist
       properties:
         CFBundleDisplayName: Mac PowerToys
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSUIElement: true
     entitlements:
       path: PowerToysApp/PowerToysApp.entitlements
@@ -35,6 +46,13 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.macpowertoys.app
         SWIFT_VERSION: "6.0"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    postBuildScripts:
+      - name: Set build number from git
+        script: '"${SRCROOT}/Scripts/set-build-number.sh"'
+        basedOnDependencyAnalysis: false
+        # Declared as input so the script runs after Xcode writes the plist.
+        inputFiles:
+          - $(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)
     dependencies:
       - package: PowerToysCore
       - target: PowerToysControlExtension
@@ -47,6 +65,9 @@ targets:
       - path: PowerToysControlExtension
     info:
       path: PowerToysControlExtension/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
     entitlements:
       path: PowerToysControlExtension/PowerToysControlExtension.entitlements
     configFiles:
@@ -56,6 +77,13 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.macpowertoys.app.control
         SWIFT_VERSION: "6.0"
+    postBuildScripts:
+      - name: Set build number from git
+        script: '"${SRCROOT}/Scripts/set-build-number.sh"'
+        basedOnDependencyAnalysis: false
+        # Declared as input so the script runs after Xcode writes the plist.
+        inputFiles:
+          - $(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)
     dependencies:
       - package: PowerToysCore
       - sdk: WidgetKit.framework
