@@ -30,6 +30,9 @@ cd ..
 xcodegen generate
 xcodebuild -project MacPowerToys.xcodeproj -scheme MacPowerToys -configuration Debug -derivedDataPath build build
 open build/Build/Products/Debug/MacPowerToys.app
+
+# Hoặc build mọi bản có trong thư mục này một lần (thêm --pull để pull trước, --release cho Release)
+Scripts/build-all.sh
 ```
 
 > **Lưu ý:** Để `CGEventTap` bắt phím & chuột toàn hệ thống, hãy cấp quyền **Accessibility (Trợ năng)** cho `MacPowerToys` trong *System Settings → Privacy & Security → Accessibility*.
