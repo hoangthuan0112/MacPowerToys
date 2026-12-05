@@ -15,7 +15,8 @@ struct PowerToysApp: App {
             }
             .environment(\.locale, appState.effectiveLocale)
         } label: {
-            Image(systemName: "command")
+            // Each edition draws its own menu bar icon (see MenuBarIcon in its UI folder).
+            MenuBarIcon.image
                 .accessibilityLabel(appState.isVietnameseEnabled ? L("menubar.accessibility.vi") : L("menubar.accessibility.en"))
         }
         .menuBarExtraStyle(.window)
