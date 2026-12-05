@@ -35,6 +35,19 @@ open build/Build/Products/Debug/MacPowerToys.app
 Scripts/build-all.sh
 ```
 
+### Số phiên bản
+
+Phiên bản được tự sinh từ git mỗi lần build (`Scripts/set-version.sh`), không cần sửa tay:
+
+- **Version** `MAJOR.MINOR.PATCH`: `MAJOR.MINOR` lấy từ tag `vMAJOR.MINOR` mới nhất, `PATCH` là số commit kể từ tag đó. Chưa có tag thì dùng `MARKETING_VERSION` (`1.0`) trong `project.base.yml` và đếm từ commit đầu tiên.
+- **Build** là tổng số commit, luôn tăng.
+
+Muốn lên phiên bản mới thì gắn tag (phải lớn hơn `1.0`, ví dụ `v1.1`):
+
+```bash
+git tag v1.1 && git push origin v1.1
+```
+
 > **Lưu ý:** Để `CGEventTap` bắt phím & chuột toàn hệ thống, hãy cấp quyền **Accessibility (Trợ năng)** cho `MacPowerToys` trong *System Settings → Privacy & Security → Accessibility*.
 
 > **Giữ quyền Trợ năng qua các lần build:** mặc định app được ký ad-hoc nên mỗi lần build macOS coi là app mới và đòi cấp quyền lại. Để ký bằng chứng chỉ Apple Development của bạn:
