@@ -31,22 +31,6 @@ struct MenuBarPopoverView: View {
                     .padding(.vertical, 4)
             }
 
-            // Header: like "Wi-Fi" + Switch
-            HStack {
-                Text(L("menubar.vietnameseIME"))
-                    .font(.system(size: 13, weight: .semibold))
-                Spacer()
-                Toggle("", isOn: $appState.isVietnameseEnabled)
-                    .labelsHidden()
-                    .toggleStyle(.switch)
-                    .keyboardShortcut("v", modifiers: [.command, .shift])
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
-
-            Divider()
-                .padding(.horizontal, 12)
-
             // Section 1: Bộ gõ
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("menubar.imeOptions"))
@@ -55,6 +39,14 @@ struct MenuBarPopoverView: View {
                     .padding(.horizontal, 14)
                     .padding(.top, 8)
                     .padding(.bottom, 2)
+
+                MenuPopoverToggleRow(
+                    title: L("menubar.vietnameseIME"),
+                    systemImage: "character.textbox",
+                    tint: .blue,
+                    isOn: $appState.isVietnameseEnabled
+                )
+                .keyboardShortcut("v", modifiers: [.command, .shift])
 
                 MenuPopoverPickerRow(
                     title: L("menubar.inputMethod"),
