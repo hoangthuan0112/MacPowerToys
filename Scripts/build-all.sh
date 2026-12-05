@@ -58,12 +58,9 @@ build() {
 build "Native edition" "$ROOT"
 
 if [ -d "$PHOTONIX_EDITION" ]; then
-    if [ -d "$ROOT/../photonix/native/ios/PhotonixUI" ]; then
-        build "Photonix edition" "$PHOTONIX_EDITION"
-    else
-        FAILED=1
-        RESULTS+=("❌ Photonix edition: ../photonix is missing (clone it next to MacPowerToys)")
-    fi
+    # Its UI library comes from a licensed package registry; see its README
+    # for the one-time registry login.
+    build "Photonix edition" "$PHOTONIX_EDITION"
 else
     RESULTS+=("⏭️  Photonix edition: not checked out, skipped")
 fi
