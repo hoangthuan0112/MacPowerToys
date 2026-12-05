@@ -9,3 +9,6 @@ DerivedData/
 
 # Local code signing (Team ID)
 Config/Signing.local.xcconfig
+
+# Photonix edition: a separate private repository checked out here
+PhotonixEdition/

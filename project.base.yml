@@ -2,8 +2,9 @@
 # logic and the widget. It is not a project on its own; project.yml adds the
 # native user interface (PowerToysApp/NativeUI) on top of it.
 #
-# The Photonix edition lives in a separate, private repository that includes
-# this file and adds its own user interface instead.
+# The Photonix edition lives in a separate, private repository, checked out
+# as PhotonixEdition/ (ignored here), that includes this file and adds its own
+# user interface instead.
 name: MacPowerToys
 options:
   bundleIdPrefix: com.macpowertoys
