@@ -88,11 +88,44 @@ struct ReverseMouseScrollControl: ControlWidget {
     }
 }
 
+struct ToggleKeepAwakeIntent: SetValueIntent {
+    static let title: LocalizedStringResource = "intent.toggleKeepAwake.title"
+
+    @Parameter(title: "intent.param.enabled")
+    var value: Bool
+
+    func perform() async throws -> some IntentResult {
+        // The main app holds the power assertion; it picks this up via the Darwin notification.
+        SharedSettingsStore.shared.keepAwakeEnabled = value
+        return .result()
+    }
+}
+
+struct KeepAwakeControl: ControlWidget {
+    var body: some ControlWidgetConfiguration {
+        StaticControlConfiguration(kind: "com.macpowertoys.control.keepAwake") {
+            ControlWidgetToggle(
+                L10n.string("control.keepAwake.title", bundle: .main),
+                isOn: SharedSettingsStore.shared.keepAwakeEnabled,
+                action: ToggleKeepAwakeIntent()
+            ) { isAwake in
+                Label(
+                    L10n.string(isAwake ? "control.keepAwake.on" : "control.keepAwake.off", bundle: .main),
+                    systemImage: isAwake ? "cup.and.heat.waves.fill" : "cup.and.saucer"
+                )
+            }
+        }
+        .displayName("control.keepAwake.displayName")
+        .description("control.keepAwake.description")
+    }
+}
+
 @main
 struct PowerToysControlBundle: WidgetBundle {
     var body: some Widget {
         VietnameseToggleControl()
         InputMethodControl()
         ReverseMouseScrollControl()
+        KeepAwakeControl()
     }
 }

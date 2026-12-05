@@ -94,6 +94,34 @@ final class AppState: ObservableObject {
         }
     }
 
+    // Keep Awake
+    @Published var keepAwakeEnabled: Bool {
+        didSet {
+            guard !isReloading else { return }
+            settings.keepAwakeEnabled = keepAwakeEnabled
+            keepAwakeUntil = settings.keepAwakeUntil
+            applyKeepAwake()
+            ControlCenter.shared.reloadAllControls()
+        }
+    }
+    @Published var keepAwakeDisplayOn: Bool {
+        didSet {
+            guard !isReloading else { return }
+            settings.keepAwakeDisplayOn = keepAwakeDisplayOn
+            applyKeepAwake()
+        }
+    }
+    @Published var keepAwakeDuration: KeepAwakeDuration {
+        didSet {
+            guard !isReloading else { return }
+            settings.keepAwakeDuration = keepAwakeDuration
+            keepAwakeUntil = settings.keepAwakeUntil
+            applyKeepAwake()
+        }
+    }
+    /// End of the current Keep Awake period; nil while off or indefinite.
+    @Published private(set) var keepAwakeUntil: Date?
+
     // Mouse settings
     @Published var reverseMouseScroll: Bool {
         didSet {
@@ -173,6 +201,7 @@ final class AppState: ObservableObject {
     private let hookManager = InputHookManager()
     private let hidMonitor = HIDDeviceMonitor()
     private let keyboardRemapper = KeyboardRemapManager()
+    private let keepAwakeManager = KeepAwakeManager()
     private var terminateObserver: NSObjectProtocol?
     private var darwinObserverRegistered = false
     private var isReloading = false
@@ -191,6 +220,10 @@ final class AppState: ObservableObject {
         self.excludeIntegratedTerminals = settings.excludeIntegratedTerminals
         self.gameModeEnabled = settings.gameModeEnabled
         self.gameApps = settings.gameApps
+        self.keepAwakeEnabled = settings.keepAwakeEnabled
+        self.keepAwakeDisplayOn = settings.keepAwakeDisplayOn
+        self.keepAwakeDuration = settings.keepAwakeDuration
+        self.keepAwakeUntil = settings.keepAwakeUntil
         self.reverseMouseScroll = settings.reverseMouseScroll
         self.smoothScrollingEnabled = settings.smoothScrollingEnabled
         self.mouseScrollSpeed = settings.mouseScrollSpeed
@@ -199,6 +232,7 @@ final class AppState: ObservableObject {
         self.keyboardRemapEnabled = settings.keyboardRemapEnabled
         self.keyboardProfiles = settings.keyboardProfiles
         self.knownKeyboardNames = settings.knownKeyboardNames
+        setUpKeepAwake()
         loadSyncProvenance()
         refreshAccessibilityAndHook()
         setUpKeyboardRemap()
@@ -259,6 +293,10 @@ final class AppState: ObservableObject {
         excludeIntegratedTerminals = settings.excludeIntegratedTerminals
         gameModeEnabled = settings.gameModeEnabled
         gameApps = settings.gameApps
+        keepAwakeEnabled = settings.keepAwakeEnabled
+        keepAwakeDisplayOn = settings.keepAwakeDisplayOn
+        keepAwakeDuration = settings.keepAwakeDuration
+        keepAwakeUntil = settings.keepAwakeUntil
         reverseMouseScroll = settings.reverseMouseScroll
         smoothScrollingEnabled = settings.smoothScrollingEnabled
         mouseScrollSpeed = settings.mouseScrollSpeed
@@ -270,6 +308,25 @@ final class AppState: ObservableObject {
         refreshSyncProvenance()
         hookManager.syncFromSettings()
         applyKeyboardRemap()
+        applyKeepAwake()
+    }
+
+    // MARK: - Keep Awake
+
+    private func setUpKeepAwake() {
+        keepAwakeManager.onExpired = { [weak self] in
+            guard let self, self.keepAwakeEnabled else { return }
+            self.keepAwakeEnabled = false
+        }
+        applyKeepAwake()
+    }
+
+    private func applyKeepAwake() {
+        keepAwakeManager.apply(
+            enabled: keepAwakeEnabled,
+            keepDisplayOn: keepAwakeDisplayOn,
+            until: keepAwakeUntil
+        )
     }
 
     // MARK: - External Keyboard Remap

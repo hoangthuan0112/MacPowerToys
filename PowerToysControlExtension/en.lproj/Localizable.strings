@@ -17,3 +17,10 @@
 "control.reverseScroll.off" = "Reverse Scroll: Off";
 "control.reverseScroll.displayName" = "Reverse External Mouse Scroll";
 "control.reverseScroll.description" = "Reverse scroll direction for external mice while keeping Trackpad natural.";
+
+"intent.toggleKeepAwake.title" = "Keep Mac Awake";
+"control.keepAwake.title" = "Keep Awake";
+"control.keepAwake.on" = "Awake";
+"control.keepAwake.off" = "Normal Sleep";
+"control.keepAwake.displayName" = "Keep Awake";
+"control.keepAwake.description" = "Keep the Mac from going to sleep on its own. Needs Mac PowerToys running.";

@@ -19,6 +19,12 @@
 "menubar.keyboardRemap" = "Đổi phím (Keymap)";
 "menubar.keyboardRulesCount" = "%@ (%d phím)";
 "menubar.keyboardNoRules" = "%@ (chưa có keymap)";
+"menubar.system" = "Hệ thống";
+"menubar.keepAwake" = "Giữ máy thức";
+"menubar.keepAwakeDuration" = "Thời gian";
+"menubar.keepDisplayOn" = "Giữ màn hình sáng";
+"menubar.keepAwake.indefinitely" = "Bật không giới hạn";
+"menubar.keepAwake.until" = "Đến %@";
 "menubar.openSettings" = "Cài đặt Mac PowerToys…";
 "menubar.quit" = "Thoát Mac PowerToys";
 
@@ -30,6 +36,7 @@
 "settings.section.macros" = "Gõ tắt (Macro)";
 "settings.section.excludedApps" = "Loại trừ App";
 "settings.section.gameMode" = "Game Mode";
+"settings.section.keepAwake" = "Giữ máy thức";
 
 /* General Tab */
 "settings.general.language.section" = "Ngôn ngữ";
@@ -226,3 +233,11 @@
 "settings.extKeyboard.catalog.builtIn" = "Tên có sẵn trong app";
 "settings.extKeyboard.catalog.fromGithub" = "Tên từ GitHub";
 "settings.extKeyboard.catalog.description" = "Tên hiển thị cho bàn phím chỉ báo tên chung chung, tra theo mã VID:PID. Tên từ GitHub ghi đè danh sách có sẵn; tên bạn tự đặt cho bàn phím luôn được ưu tiên.";
+
+/* Keep Awake Tab */
+"settings.keepAwake.enable" = "Giữ máy Mac luôn thức";
+"settings.keepAwake.description" = "Ngăn máy tự ngủ khi không dùng, ví dụ lúc tải file lớn, build hay trình chiếu.";
+"settings.keepAwake.duration" = "Thời gian";
+"settings.keepAwake.status" = "Trạng thái";
+"settings.keepAwake.displayOn" = "Giữ màn hình luôn sáng";
+"settings.keepAwake.footer" = "Gập máy hoặc chọn Ngủ trong menu Apple vẫn cho máy ngủ. Tính năng tự tắt khi hết thời gian đã chọn.";

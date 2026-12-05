@@ -206,6 +206,43 @@ private struct MenuBarPopoverView: View {
             Divider()
                 .padding(.horizontal, 12)
 
+            // Section 4: Giữ máy thức
+            VStack(alignment: .leading, spacing: 2) {
+                MenuPopoverDeviceHeader(
+                    title: L("menubar.system"),
+                    deviceNames: appState.keepAwakeEnabled ? [keepAwakeStatus] : []
+                )
+
+                MenuPopoverToggleRow(
+                    title: L("menubar.keepAwake"),
+                    systemImage: "cup.and.heat.waves.fill",
+                    tint: .brown,
+                    isOn: $appState.keepAwakeEnabled
+                )
+
+                if appState.keepAwakeEnabled {
+                    MenuPopoverPickerRow(
+                        title: L("menubar.keepAwakeDuration"),
+                        systemImage: "timer",
+                        tint: .brown,
+                        selection: $appState.keepAwakeDuration,
+                        options: KeepAwakeDuration.allCases,
+                        label: \.displayName
+                    )
+
+                    MenuPopoverToggleRow(
+                        title: L("menubar.keepDisplayOn"),
+                        systemImage: "display",
+                        tint: .brown,
+                        isOn: $appState.keepAwakeDisplayOn
+                    )
+                }
+            }
+            .padding(.bottom, 4)
+
+            Divider()
+                .padding(.horizontal, 12)
+
             // Footer: like "Wi-Fi Settings..."
             VStack(spacing: 2) {
                 MenuPopoverHoverRow {
@@ -244,6 +281,11 @@ private struct MenuBarPopoverView: View {
             .padding(.vertical, 6)
         }
         .frame(width: 300)
+    }
+
+    private var keepAwakeStatus: String {
+        guard let until = appState.keepAwakeUntil else { return L("menubar.keepAwake.indefinitely") }
+        return L("menubar.keepAwake.until", until.formatted(date: .omitted, time: .shortened))
     }
 }
 

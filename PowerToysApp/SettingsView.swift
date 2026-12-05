@@ -12,6 +12,7 @@ enum SettingsSection: String, CaseIterable, Identifiable {
     case macros
     case excludedApps
     case gameMode
+    case keepAwake
 
     var id: String { rawValue }
 
@@ -24,6 +25,7 @@ enum SettingsSection: String, CaseIterable, Identifiable {
         case .macros: return L("settings.section.macros")
         case .excludedApps: return L("settings.section.excludedApps")
         case .gameMode: return L("settings.section.gameMode")
+        case .keepAwake: return L("settings.section.keepAwake")
         }
     }
 
@@ -36,6 +38,7 @@ enum SettingsSection: String, CaseIterable, Identifiable {
         case .macros: return "text.badge.plus"
         case .excludedApps: return "app.badge.checkmark"
         case .gameMode: return "gamecontroller.fill"
+        case .keepAwake: return "cup.and.heat.waves.fill"
         }
     }
 
@@ -48,6 +51,7 @@ enum SettingsSection: String, CaseIterable, Identifiable {
         case .macros: return .purple
         case .excludedApps: return .green
         case .gameMode: return .pink
+        case .keepAwake: return .brown
         }
     }
 }
@@ -89,6 +93,8 @@ struct SettingsView: View {
                     ExcludedAppsTab(appState: appState)
                 case .gameMode:
                     GameModeTab(appState: appState)
+                case .keepAwake:
+                    KeepAwakeTab(appState: appState)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -886,6 +892,44 @@ private struct GameModeTab: View {
                     bundlePlaceholder: "com.riotgames.LeagueofLegends.GameClient"
                 )
             )
+        }
+        .formStyle(.grouped)
+    }
+}
+
+private struct KeepAwakeTab: View {
+    @ObservedObject var appState: AppState
+
+    var body: some View {
+        Form {
+            Section {
+                Toggle(L("settings.keepAwake.enable"), isOn: $appState.keepAwakeEnabled)
+                Text(L("settings.keepAwake.description"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } footer: {
+                Text(L("settings.keepAwake.footer"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            if appState.keepAwakeEnabled {
+                Section {
+                    Picker(L("settings.keepAwake.duration"), selection: $appState.keepAwakeDuration) {
+                        ForEach(KeepAwakeDuration.allCases, id: \.self) { duration in
+                            Text(duration.displayName).tag(duration)
+                        }
+                    }
+                    LabeledContent(L("settings.keepAwake.status")) {
+                        if let until = appState.keepAwakeUntil {
+                            Text(L("menubar.keepAwake.until", until.formatted(date: .omitted, time: .shortened)))
+                        } else {
+                            Text(L("menubar.keepAwake.indefinitely"))
+                        }
+                    }
+                    Toggle(L("settings.keepAwake.displayOn"), isOn: $appState.keepAwakeDisplayOn)
+                }
+            }
         }
         .formStyle(.grouped)
     }

@@ -21,3 +21,11 @@
 "preset.capsEscape" = "Caps Lock → Escape";
 "preset.capsControl" = "Caps Lock → Control";
 "preset.menuFn" = "Phím Menu → Fn / Globe";
+
+/* Keep Awake */
+"keepAwake.duration.indefinitely" = "Không giới hạn";
+"keepAwake.duration.30m" = "30 phút";
+"keepAwake.duration.1h" = "1 giờ";
+"keepAwake.duration.2h" = "2 giờ";
+"keepAwake.duration.4h" = "4 giờ";
+"keepAwake.duration.8h" = "8 giờ";
