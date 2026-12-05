@@ -19,14 +19,16 @@ options:
 
 settings:
   base:
-    # Bump MARKETING_VERSION by hand for a release. The build number
-    # (CFBundleVersion) is set from the git commit count at build time.
+    # The version is set from git at build time by Scripts/set-version.sh:
+    # MAJOR.MINOR from the newest vMAJOR.MINOR tag, PATCH and the build number
+    # from commit counts. MARKETING_VERSION is only the base until the first
+    # tag, and CURRENT_PROJECT_VERSION a fallback for builds without git.
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
-    # Scripts/set-build-number.sh runs git and edits the built Info.plist.
+    # Scripts/set-version.sh runs git and edits the built Info.plist.
     ENABLE_USER_SCRIPT_SANDBOXING: NO
     # This repository's root. A project that includes this file from another
-    # folder overrides it, so the build-number script and git still find it.
+    # folder overrides it, so the version script and git still find it.
     POWERTOYS_ROOT: $(SRCROOT)
 
 packages:
@@ -60,8 +62,8 @@ targets:
         SWIFT_VERSION: "6.0"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     postBuildScripts:
-      - name: Set build number from git
-        script: '"${POWERTOYS_ROOT}/Scripts/set-build-number.sh"'
+      - name: Set version from git
+        script: '"${POWERTOYS_ROOT}/Scripts/set-version.sh"'
         basedOnDependencyAnalysis: false
         # Declared as input so the script runs after Xcode writes the plist.
         inputFiles:
@@ -91,8 +93,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.macpowertoys.app.control
         SWIFT_VERSION: "6.0"
     postBuildScripts:
-      - name: Set build number from git
-        script: '"${POWERTOYS_ROOT}/Scripts/set-build-number.sh"'
+      - name: Set version from git
+        script: '"${POWERTOYS_ROOT}/Scripts/set-version.sh"'
         basedOnDependencyAnalysis: false
         # Declared as input so the script runs after Xcode writes the plist.
         inputFiles:
