@@ -12,11 +12,12 @@ Bộ công cụ tiện ích dành cho power user trên macOS (viết bằng Swif
 ## Cấu trúc thư mục
 
 - `PowerToysCore/` — Swift Package chứa lõi xử lý tiếng Việt, macro, logic cuộn chuột, remap bàn phím, đa ngôn ngữ (`L10n`), và `SharedSettingsStore`.
-- `PowerToysApp/` — Ứng dụng Menu Bar macOS, cửa sổ Cài đặt, `InputHookManager` (`CGEventTap`), `HIDDeviceMonitor`, `KeyboardRemapManager`, và tài nguyên `en.lproj` / `vi.lproj`.
+- `PowerToysApp/` — Ứng dụng Menu Bar macOS: `AppState`, `InputHookManager` (`CGEventTap`), `HIDDeviceMonitor`, `KeyboardRemapManager`, và tài nguyên `en.lproj` / `vi.lproj`. Giao diện SwiftUI native (menu bar và cửa sổ Cài đặt) nằm trong `PowerToysApp/NativeUI/`.
 - `PowerToysControlExtension/` — WidgetKit extension cho Control Center (kèm `en.lproj` / `vi.lproj`).
 - `Config/` — Cấu hình ký code cục bộ (`Signing.xcconfig`, `Signing.local.xcconfig.example`).
 - `community/` — Danh sách app loại trừ, game và macro mẫu do cộng đồng đóng góp.
-- `project.yml` — Cấu hình `xcodegen` để sinh `MacPowerToys.xcodeproj`.
+- `project.base.yml` — Cấu hình `xcodegen` dùng chung (targets, ký code, widget), không gồm giao diện.
+- `project.yml` — Thêm giao diện native vào `project.base.yml` để sinh `MacPowerToys.xcodeproj`.
 
 ## Build & Chạy thử
 
