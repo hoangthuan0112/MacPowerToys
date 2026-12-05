@@ -154,6 +154,10 @@ public final class SharedSettingsStore: @unchecked Sendable {
         static let appliedKeyboardRemapDeviceKeys = "powertoys.appliedKeyboardRemapDeviceKeys"
         static let knownKeyboardNames = "powertoys.knownKeyboardNames"
         static let appLanguage = "powertoys.appLanguage"
+        static let keepAwakeEnabled = "powertoys.keepAwakeEnabled"
+        static let keepAwakeDisplayOn = "powertoys.keepAwakeDisplayOn"
+        static let keepAwakeDuration = "powertoys.keepAwakeDuration"
+        static let keepAwakeUntil = "powertoys.keepAwakeUntil"
         static let knownKeyboardNamesBeforeLastSync = "powertoys.knownKeyboardNames.beforeLastSync"
         static func syncedIDs(_ list: CommunityList) -> String { "powertoys.syncedIDs.\(list.rawValue)" }
         static func lastSyncAddedIDs(_ list: CommunityList) -> String { "powertoys.lastSyncAddedIDs.\(list.rawValue)" }
@@ -354,6 +358,60 @@ public final class SharedSettingsStore: @unchecked Sendable {
     public func isGameApp(bundleIdentifier: String?) -> Bool {
         guard let bundleIdentifier, !bundleIdentifier.isEmpty else { return false }
         return gameApps.contains { $0.id == bundleIdentifier }
+    }
+
+    // MARK: - Keep Awake
+
+    /// Turning this on starts a new period of `keepAwakeDuration`; turning it off clears the end date.
+    /// Setting it here (not in the app) lets the Control Center toggle start a timed period too.
+    public var keepAwakeEnabled: Bool {
+        get { defaults.bool(forKey: Keys.keepAwakeEnabled) }
+        set {
+            defaults.set(newValue, forKey: Keys.keepAwakeEnabled)
+            if newValue {
+                setKeepAwakeUntil(keepAwakeDuration.endDate(from: Date()))
+            } else {
+                setKeepAwakeUntil(nil)
+            }
+            postDarwinNotification()
+        }
+    }
+
+    /// Also keep the display on (otherwise only the system is kept from idle sleep).
+    public var keepAwakeDisplayOn: Bool {
+        get {
+            if defaults.object(forKey: Keys.keepAwakeDisplayOn) == nil { return true }
+            return defaults.bool(forKey: Keys.keepAwakeDisplayOn)
+        }
+        set {
+            defaults.set(newValue, forKey: Keys.keepAwakeDisplayOn)
+            postDarwinNotification()
+        }
+    }
+
+    /// Changing the duration while Keep Awake is on restarts the period from now.
+    public var keepAwakeDuration: KeepAwakeDuration {
+        get { KeepAwakeDuration(rawValue: defaults.integer(forKey: Keys.keepAwakeDuration)) ?? .indefinitely }
+        set {
+            defaults.set(newValue.rawValue, forKey: Keys.keepAwakeDuration)
+            if keepAwakeEnabled {
+                setKeepAwakeUntil(newValue.endDate(from: Date()))
+            }
+            postDarwinNotification()
+        }
+    }
+
+    /// When the current period ends; nil while off or when it runs indefinitely.
+    public var keepAwakeUntil: Date? {
+        defaults.object(forKey: Keys.keepAwakeUntil) as? Date
+    }
+
+    private func setKeepAwakeUntil(_ date: Date?) {
+        if let date {
+            defaults.set(date, forKey: Keys.keepAwakeUntil)
+        } else {
+            defaults.removeObject(forKey: Keys.keepAwakeUntil)
+        }
     }
 
     // MARK: - Mouse Settings

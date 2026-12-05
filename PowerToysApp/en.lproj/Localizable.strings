@@ -19,6 +19,12 @@
 "menubar.keyboardRemap" = "Key Remapping";
 "menubar.keyboardRulesCount" = "%@ (%d keys)";
 "menubar.keyboardNoRules" = "%@ (no keymap)";
+"menubar.system" = "System";
+"menubar.keepAwake" = "Keep Awake";
+"menubar.keepAwakeDuration" = "Duration";
+"menubar.keepDisplayOn" = "Keep Display On";
+"menubar.keepAwake.indefinitely" = "On indefinitely";
+"menubar.keepAwake.until" = "Until %@";
 "menubar.openSettings" = "Mac PowerToys Settings…";
 "menubar.quit" = "Quit Mac PowerToys";
 
@@ -30,6 +36,7 @@
 "settings.section.macros" = "Text Expansion (Macro)";
 "settings.section.excludedApps" = "Excluded Apps";
 "settings.section.gameMode" = "Game Mode";
+"settings.section.keepAwake" = "Keep Awake";
 
 /* General Tab */
 "settings.general.language.section" = "Language";
@@ -226,3 +233,11 @@
 "settings.extKeyboard.catalog.builtIn" = "Built-in names";
 "settings.extKeyboard.catalog.fromGithub" = "Names from GitHub";
 "settings.extKeyboard.catalog.description" = "Names shown for keyboards that report a generic name, looked up by VID:PID. Names from GitHub override the built-in list; a name you give a keyboard yourself always wins.";
+
+/* Keep Awake Tab */
+"settings.keepAwake.enable" = "Keep this Mac awake";
+"settings.keepAwake.description" = "Stops the Mac from going to sleep on its own when idle, e.g. during long downloads, builds or presentations.";
+"settings.keepAwake.duration" = "Duration";
+"settings.keepAwake.status" = "Status";
+"settings.keepAwake.displayOn" = "Keep the display on";
+"settings.keepAwake.footer" = "Closing the lid or choosing Sleep from the Apple menu still puts the Mac to sleep. Keep Awake also turns off when its time runs out.";

@@ -8,7 +8,7 @@ set -eu
 
 plist="${TARGET_BUILD_DIR}/${INFOPLIST_PATH}"
 
-if ! count=$(git -C "${SRCROOT}" rev-list --count HEAD 2>/dev/null); then
+if ! count=$(git -C "${POWERTOYS_ROOT:-${SRCROOT}}" rev-list --count HEAD 2>/dev/null); then
     echo "warning: git not available, keeping CFBundleVersion ${CURRENT_PROJECT_VERSION}"
     exit 0
 fi

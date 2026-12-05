@@ -17,3 +17,10 @@
 "control.reverseScroll.off" = "Đảo cuộn: Tắt";
 "control.reverseScroll.displayName" = "Đảo cuộn chuột ngoài";
 "control.reverseScroll.description" = "Đảo chiều cuộn cho chuột ngoài mà vẫn giữ nguyên Trackpad.";
+
+"intent.toggleKeepAwake.title" = "Giữ máy Mac thức";
+"control.keepAwake.title" = "Giữ máy thức";
+"control.keepAwake.on" = "Đang giữ thức";
+"control.keepAwake.off" = "Ngủ bình thường";
+"control.keepAwake.displayName" = "Giữ máy thức";
+"control.keepAwake.description" = "Ngăn máy Mac tự ngủ. Cần Mac PowerToys đang chạy.";
