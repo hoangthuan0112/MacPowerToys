@@ -10,7 +10,7 @@ struct SettingsView: View {
 
     var body: some View {
         NavigationSplitView {
-            List(SettingsSection.allCases, selection: $selectedSection) { section in
+            List(SettingsSection.visibleCases, selection: $selectedSection) { section in
                 HStack(spacing: 8) {
                     Image(systemName: section.systemImage)
                         .font(.system(size: 11, weight: .medium))

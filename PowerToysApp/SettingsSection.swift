@@ -13,6 +13,11 @@ enum SettingsSection: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
+    /// The pages this edition shows, in order.
+    static var visibleCases: [SettingsSection] {
+        allCases.filter { $0 != .externalKeyboard || AppEdition.supportsKeyboardRemap }
+    }
+
     var title: String {
         switch self {
         case .general: return L("settings.section.general")

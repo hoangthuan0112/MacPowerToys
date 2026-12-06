@@ -18,7 +18,9 @@ final class KeyboardRemapManager {
 
     private let settings: SharedSettingsStore
     private let queue = DispatchQueue(label: "com.macpowertoys.keyboardRemap")
+    #if !APP_STORE
     nonisolated private static let hidutilPath = "/usr/bin/hidutil"
+    #endif
 
     /// JSON last pushed per device key during this run (nil entry = nothing pushed).
     private var pushed: [String: String] = [:]
@@ -138,6 +140,10 @@ final class KeyboardRemapManager {
     }
 
     nonisolated private static func runHidutil(_ arguments: [String]) -> (success: Bool, output: String) {
+        #if APP_STORE
+        // The sandbox cannot change the HID event system; the remap is not offered there (AppEdition).
+        return (false, "")
+        #else
         let process = Process()
         process.executableURL = URL(fileURLWithPath: hidutilPath)
         process.arguments = arguments
@@ -153,5 +159,6 @@ final class KeyboardRemapManager {
         process.waitUntilExit()
         let output = String(decoding: data, as: UTF8.self)
         return (process.terminationStatus == 0, output)
+        #endif
     }
 }
