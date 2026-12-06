@@ -5,6 +5,7 @@
 "menubar.accessibilityBanner" = "Accessibility permission required…";
 "menubar.vietnameseIME" = "Vietnamese IME";
 "menubar.imeOptions" = "IME Options";
+"menubar.tagline" = "Vietnamese typing & mouse tools";
 "menubar.inputMethod" = "Input Method";
 "menubar.encoding" = "Encoding";
 "menubar.macros" = "Text Expansion (Macro)";
