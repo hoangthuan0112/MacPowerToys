@@ -29,7 +29,7 @@ enum VietnameseValidator {
         // 3 vowels
         "iêu", "oai", "oao", "oay", "oeo",
         "uai", "uao", "uay", "uây", "uya", "uyê", "uyu",
-        "ươi", "ươu", "yêu",
+        "uôi", "ươi", "ươu", "yêu",
         // In-progress triggers before modifier/complete vowel
         "ie", "ye", "uê", "ưo",
         "ieu", "yeu", "uoi", "uou", "uye"
