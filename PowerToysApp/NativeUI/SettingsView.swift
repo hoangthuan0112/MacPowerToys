@@ -116,7 +116,7 @@ private struct GeneralSettingsTab: View {
 
     var body: some View {
         Form {
-            Section {
+            Section(L("settings.general.preferences.section")) {
                 Picker(selection: $appState.appLanguage) {
                     ForEach(AppLanguage.allCases, id: \.self) { language in
                         Text(language.displayName).tag(language)
