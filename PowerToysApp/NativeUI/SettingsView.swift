@@ -117,20 +117,26 @@ private struct GeneralSettingsTab: View {
     var body: some View {
         Form {
             Section {
-                Picker(L("settings.general.language.picker"), selection: $appState.appLanguage) {
+                Picker(selection: $appState.appLanguage) {
                     ForEach(AppLanguage.allCases, id: \.self) { language in
                         Text(language.displayName).tag(language)
                     }
+                } label: {
+                    Label(L("settings.general.language.picker"), systemImage: "globe")
                 }
-                Picker(L("settings.general.appearance.theme"), selection: $appState.appTheme) {
+                Picker(selection: $appState.appTheme) {
                     ForEach(AppTheme.allCases, id: \.self) { theme in
                         Text(theme.displayName).tag(theme)
                     }
+                } label: {
+                    Label(L("settings.general.appearance.theme"), systemImage: "paintpalette")
                 }
-                Toggle(L("settings.general.startup.launchAtLogin"), isOn: Binding(
+                Toggle(isOn: Binding(
                     get: { loginItemStatus == .enabled || loginItemStatus == .requiresApproval },
                     set: setLaunchAtLogin
-                ))
+                )) {
+                    Label(L("settings.general.startup.launchAtLogin"), systemImage: "power")
+                }
                 if loginItemStatus == .requiresApproval {
                     HStack {
                         WarningRow(text: L("settings.general.startup.requiresApproval"))
@@ -161,7 +167,9 @@ private struct GeneralSettingsTab: View {
             }
 
             Section {
-                Toggle(L("settings.general.community.autoSync"), isOn: $appState.autoSyncCommunityEnabled)
+                Toggle(isOn: $appState.autoSyncCommunityEnabled) {
+                    Label(L("settings.general.community.autoSync"), systemImage: "arrow.triangle.2.circlepath.icloud")
+                }
                 Text(L("settings.general.community.description"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -189,12 +197,20 @@ private struct GeneralSettingsTab: View {
             }
 
             Section(L("settings.general.about.section")) {
-                LabeledContent(L("settings.general.about.version"), value: appVersion)
-                LabeledContent(L("settings.general.about.author")) {
-                    Link("Hoang Thuan", destination: URL(string: "https://www.hoangthuan.space/")!)
+                LabeledContent {
+                    Text(appVersion)
+                } label: {
+                    Label(L("settings.general.about.version"), systemImage: "tag")
                 }
-                LabeledContent(L("settings.general.about.sourceCode")) {
+                LabeledContent {
+                    Link("Hoang Thuan", destination: URL(string: "https://www.hoangthuan.space/")!)
+                } label: {
+                    Label(L("settings.general.about.author"), systemImage: "person")
+                }
+                LabeledContent {
                     Link("GitHub", destination: URL(string: "https://github.com/hoangthuan0112/MacPowerToys")!)
+                } label: {
+                    Label(L("settings.general.about.sourceCode"), systemImage: "chevron.left.forwardslash.chevron.right")
                 }
             }
         }
