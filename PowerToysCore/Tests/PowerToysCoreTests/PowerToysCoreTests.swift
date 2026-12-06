@@ -384,6 +384,22 @@ struct PowerToysCoreTests {
             ("luowix ", "lưỡi "),
             ("luoixw ", "lưỡi "),
 
+            // uôi with circumflex/tone at different positions
+            ("cuooi ", "cuôi "),
+            ("cuoois ", "cuối "),
+            ("cuoios ", "cuối "),
+            ("cuoiso ", "cuối "),
+            ("cuoiso", "cuối"),
+            ("chuooix ", "chuỗi "),
+            ("chuoios ", "chuối "),
+            ("muoois ", "muối "),
+            ("tuooir ", "tuổi "),
+            ("buoiro ", "buổi "),
+            ("nuooi ", "nuôi "),
+            ("xuooi ", "xuôi "),
+            ("dduooi ", "đuôi "),
+            ("Cuoois ", "Cuối "),
+
             // iêu / yêu with second 'e' at end
             ("tieeus ", "tiếu "),
             ("tieues ", "tiếu "),
@@ -456,6 +472,9 @@ struct PowerToysCoreTests {
             ("giu7a4 ", "giữa "),
             ("quo6c1 ", "quốc "),
             ("d9u7o7c5 ", "được "),
+            ("cuo6i1 ", "cuối "),
+            ("cuoi61 ", "cuối "),
+            ("tuoi63 ", "tuổi "),
         ]
 
         for (input, expected) in vniCases {
