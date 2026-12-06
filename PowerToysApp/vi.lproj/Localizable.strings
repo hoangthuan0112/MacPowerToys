@@ -5,6 +5,7 @@
 "menubar.accessibilityBanner" = "Cần cấp quyền Trợ năng…";
 "menubar.vietnameseIME" = "Bộ gõ Tiếng Việt";
 "menubar.imeOptions" = "Tùy chọn bộ gõ";
+"menubar.tagline" = "Gõ tiếng Việt & tiện ích chuột";
 "menubar.inputMethod" = "Kiểu gõ";
 "menubar.encoding" = "Bảng mã";
 "menubar.macros" = "Gõ tắt (Macro)";
