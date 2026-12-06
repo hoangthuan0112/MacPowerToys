@@ -241,3 +241,7 @@
 "settings.keepAwake.status" = "Status";
 "settings.keepAwake.displayOn" = "Keep the display on";
 "settings.keepAwake.footer" = "Closing the lid or choosing Sleep from the Apple menu still puts the Mac to sleep. Keep Awake also turns off when its time runs out.";
+
+/* Theme */
+"settings.general.appearance.section" = "Appearance";
+"settings.general.appearance.theme" = "Theme";
