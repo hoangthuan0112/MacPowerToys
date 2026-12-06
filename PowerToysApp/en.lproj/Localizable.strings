@@ -44,6 +44,7 @@
 "settings.general.startup.requiresApproval" = "Please allow Mac PowerToys in System Settings → Login Items.";
 "settings.general.startup.openSettings" = "Open Settings…";
 "settings.general.startup.error" = "Unable to update: %@";
+"settings.general.preferences.section" = "Preferences";
 "settings.general.permissions.section" = "System Permissions";
 "settings.general.permissions.accessibility" = "Accessibility";
 "settings.general.permissions.granted" = "Permission granted";

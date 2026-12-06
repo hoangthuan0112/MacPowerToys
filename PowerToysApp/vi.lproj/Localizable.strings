@@ -44,6 +44,7 @@
 "settings.general.startup.requiresApproval" = "Cần cho phép Mac PowerToys trong Mục đăng nhập của Cài đặt hệ thống.";
 "settings.general.startup.openSettings" = "Mở Cài đặt…";
 "settings.general.startup.error" = "Không thể thay đổi: %@";
+"settings.general.preferences.section" = "Tùy chọn";
 "settings.general.permissions.section" = "Quyền hệ thống";
 "settings.general.permissions.accessibility" = "Trợ năng (Accessibility)";
 "settings.general.permissions.granted" = "Đã cấp quyền";
