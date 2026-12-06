@@ -89,6 +89,8 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
+        # App Store Connect requires a display name on extensions.
+        CFBundleDisplayName: Mac PowerToys
         # Marks this as a WidgetKit extension; App Store Connect rejects an
         # extension without it.
         NSExtension:
