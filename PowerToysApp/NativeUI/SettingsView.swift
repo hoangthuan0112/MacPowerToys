@@ -57,25 +57,25 @@ private struct KeyboardSettingsTab: View {
 
     var body: some View {
         Form {
-            Toggle(L("settings.keyboard.enable"), isOn: $appState.isVietnameseEnabled)
+            Toggle(isOn: $appState.isVietnameseEnabled) { Label(L("settings.keyboard.enable"), systemImage: "character.textbox") }
 
-            Picker(L("settings.keyboard.inputMethod"), selection: $appState.inputMethod) {
+            Picker(selection: $appState.inputMethod) {
                 ForEach(InputMethod.allCases, id: \.self) { method in
                     Text(method.displayName).tag(method)
                 }
-            }
+            } label: { Label(L("settings.keyboard.inputMethod"), systemImage: "keyboard") }
 
-            Picker(L("settings.keyboard.encoding"), selection: $appState.characterEncoding) {
+            Picker(selection: $appState.characterEncoding) {
                 ForEach(CharacterEncoding.allCases, id: \.self) { encoding in
                     Text(encoding.displayName).tag(encoding)
                 }
-            }
+            } label: { Label(L("settings.keyboard.encoding"), systemImage: "textformat.abc") }
 
-            Picker(L("settings.keyboard.toneStyle"), selection: $appState.toneStyle) {
+            Picker(selection: $appState.toneStyle) {
                 ForEach(TonePlacementStyle.allCases, id: \.self) { style in
                     Text(style.displayName).tag(style)
                 }
-            }
+            } label: { Label(L("settings.keyboard.toneStyle"), systemImage: "textformat.characters") }
 
             if appState.inputMethod == .custom {
                 Section(L("settings.keyboard.customKeys")) {
@@ -96,7 +96,7 @@ private struct KeyboardSettingsTab: View {
                 }
             }
 
-            Toggle(L("settings.keyboard.macros"), isOn: $appState.macrosEnabled)
+            Toggle(isOn: $appState.macrosEnabled) { Label(L("settings.keyboard.macros"), systemImage: "text.badge.plus") }
         }
         .formStyle(.grouped)
     }
@@ -292,17 +292,17 @@ private struct MouseSettingsTab: View {
             }
 
             Section(L("settings.mouse.scroll.section")) {
-                Toggle(L("settings.mouse.scroll.smooth"), isOn: $appState.smoothScrollingEnabled)
-                Toggle(L("settings.mouse.scroll.reverse"), isOn: $appState.reverseMouseScroll)
+                Toggle(isOn: $appState.smoothScrollingEnabled) { Label(L("settings.mouse.scroll.smooth"), systemImage: "computermouse") }
+                Toggle(isOn: $appState.reverseMouseScroll) { Label(L("settings.mouse.scroll.reverse"), systemImage: "arrow.up.arrow.down") }
 
                 HStack {
-                    Text(L("settings.mouse.scroll.speed", String(format: "%.2fx", appState.mouseScrollSpeed)))
+                    Label(L("settings.mouse.scroll.speed", String(format: "%.2fx", appState.mouseScrollSpeed)), systemImage: "gauge.with.dots.needle.33percent")
                     Slider(value: $appState.mouseScrollSpeed, in: 0.25...3.0, step: 0.25)
                 }
             }
 
             Section(L("settings.mouse.buttons.section")) {
-                Toggle(L("settings.mouse.buttons.backForward"), isOn: $appState.mouseButtonBackForward)
+                Toggle(isOn: $appState.mouseButtonBackForward) { Label(L("settings.mouse.buttons.backForward"), systemImage: "arrow.left.arrow.right") }
             }
         }
         .formStyle(.grouped)
@@ -321,7 +321,7 @@ private struct ExternalKeyboardTab: View {
     var body: some View {
         Form {
             Section {
-                Toggle(L("settings.extKeyboard.enable"), isOn: $appState.keyboardRemapEnabled)
+                Toggle(isOn: $appState.keyboardRemapEnabled) { Label(L("settings.extKeyboard.enable"), systemImage: "command") }
                 Text(L("settings.extKeyboard.description"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -375,8 +375,8 @@ private struct ExternalKeyboardTab: View {
             }
 
             Section {
-                LabeledContent(L("settings.extKeyboard.catalog.builtIn"), value: KnownKeyboardCatalog.defaultNamesByKey.count.formatted())
-                LabeledContent(L("settings.extKeyboard.catalog.fromGithub"), value: appState.knownKeyboardNames.count.formatted())
+                LabeledContent { Text(KnownKeyboardCatalog.defaultNamesByKey.count.formatted()) } label: { Label(L("settings.extKeyboard.catalog.builtIn"), systemImage: "books.vertical") }
+                LabeledContent { Text(appState.knownKeyboardNames.count.formatted()) } label: { Label(L("settings.extKeyboard.catalog.fromGithub"), systemImage: "icloud.and.arrow.down") }
                 Text(L("settings.extKeyboard.catalog.description"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -750,7 +750,7 @@ private struct ExcludedAppsTab: View {
     var body: some View {
         Form {
             Section {
-                Toggle(L("settings.excludedApps.terminals"), isOn: $appState.excludeIntegratedTerminals)
+                Toggle(isOn: $appState.excludeIntegratedTerminals) { Label(L("settings.excludedApps.terminals"), systemImage: "terminal") }
             }
 
             AppListSection(
@@ -779,7 +779,7 @@ private struct GameModeTab: View {
     var body: some View {
         Form {
             Section {
-                Toggle(L("settings.gameMode.enable"), isOn: $appState.gameModeEnabled)
+                Toggle(isOn: $appState.gameModeEnabled) { Label(L("settings.gameMode.enable"), systemImage: "gamecontroller") }
                 Text(L("settings.gameMode.description"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -811,7 +811,7 @@ private struct KeepAwakeTab: View {
     var body: some View {
         Form {
             Section {
-                Toggle(L("settings.keepAwake.enable"), isOn: $appState.keepAwakeEnabled)
+                Toggle(isOn: $appState.keepAwakeEnabled) { Label(L("settings.keepAwake.enable"), systemImage: "cup.and.heat.waves") }
                 Text(L("settings.keepAwake.description"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -823,19 +823,19 @@ private struct KeepAwakeTab: View {
 
             if appState.keepAwakeEnabled {
                 Section {
-                    Picker(L("settings.keepAwake.duration"), selection: $appState.keepAwakeDuration) {
+                    Picker(selection: $appState.keepAwakeDuration) {
                         ForEach(KeepAwakeDuration.allCases, id: \.self) { duration in
                             Text(duration.displayName).tag(duration)
                         }
-                    }
-                    LabeledContent(L("settings.keepAwake.status")) {
+                    } label: { Label(L("settings.keepAwake.duration"), systemImage: "timer") }
+                    LabeledContent {
                         if let until = appState.keepAwakeUntil {
                             Text(L("menubar.keepAwake.until", until.formatted(date: .omitted, time: .shortened)))
                         } else {
                             Text(L("menubar.keepAwake.indefinitely"))
                         }
-                    }
-                    Toggle(L("settings.keepAwake.displayOn"), isOn: $appState.keepAwakeDisplayOn)
+                    } label: { Label(L("settings.keepAwake.status"), systemImage: "info.circle") }
+                    Toggle(isOn: $appState.keepAwakeDisplayOn) { Label(L("settings.keepAwake.displayOn"), systemImage: "display") }
                 }
             }
         }
