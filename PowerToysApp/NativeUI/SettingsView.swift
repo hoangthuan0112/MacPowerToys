@@ -116,23 +116,17 @@ private struct GeneralSettingsTab: View {
 
     var body: some View {
         Form {
-            Section(L("settings.general.language.section")) {
+            Section {
                 Picker(L("settings.general.language.picker"), selection: $appState.appLanguage) {
                     ForEach(AppLanguage.allCases, id: \.self) { language in
                         Text(language.displayName).tag(language)
                     }
                 }
-            }
-
-            Section(L("settings.general.appearance.section")) {
                 Picker(L("settings.general.appearance.theme"), selection: $appState.appTheme) {
                     ForEach(AppTheme.allCases, id: \.self) { theme in
                         Text(theme.displayName).tag(theme)
                     }
                 }
-            }
-
-            Section(L("settings.general.startup.section")) {
                 Toggle(L("settings.general.startup.launchAtLogin"), isOn: Binding(
                     get: { loginItemStatus == .enabled || loginItemStatus == .requiresApproval },
                     set: setLaunchAtLogin

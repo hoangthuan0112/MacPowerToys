@@ -39,9 +39,7 @@
 "settings.section.keepAwake" = "Keep Awake";
 
 /* General Tab */
-"settings.general.language.section" = "Language";
 "settings.general.language.picker" = "App Language";
-"settings.general.startup.section" = "Startup";
 "settings.general.startup.launchAtLogin" = "Launch Mac PowerToys at login";
 "settings.general.startup.requiresApproval" = "Please allow Mac PowerToys in System Settings → Login Items.";
 "settings.general.startup.openSettings" = "Open Settings…";
@@ -243,5 +241,4 @@
 "settings.keepAwake.footer" = "Closing the lid or choosing Sleep from the Apple menu still puts the Mac to sleep. Keep Awake also turns off when its time runs out.";
 
 /* Theme */
-"settings.general.appearance.section" = "Appearance";
-"settings.general.appearance.theme" = "Theme";
+"settings.general.appearance.theme" = "Appearance";
