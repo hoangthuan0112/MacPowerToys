@@ -14,6 +14,21 @@ public enum AppLanguage: String, Codable, CaseIterable, Sendable {
     }
 }
 
+/// Light or dark appearance of the app's own windows and popover.
+public enum AppTheme: String, Codable, CaseIterable, Sendable {
+    case system
+    case light
+    case dark
+
+    public var displayName: String {
+        switch self {
+        case .system: return L10n.core("theme.system")
+        case .light: return L10n.core("theme.light")
+        case .dark: return L10n.core("theme.dark")
+        }
+    }
+}
+
 public enum L10n {
     public static func resolvedLanguageCode(
         for language: AppLanguage = SharedSettingsStore.shared.appLanguage,

@@ -29,3 +29,8 @@
 "keepAwake.duration.2h" = "2 hours";
 "keepAwake.duration.4h" = "4 hours";
 "keepAwake.duration.8h" = "8 hours";
+
+/* Theme */
+"theme.system" = "Match System";
+"theme.light" = "Light";
+"theme.dark" = "Dark";

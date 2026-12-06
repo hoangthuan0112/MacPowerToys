@@ -14,6 +14,13 @@ final class AppState: ObservableObject {
             ControlCenter.shared.reloadAllControls()
         }
     }
+    @Published var appTheme: AppTheme {
+        didSet {
+            guard !isReloading else { return }
+            settings.appTheme = appTheme
+            applyAppTheme()
+        }
+    }
     var effectiveLocale: Locale {
         Locale(identifier: L10n.resolvedLanguageCode(for: appLanguage))
     }
@@ -209,6 +216,7 @@ final class AppState: ObservableObject {
 
     init() {
         self.appLanguage = settings.appLanguage
+        self.appTheme = settings.appTheme
         self.isVietnameseEnabled = settings.isVietnameseEnabled
         self.inputMethod = settings.inputMethod
         self.characterEncoding = settings.characterEncoding
@@ -233,6 +241,7 @@ final class AppState: ObservableObject {
         self.keyboardProfiles = settings.keyboardProfiles
         self.knownKeyboardNames = settings.knownKeyboardNames
         setUpKeepAwake()
+        applyAppTheme()
         loadSyncProvenance()
         refreshAccessibilityAndHook()
         setUpKeyboardRemap()
@@ -282,6 +291,7 @@ final class AppState: ObservableObject {
         isReloading = true
         defer { isReloading = false }
         appLanguage = settings.appLanguage
+        appTheme = settings.appTheme
         isVietnameseEnabled = settings.isVietnameseEnabled
         inputMethod = settings.inputMethod
         characterEncoding = settings.characterEncoding
@@ -309,6 +319,18 @@ final class AppState: ObservableObject {
         hookManager.syncFromSettings()
         applyKeyboardRemap()
         applyKeepAwake()
+        applyAppTheme()
+    }
+
+    // MARK: - Theme
+
+    /// Sets the appearance of every window the app draws, the menu bar popover included.
+    private func applyAppTheme() {
+        switch appTheme {
+        case .system: NSApp?.appearance = nil
+        case .light: NSApp?.appearance = NSAppearance(named: .aqua)
+        case .dark: NSApp?.appearance = NSAppearance(named: .darkAqua)
+        }
     }
 
     // MARK: - Keep Awake

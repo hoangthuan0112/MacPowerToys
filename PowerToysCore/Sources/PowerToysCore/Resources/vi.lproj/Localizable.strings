@@ -29,3 +29,8 @@
 "keepAwake.duration.2h" = "2 giờ";
 "keepAwake.duration.4h" = "4 giờ";
 "keepAwake.duration.8h" = "8 giờ";
+
+/* Theme */
+"theme.system" = "Theo hệ thống";
+"theme.light" = "Sáng";
+"theme.dark" = "Tối";

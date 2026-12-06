@@ -39,9 +39,7 @@
 "settings.section.keepAwake" = "Giữ máy thức";
 
 /* General Tab */
-"settings.general.language.section" = "Ngôn ngữ";
 "settings.general.language.picker" = "Ngôn ngữ ứng dụng";
-"settings.general.startup.section" = "Khởi động";
 "settings.general.startup.launchAtLogin" = "Mở Mac PowerToys khi đăng nhập";
 "settings.general.startup.requiresApproval" = "Cần cho phép Mac PowerToys trong Mục đăng nhập của Cài đặt hệ thống.";
 "settings.general.startup.openSettings" = "Mở Cài đặt…";
@@ -241,3 +239,6 @@
 "settings.keepAwake.status" = "Trạng thái";
 "settings.keepAwake.displayOn" = "Giữ màn hình luôn sáng";
 "settings.keepAwake.footer" = "Gập máy hoặc chọn Ngủ trong menu Apple vẫn cho máy ngủ. Tính năng tự tắt khi hết thời gian đã chọn.";
+
+/* Theme */
+"settings.general.appearance.theme" = "Giao diện";

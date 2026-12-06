@@ -154,6 +154,7 @@ public final class SharedSettingsStore: @unchecked Sendable {
         static let appliedKeyboardRemapDeviceKeys = "powertoys.appliedKeyboardRemapDeviceKeys"
         static let knownKeyboardNames = "powertoys.knownKeyboardNames"
         static let appLanguage = "powertoys.appLanguage"
+        static let appTheme = "powertoys.appTheme"
         static let keepAwakeEnabled = "powertoys.keepAwakeEnabled"
         static let keepAwakeDisplayOn = "powertoys.keepAwakeDisplayOn"
         static let keepAwakeDuration = "powertoys.keepAwakeDuration"
@@ -192,6 +193,20 @@ public final class SharedSettingsStore: @unchecked Sendable {
         }
         set {
             defaults.set(newValue.rawValue, forKey: Keys.appLanguage)
+            postDarwinNotification()
+        }
+    }
+
+    public var appTheme: AppTheme {
+        get {
+            guard let raw = defaults.string(forKey: Keys.appTheme),
+                  let theme = AppTheme(rawValue: raw) else {
+                return .system
+            }
+            return theme
+        }
+        set {
+            defaults.set(newValue.rawValue, forKey: Keys.appTheme)
             postDarwinNotification()
         }
     }
