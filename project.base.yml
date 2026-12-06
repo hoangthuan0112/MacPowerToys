@@ -89,6 +89,10 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
+        # Marks this as a WidgetKit extension; App Store Connect rejects an
+        # extension without it.
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
     entitlements:
       path: PowerToysControlExtension/PowerToysControlExtension.entitlements
     configFiles:
