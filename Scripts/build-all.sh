@@ -38,15 +38,16 @@ fi
 RESULTS=()
 FAILED=0
 
-# build <name> <directory>
+# build <name> <directory> [extra xcodebuild arguments...]
 build() {
     local name="$1" dir="$2"
+    shift 2
     local log="$dir/build/build-all.log"
     mkdir -p "$dir/build"
     echo "==> Building $name ($CONFIGURATION)"
     if (cd "$dir" && xcodegen generate --quiet \
             && xcodebuild -project MacPowerToys.xcodeproj -scheme MacPowerToys \
-                -configuration "$CONFIGURATION" -derivedDataPath build/DerivedData build) >"$log" 2>&1; then
+                -configuration "$CONFIGURATION" -derivedDataPath build/DerivedData "$@" build) >"$log" 2>&1; then
         RESULTS+=("✅ $name: $dir/build/DerivedData/Build/Products/$CONFIGURATION/MacPowerToys.app")
     else
         FAILED=1
@@ -60,7 +61,9 @@ build "Native edition" "$ROOT"
 if [ -d "$PHOTONIX_EDITION" ]; then
     # Its UI library comes from a licensed package registry; see its README
     # for the one-time registry login.
-    build "Photonix edition" "$PHOTONIX_EDITION"
+    # It is sandboxed with an App Group, so it needs provisioning profiles,
+    # which Xcode makes and renews for the Team in Config/Signing.local.xcconfig.
+    build "Photonix edition" "$PHOTONIX_EDITION" -allowProvisioningUpdates
 else
     RESULTS+=("⏭️  Photonix edition: not checked out, skipped")
 fi

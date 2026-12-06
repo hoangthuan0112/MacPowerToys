@@ -349,6 +349,7 @@ final class AppState: ObservableObject {
     }
 
     func refreshKeyboardRemapConflicts() {
+        guard AppEdition.supportsKeyboardRemap else { return }
         isKarabinerRunning = KeyboardRemapManager.isKarabinerRunning()
         Task.detached(priority: .utility) { [weak self] in
             let hasGlobal = KeyboardRemapManager.hasGlobalUserKeyMapping()
@@ -364,7 +365,10 @@ final class AppState: ObservableObject {
             if profile.deviceKey == keyCaptureDeviceKey { profile.isEnabled = false }
             return profile
         }
-        let plan = KeyboardRemapPlanner.plan(enabled: keyboardRemapEnabled, profiles: profiles)
+        let plan = KeyboardRemapPlanner.plan(
+            enabled: keyboardRemapEnabled && AppEdition.supportsKeyboardRemap,
+            profiles: profiles
+        )
         keyboardRemapper.apply(plan: plan, keyboards: connectedExternalKeyboards)
         hookManager.shortcutSlots = plan.shortcutSlots
         droppedShortcutRules = plan.droppedShortcutRules

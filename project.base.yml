@@ -51,6 +51,11 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSUIElement: true
+        # Required by App Store Connect.
+        LSApplicationCategoryType: public.app-category.utilities
+        NSHumanReadableCopyright: © 2026 Hoang Thuan
+        # Only HTTPS through URLSession: exempt from export compliance documentation.
+        ITSAppUsesNonExemptEncryption: false
     entitlements:
       path: PowerToysApp/PowerToysApp.entitlements
     configFiles:
@@ -83,6 +88,7 @@ targets:
       properties:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
     entitlements:
       path: PowerToysControlExtension/PowerToysControlExtension.entitlements
     configFiles:
