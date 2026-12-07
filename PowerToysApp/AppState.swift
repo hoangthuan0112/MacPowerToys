@@ -192,6 +192,16 @@ final class AppState: ObservableObject {
     private var keyCaptureDeviceKey: String?
 
     @Published var hasAccessibilityPermission: Bool = false
+    /// The release, while "Mac PowerToys Dev" handles keyboard and mouse (AppState+DevBuild).
+    @Published var isPausedForDevBuild = false
+    /// The development build: whether it handles keyboard and mouse, or leaves them to the release.
+    @Published var devHandlesInput = UserDefaults.standard.object(forKey: AppState.devHandlesInputKey) as? Bool ?? true {
+        didSet {
+            UserDefaults.standard.set(devHandlesInput, forKey: Self.devHandlesInputKey)
+            devInputOwnershipChanged()
+        }
+    }
+    var devBuildObservers: [NSObjectProtocol] = []
     @Published var connectedExternalMice: [ConnectedMouseDevice] = []
     /// Combined result of "Sync Now" (General tab).
     @Published var communitySyncStatus: String = ""
@@ -248,6 +258,7 @@ final class AppState: ObservableObject {
         startHIDMonitoring()
         registerDarwinObserver()
         scheduleAutoSyncIfNeeded()
+        setUpDevBuildCoordination()
     }
 
     private func startHIDMonitoring() {
@@ -268,7 +279,12 @@ final class AppState: ObservableObject {
         if trusted {
             permissionTimer?.invalidate()
             permissionTimer = nil
-            _ = hookManager.start()
+            // Left to the other build while it handles keyboard and mouse (AppState+DevBuild).
+            if isInputSuspended {
+                hookManager.stop()
+            } else {
+                _ = hookManager.start()
+            }
         } else {
             hookManager.stop()
             startPermissionPollingIfNeeded()
@@ -379,7 +395,7 @@ final class AppState: ObservableObject {
         }
     }
 
-    private func applyKeyboardRemap() {
+    func applyKeyboardRemap() {
         // While a key is being captured for a keyboard, its mapping is lifted so the physical key
         // (not its remapped result) is what reaches the app.
         let profiles = keyboardProfiles.map { profile in
@@ -388,7 +404,7 @@ final class AppState: ObservableObject {
             return profile
         }
         let plan = KeyboardRemapPlanner.plan(
-            enabled: keyboardRemapEnabled && AppEdition.supportsKeyboardRemap,
+            enabled: keyboardRemapEnabled && AppEdition.supportsKeyboardRemap && !isInputSuspended,
             profiles: profiles
         )
         keyboardRemapper.apply(plan: plan, keyboards: connectedExternalKeyboards)

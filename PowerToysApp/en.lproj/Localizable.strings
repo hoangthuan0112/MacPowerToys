@@ -3,6 +3,11 @@
 "menubar.accessibility.vi" = "Mac PowerToys: Vietnamese";
 "menubar.accessibility.en" = "Mac PowerToys: English";
 "menubar.accessibilityBanner" = "Accessibility permission required…";
+"menubar.devBuild.handlesInput" = "Handle Keyboard & Mouse";
+"menubar.devBuild.handlesInput.on" = "The release is paused";
+"menubar.devBuild.handlesInput.off" = "The release handles them";
+"menubar.devBuild.paused" = "Paused";
+"menubar.devBuild.paused.description" = "Mac PowerToys Dev handles keyboard & mouse";
 "menubar.vietnameseIME" = "Vietnamese IME";
 "menubar.imeOptions" = "IME Options";
 "menubar.tagline" = "Vietnamese typing & mouse tools";
