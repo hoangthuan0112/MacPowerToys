@@ -45,6 +45,8 @@ open build/Build/Products/Debug/MacPowerToys.app
 Scripts/build-all.sh
 ```
 
+Bản Photonix có thêm bản **Mac PowerToys Dev** (`Scripts/dev.sh`) để chạy thử song song với bản đã cài, và quy trình phát hành qua kênh beta (`Scripts/release.sh --beta`, rồi `--promote`); xem `PhotonixEdition/README.md`.
+
 ### Số phiên bản
 
 Phiên bản được tự sinh từ git mỗi lần build (`Scripts/set-version.sh`), không cần sửa tay:

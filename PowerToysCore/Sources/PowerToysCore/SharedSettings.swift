@@ -126,8 +126,14 @@ public struct ExcludedApp: Codable, Identifiable, Equatable, Sendable {
 /// and the Control Center WidgetKit extension via Darwin notifications.
 public final class SharedSettingsStore: @unchecked Sendable {
     public static let shared = SharedSettingsStore()
-    public static let appGroupSuiteName = "group.com.macpowertoys.shared"
-    public static let darwinNotificationName = "com.macpowertoys.settingsChanged"
+    /// The defaults suite the app and its widget share. A build can name its own
+    /// with `MPTSettingsSuite` in Info.plist: the development build does, so its
+    /// settings stay apart from those of the installed release.
+    public static let appGroupSuiteName =
+        (Bundle.main.object(forInfoDictionaryKey: "MPTSettingsSuite") as? String) ?? "group.com.macpowertoys.shared"
+    public static let darwinNotificationName = appGroupSuiteName == "group.com.macpowertoys.shared"
+        ? "com.macpowertoys.settingsChanged"
+        : "\(appGroupSuiteName).settingsChanged"
 
     private enum Keys {
         static let isVietnameseEnabled = "powertoys.isVietnameseEnabled"

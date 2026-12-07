@@ -21,8 +21,13 @@ final class AppUpdater: NSObject, ObservableObject {
     static let shared = AppUpdater()
 
     @Published private(set) var automaticallyChecks = false
+    /// Whether this Mac also receives beta builds (`MPTBetaFeedURL`), a
+    /// setting of this app's own.
+    @Published private(set) var receivesBetas = UserDefaults.standard.bool(forKey: AppUpdater.betaKey)
     /// Version of an update that is downloaded and waits to be installed.
     @Published private(set) var readyVersion: String?
+
+    private static let betaKey = "MPTReceiveBetaUpdates"
 
     #if canImport(Sparkle)
     private var controller: SPUStandardUpdaterController?
@@ -73,6 +78,30 @@ final class AppUpdater: NSObject, ObservableObject {
         #endif
     }
 
+    /// True when this build has a beta feed to switch to.
+    var offersBetas: Bool {
+        isAvailable && Self.betaFeedURL != nil
+    }
+
+    /// Turns the beta channel on or off. Turning it on checks right away, in the
+    /// background. Turning it off keeps the installed beta until a release with a
+    /// higher build number comes out: Sparkle never installs an older build.
+    func setReceivesBetas(_ enabled: Bool) {
+        UserDefaults.standard.set(enabled, forKey: Self.betaKey)
+        receivesBetas = enabled
+        #if canImport(Sparkle)
+        if enabled { controller?.updater.checkForUpdatesInBackground() }
+        #endif
+    }
+
+    /// The beta channel's appcast: release.sh keeps the newest build there,
+    /// beta or release, so a tester also gets releases made without a beta.
+    private static var betaFeedURL: String? {
+        let url = Bundle.main.object(forInfoDictionaryKey: "MPTBetaFeedURL") as? String
+        guard let url, !url.isEmpty, !url.hasPrefix("$(") else { return nil }
+        return url
+    }
+
     /// Installs the downloaded update and relaunches the app.
     func installAndRelaunch() {
         #if canImport(Sparkle)
@@ -85,6 +114,11 @@ final class AppUpdater: NSObject, ObservableObject {
 
 #if canImport(Sparkle)
 extension AppUpdater: SPUUpdaterDelegate {
+    /// The beta feed when the beta channel is on; otherwise nil, for `SUFeedURL`.
+    func feedURLString(for updater: SPUUpdater) -> String? {
+        receivesBetas ? Self.betaFeedURL : nil
+    }
+
     /// Sparkle downloaded an update in the background and would install it at quit.
     /// Keeping its install block, and answering yes, lets the user install it right away.
     func updater(_ updater: SPUUpdater, willInstallUpdateOnQuit item: SUAppcastItem,

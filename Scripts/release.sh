@@ -4,9 +4,15 @@
 #
 #   Scripts/release.sh             build, sign, notarize, pack: build/release/<version>/
 #   Scripts/release.sh --publish   the same, then publish the GitHub release
+#   Scripts/release.sh --beta      the same, published as a beta (a GitHub prerelease)
+#   Scripts/release.sh --promote 1.0.160   turn that beta into the release, unchanged
 #
 # Options:
 #   --publish            create the GitHub release v<version> with the DMG and appcast.xml
+#   --beta               publish as a prerelease instead: only Macs with "Receive Beta
+#                        Updates" on get it; users and the download link keep the release
+#   --promote VERSION    make the beta VERSION the latest release (nothing is rebuilt, so
+#                        users get exactly the build that was tested)
 #   --notes-file FILE    release notes (Markdown) instead of GitHub's generated ones
 #   --allow-dirty        build with uncommitted changes (never with --publish)
 #
@@ -23,6 +29,8 @@
 #      the app reads from the latest release (SUFeedURL in project.direct.yml)
 #   6. with --publish: tag v<version> on the pushed commit and create the release,
 #      with the DMG also as MacPowerToys.dmg (a download link that never changes)
+#   7. with --publish or --beta: put its appcast.xml on the "beta" prerelease too,
+#      the feed of Macs on the beta channel (MPTBetaFeedURL in project.direct.yml)
 #
 # One-time setup and the details: "Releasing" in PhotonixEdition/README.md.
 set -euo pipefail
@@ -31,15 +39,19 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PHOTONIX="$ROOT/PhotonixEdition"
 REPO="hoangthuan0112/MacPowerToys"
 PUBLISH=false
+BETA=false
+PROMOTE=""
 ALLOW_DIRTY=false
 NOTES_FILE=""
 
 while [ $# -gt 0 ]; do
     case "$1" in
         --publish) PUBLISH=true ;;
+        --beta) PUBLISH=true; BETA=true ;;
+        --promote) shift; PROMOTE="${1:-}"; [ -n "$PROMOTE" ] || { echo "--promote needs a version" >&2; exit 2; } ;;
         --allow-dirty) ALLOW_DIRTY=true ;;
         --notes-file) shift; NOTES_FILE="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")" ;;
-        -h|--help) sed -n '2,27p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) sed -n '2,35p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) echo "Unknown option: $1" >&2; exit 2 ;;
     esac
     shift
@@ -47,6 +59,42 @@ done
 
 step() { printf '\n==> %s\n' "$*"; }
 fail() { printf 'error: %s\n' "$*" >&2; exit 1; }
+
+# The beta channel's feed: the appcast.xml of the "beta" prerelease. Every
+# publish, beta or release, puts its appcast there, so testers always get the
+# newest build.
+update_beta_feed() {
+    if ! gh release view beta --repo "$REPO" >/dev/null 2>&1; then
+        gh release create beta --repo "$REPO" --prerelease --target main \
+            --title "Beta update feed" \
+            --notes "The update feed of Macs with Receive Beta Updates on (Settings > General). Not a version: download a release instead."
+    fi
+    gh release upload beta "$1" --repo "$REPO" --clobber
+}
+
+# MARK: Promote a beta
+
+if [ -n "$PROMOTE" ]; then
+    V="${PROMOTE#v}"
+    command -v gh >/dev/null || fail "The GitHub CLI is not installed (brew install gh)."
+    pre=$(gh release view "v$V" --repo "$REPO" --json isPrerelease -q .isPrerelease 2>/dev/null) \
+        || fail "There is no v$V on GitHub."
+    [ "$pre" = true ] || fail "v$V is already a release."
+    step "Promoting the beta v$V to the latest release"
+    LATEST_DIR="$ROOT/build/release/$V/latest"
+    mkdir -p "$LATEST_DIR"
+    if [ -f "$ROOT/build/release/$V/MacPowerToys-$V.dmg" ]; then
+        ln -f "$ROOT/build/release/$V/MacPowerToys-$V.dmg" "$LATEST_DIR/MacPowerToys.dmg"
+    else
+        gh release download "v$V" --repo "$REPO" --pattern "MacPowerToys-$V.dmg" --dir "$LATEST_DIR" --clobber
+        mv "$LATEST_DIR/MacPowerToys-$V.dmg" "$LATEST_DIR/MacPowerToys.dmg"
+    fi
+    gh release upload "v$V" "$LATEST_DIR/MacPowerToys.dmg" --repo "$REPO" --clobber
+    gh release edit "v$V" --repo "$REPO" --prerelease=false --latest --title "Mac PowerToys $V"
+    echo "Released: https://github.com/$REPO/releases/tag/v$V"
+    echo "Users get it at their next check; the download link now gives $V."
+    exit 0
+fi
 
 # MARK: Checks
 
@@ -283,9 +331,21 @@ if ! $PUBLISH; then
     exit 0
 fi
 
-step "Publishing v$VERSION on GitHub"
 notes=(--generate-notes)
 [ -z "$NOTES_FILE" ] || notes=(--notes-file "$NOTES_FILE")
+
+if $BETA; then
+    step "Publishing v$VERSION as a beta on GitHub"
+    gh release create "v$VERSION" "$DEST/$DMG_NAME" "$DEST/appcast.xml" \
+        --repo "$REPO" --target "$(git -C "$ROOT" rev-parse HEAD)" --prerelease \
+        --title "Mac PowerToys $VERSION (beta)" "${notes[@]}"
+    update_beta_feed "$DEST/appcast.xml"
+    echo "Published as a beta: https://github.com/$REPO/releases/tag/v$VERSION"
+    echo "Macs with Receive Beta Updates on get it. When it is good: Scripts/release.sh --promote $VERSION"
+    exit 0
+fi
+
+step "Publishing v$VERSION on GitHub"
 # The same DMG also goes up as MacPowerToys.dmg, so one link always downloads
 # the latest version (the README's download button):
 #   https://github.com/$REPO/releases/latest/download/MacPowerToys.dmg
@@ -296,4 +356,5 @@ gh release create "v$VERSION" "$DEST/$DMG_NAME" "$LATEST_DMG" "$DEST/appcast.xml
     --repo "$REPO" --target "$(git -C "$ROOT" rev-parse HEAD)" \
     --title "Mac PowerToys $VERSION" "${notes[@]}"
 echo "Published: https://github.com/$REPO/releases/tag/v$VERSION"
+update_beta_feed "$DEST/appcast.xml"
 echo "Download link: https://github.com/$REPO/releases/latest/download/MacPowerToys.dmg"

@@ -60,6 +60,8 @@
 "settings.general.about.version" = "Phiên bản";
 "settings.general.about.autoUpdate" = "Tự động kiểm tra cập nhật";
 "settings.general.about.checkForUpdates" = "Kiểm tra cập nhật";
+"settings.general.about.betaUpdates" = "Nhận bản thử nghiệm (beta)";
+"settings.general.about.betaUpdates.description" = "Cập nhật lên bản beta trước khi phát hành chính thức";
 "menubar.update.restart" = "Khởi động lại để cập nhật";
 "menubar.update.ready" = "Phiên bản %@ đã tải xong";
 "menubar.update.check" = "Kiểm tra cập nhật…";

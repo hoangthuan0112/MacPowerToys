@@ -60,6 +60,8 @@
 "settings.general.about.version" = "Version";
 "settings.general.about.autoUpdate" = "Check for updates automatically";
 "settings.general.about.checkForUpdates" = "Check for Updates";
+"settings.general.about.betaUpdates" = "Receive Beta Updates";
+"settings.general.about.betaUpdates.description" = "Update to beta builds before they are released";
 "menubar.update.restart" = "Restart to Update";
 "menubar.update.ready" = "Version %@ is ready to install";
 "menubar.update.check" = "Check for Updates…";
