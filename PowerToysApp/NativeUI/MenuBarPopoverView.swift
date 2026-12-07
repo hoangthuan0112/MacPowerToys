@@ -5,6 +5,8 @@ import PowerToysCore
 struct MenuBarPopoverView: View {
     @ObservedObject var appState: AppState
     let openSettings: () -> Void
+    // Closes the MenuBarExtra panel; the .window style does not close itself on a click.
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -201,6 +203,8 @@ struct MenuBarPopoverView: View {
             // Footer: like "Wi-Fi Settings..."
             VStack(spacing: 2) {
                 MenuPopoverHoverRow {
+                    // Like "Wi-Fi Settings...": close the popover, then open the window.
+                    dismiss()
                     openSettings()
                 } content: {
                     HStack {
@@ -236,6 +240,7 @@ struct MenuBarPopoverView: View {
             .padding(.vertical, 6)
         }
         .frame(width: 300)
+        .background(.background.secondary)
     }
 
     private var keepAwakeStatus: String {
