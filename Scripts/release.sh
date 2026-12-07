@@ -12,9 +12,12 @@
 #
 # Steps:
 #   1. archive the Release build (version and build number from git, Scripts/set-version.sh)
-#   2. export it signed with Developer ID and upload it to Apple's notary service,
-#      through the Apple account signed in to Xcode (no password is stored here)
-#   3. wait for notarization, export the notarized app, staple it, check it with Gatekeeper
+#   2. export it signed with Developer ID and have Apple notarize it: with the
+#      Developer ID certificate in the keychain and the App Store Connect API key
+#      stored by `notarytool store-credentials $NOTARY_PROFILE` (default
+#      MacPowerToys-Notary) when both are there, otherwise through the Apple
+#      account signed in to Xcode (no password is stored here)
+#   3. staple the notarization ticket and check the app with Gatekeeper
 #   4. pack MacPowerToys-<version>.dmg (app + Applications shortcut)
 #   5. sign the DMG with Sparkle's EdDSA key and write appcast.xml, the update feed
 #      the app reads from the latest release (SUFeedURL in project.direct.yml)
@@ -35,7 +38,7 @@ while [ $# -gt 0 ]; do
         --publish) PUBLISH=true ;;
         --allow-dirty) ALLOW_DIRTY=true ;;
         --notes-file) shift; NOTES_FILE="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")" ;;
-        -h|--help) sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) echo "Unknown option: $1" >&2; exit 2 ;;
     esac
     shift
@@ -125,6 +128,58 @@ if ! $REUSE; then
 
 # MARK: 2. Developer ID export and notarization
 
+DEV_ID=$(security find-identity -v -p codesigning | sed -n "s/.*\"\(Developer ID Application: .*($TEAM_ID)\)\"/\1/p" | head -1)
+NOTARY_PROFILE="${NOTARY_PROFILE:-MacPowerToys-Notary}"
+LOCAL_SIGNING=false
+if [ -n "$DEV_ID" ] && xcrun notarytool history --keychain-profile "$NOTARY_PROFILE" >/dev/null 2>&1; then
+    LOCAL_SIGNING=true
+fi
+
+if $LOCAL_SIGNING; then
+
+# The Developer ID certificate in the keychain signs, and notarytool sends the
+# app with the App Store Connect API key stored as $NOTARY_PROFILE, so no
+# Apple account has to be signed in to Xcode.
+step "Signing with $DEV_ID"
+cat >"$WORK/ExportOptions.plist" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>method</key><string>developer-id</string>
+    <key>destination</key><string>export</string>
+    <key>signingStyle</key><string>manual</string>
+    <key>signingCertificate</key><string>Developer ID Application</string>
+    <key>teamID</key><string>$TEAM_ID</string>
+</dict>
+</plist>
+EOF
+APP_DIR="$WORK/notarized"
+if ! xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportOptionsPlist "$WORK/ExportOptions.plist" \
+        -exportPath "$APP_DIR" >>"$LOG" 2>&1; then
+    grep -E "error:|Error" "$LOG" | sort -u | tail -15
+    fail "Developer ID export failed, full log in $LOG."
+fi
+APP="$APP_DIR/MacPowerToys.app"
+[ -d "$APP" ] || fail "The export has no MacPowerToys.app (see $LOG)."
+
+step "Notarizing with the API key \"$NOTARY_PROFILE\" (usually a few minutes)"
+ditto -c -k --keepParent "$APP" "$WORK/MacPowerToys.zip"
+if ! xcrun notarytool submit "$WORK/MacPowerToys.zip" --keychain-profile "$NOTARY_PROFILE" \
+        --wait --timeout 30m 2>&1 | tee -a "$LOG" | tee "$WORK/notary.txt" | grep -E "id:|status:"; then
+    true
+fi
+if ! grep -q "status: Accepted" "$WORK/notary.txt"; then
+    id=$(sed -n 's/^ *id: //p' "$WORK/notary.txt" | head -1)
+    fail "Apple did not accept the app. Its reasons:
+  xcrun notarytool log ${id:-<id>} --keychain-profile $NOTARY_PROFILE"
+fi
+rm -f "$WORK/MacPowerToys.zip"
+
+else
+
+# Without them, Xcode signs with a cloud-managed certificate and notarizes
+# through the Apple account signed in to it (Settings > Accounts).
 step "Signing with Developer ID and uploading to Apple's notary service"
 cat >"$WORK/ExportOptions.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
@@ -162,6 +217,8 @@ done
 APP="$APP_DIR/MacPowerToys.app"
 [ -d "$APP" ] || fail "The notarized export has no MacPowerToys.app (see $LOG)."
 
+fi
+
 xcrun stapler staple "$APP" >>"$LOG" 2>&1 || true
 xcrun stapler validate "$APP" || fail "The app has no notarization ticket stapled."
 spctl --assess --type execute --verbose=2 "$APP" 2>&1 | tee -a "$LOG" | grep -q "Notarized Developer ID" \
@@ -178,7 +235,6 @@ ln -s /Applications "$STAGE/Applications"
 hdiutil create -quiet -volname "Mac PowerToys" -srcfolder "$STAGE" -ov -format UDZO "$WORK/$DMG_NAME"
 # The app inside is what Gatekeeper checks; a local Developer ID certificate, if
 # there is one, also signs the DMG itself.
-DEV_ID=$(security find-identity -v -p codesigning | sed -n "s/.*\"\(Developer ID Application: .*($TEAM_ID)\)\"/\1/p" | head -1)
 if [ -n "$DEV_ID" ]; then
     codesign --sign "$DEV_ID" --timestamp "$WORK/$DMG_NAME"
 fi
