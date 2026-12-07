@@ -39,6 +39,13 @@ final class AppUpdater: NSObject, ObservableObject {
         let controller = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: self,
                                                       userDriverDelegate: nil)
         self.controller = controller
+        // With SUEnableAutomaticChecks in Info.plist, Sparkle does not take its
+        // SUAutomaticallyUpdate as the default, and shows its own update window
+        // instead of downloading in the background. Turn it on until the user
+        // has a setting of their own.
+        if UserDefaults.standard.object(forKey: "SUAutomaticallyUpdate") == nil {
+            controller.updater.automaticallyDownloadsUpdates = true
+        }
         automaticallyChecks = controller.updater.automaticallyChecksForUpdates
         #endif
     }
