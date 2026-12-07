@@ -106,7 +106,7 @@ private struct GeneralSettingsTab: View {
     @ObservedObject var appState: AppState
     @State private var loginItemStatus = SMAppService.mainApp.status
     @State private var loginItemError: String?
-    @State private var diagnosticsCopied = false
+    @Environment(\.openWindow) private var openWindow
 
     private var appVersion: String {
         let info = Bundle.main.infoDictionary
@@ -168,14 +168,13 @@ private struct GeneralSettingsTab: View {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(L("settings.general.diagnostics.title"))
-                        Text(diagnosticsCopied ? L("settings.general.diagnostics.copied") : L("settings.general.diagnostics.description"))
+                        Text(L("settings.general.diagnostics.description"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                     Spacer()
-                    Button(L("settings.general.diagnostics.copy")) {
-                        appState.copyDiagnosticReport()
-                        diagnosticsCopied = true
+                    Button(L("settings.general.diagnostics.start")) {
+                        openWindow(id: "typing-test")
                     }
                 }
             }

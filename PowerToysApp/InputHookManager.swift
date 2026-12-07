@@ -36,6 +36,8 @@ final class InputHookManager {
     var isRunning: Bool { eventTap != nil }
     private var tapDisabledCount = 0
 
+    var isTapEnabled: Bool { eventTap.map { CGEvent.tapIsEnabled(tap: $0) } ?? false }
+
     /// For the diagnostic report: whether the tap exists and macOS has it enabled.
     var statusDescription: String {
         guard let tap = eventTap else { return "not running" }
@@ -282,7 +284,14 @@ final class InputHookManager {
         let targetPID = targetApp?.processIdentifier ?? 0
         let record = { (outcome: KeyOutcome) in DiagnosticsRecorder.shared.key(outcome, app: frontBundle) }
 
-        if targetPID > 0 && isFocusInsideSecureTextField(pid: targetPID) {
+        // Typing into this app itself (the typing test): ask AppKit, not the
+        // Accessibility API, which would wait on this very thread.
+        let isOwnApp = targetPID == ProcessInfo.processInfo.processIdentifier
+        let isSecureField = isOwnApp
+            ? NSApp.keyWindow?.firstResponder is NSSecureTextField
+                || (NSApp.keyWindow?.firstResponder as? NSText)?.delegate is NSSecureTextField
+            : targetPID > 0 && isFocusInsideSecureTextField(pid: targetPID)
+        if isSecureField {
             engine.reset()
             record(.secureTextField)
             return Unmanaged.passUnretained(event)

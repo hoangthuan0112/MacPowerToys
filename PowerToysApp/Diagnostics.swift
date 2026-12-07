@@ -32,10 +32,13 @@ enum KeyOutcome: String, CaseIterable {
 
 /// Recent key outcomes and hook events, kept in memory for the diagnostic report.
 @MainActor
-final class DiagnosticsRecorder {
+final class DiagnosticsRecorder: ObservableObject {
     static let shared = DiagnosticsRecorder()
 
     private(set) var counts: [KeyOutcome: Int] = [:]
+    /// Keys since the typing test started (TypingTest.swift), shown as they come.
+    @Published private(set) var sessionCounts: [KeyOutcome: Int] = [:]
+    @Published private(set) var isSessionRunning = false
     private var recent: [String] = []
     private var lastKeyNote: String?
     private let maxRecent = 40
@@ -46,8 +49,23 @@ final class DiagnosticsRecorder {
     }()
 
     /// One key. Repeats of the same outcome in the same app are counted, not listed.
+    func startSession() {
+        sessionCounts = [:]
+        isSessionRunning = true
+        note("typing test started")
+    }
+
+    func stopSession() {
+        guard isSessionRunning else { return }
+        isSessionRunning = false
+        note("typing test ended")
+    }
+
+    var sessionKeyCount: Int { sessionCounts.values.reduce(0, +) }
+
     func key(_ outcome: KeyOutcome, app: String?) {
         counts[outcome, default: 0] += 1
+        if isSessionRunning { sessionCounts[outcome, default: 0] += 1 }
         let note = "key: \(outcome.rawValue) in \(app ?? "?")"
         Diagnostics.hook.debug("\(note, privacy: .public)")
         guard note != lastKeyNote else { return }
@@ -137,6 +155,10 @@ extension AppState {
             recorder.counts[outcome].map { "\(outcome.rawValue) \($0)" }
         }
         lines.append("Keys since launch: \(counts.isEmpty ? "none seen" : counts.joined(separator: ", "))")
+        let testCounts = KeyOutcome.allCases.compactMap { outcome in
+            recorder.sessionCounts[outcome].map { "\(outcome.rawValue) \($0)" }
+        }
+        lines.append("Keys in the typing test: \(testCounts.isEmpty ? "none seen" : testCounts.joined(separator: ", "))")
         lines.append("Recent:")
         lines.append(contentsOf: recorder.recentLines.map { "  \($0)" })
         return lines.joined(separator: "\n")

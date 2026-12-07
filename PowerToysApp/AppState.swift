@@ -275,6 +275,8 @@ final class AppState: ObservableObject {
 
     /// For the diagnostic report (Diagnostics.swift).
     var hookStatusDescription: String { hookManager.statusDescription }
+    var isHookRunning: Bool { hookManager.isRunning }
+    var isHookEnabled: Bool { hookManager.isTapEnabled }
 
     func refreshAccessibilityAndHook(prompt: Bool = false) {
         let trusted = InputHookManager.hasAccessibilityPermission(prompt: prompt)
