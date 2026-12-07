@@ -56,6 +56,10 @@
 "settings.general.permissions.granted" = "Đã cấp quyền";
 "settings.general.permissions.required" = "Cần cấp quyền để bắt phím và chuột";
 "settings.general.permissions.recheck" = "Kiểm tra lại";
+"settings.general.diagnostics.title" = "Thông tin chẩn đoán";
+"settings.general.diagnostics.copy" = "Sao chép";
+"settings.general.diagnostics.description" = "Nếu gõ tiếng Việt không được, hãy sao chép và gửi cho nhà phát triển. Không chứa nội dung bạn đã gõ.";
+"settings.general.diagnostics.copied" = "Đã sao chép. Dán vào issue trên GitHub hoặc tin nhắn gửi nhà phát triển.";
 "settings.general.permissions.grant" = "Cấp quyền…";
 "settings.general.community.section" = "Danh sách cộng đồng";
 "settings.general.community.autoSync" = "Tự động đồng bộ từ GitHub (mỗi 24h)";

@@ -56,6 +56,10 @@
 "settings.general.permissions.granted" = "Permission granted";
 "settings.general.permissions.required" = "Permission required to capture keyboard & mouse events";
 "settings.general.permissions.recheck" = "Re-check";
+"settings.general.diagnostics.title" = "Diagnostic Info";
+"settings.general.diagnostics.copy" = "Copy";
+"settings.general.diagnostics.description" = "If Vietnamese typing does not work, copy this and send it to the developer. It never includes what you typed.";
+"settings.general.diagnostics.copied" = "Copied. Paste it into a GitHub issue or a message to the developer.";
 "settings.general.permissions.grant" = "Grant Access…";
 "settings.general.community.section" = "Community Lists";
 "settings.general.community.autoSync" = "Auto-sync from GitHub (every 24h)";
