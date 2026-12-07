@@ -153,6 +153,7 @@ final class AppState: ObservableObject {
         didSet {
             guard !isReloading else { return }
             settings.mouseButtonBackForward = mouseButtonBackForward
+            updateHookSideButtonAvailability()
         }
     }
     @Published var autoSyncCommunityEnabled: Bool {
@@ -203,6 +204,39 @@ final class AppState: ObservableObject {
     }
     var devBuildObservers: [NSObjectProtocol] = []
     @Published var connectedExternalMice: [ConnectedMouseDevice] = []
+    /// Mice (`deviceKey`) that were seen sending a side button although their HID report
+    /// descriptor declares none, i.e. the buttons arrive through a vendor driver or a
+    /// virtual device. Learned from the event tap, kept across launches.
+    @Published private(set) var learnedSideButtonMice: Set<String> =
+        Set(UserDefaults.standard.stringArray(forKey: AppState.learnedSideButtonMiceKey) ?? [])
+
+    /// Whether to offer the side-button mapping: a connected mouse declares a 4th/5th
+    /// button, or was seen sending one. Stays true while the feature is on, so a mouse
+    /// whose report descriptor under-reports never hides a toggle already in use.
+    var mouseSupportsSideButtons: Bool {
+        mouseButtonBackForward || connectedExternalMice.contains { hasSideButtons($0) }
+    }
+
+    private func hasSideButtons(_ mouse: ConnectedMouseDevice) -> Bool {
+        mouse.hasSideButtons || learnedSideButtonMice.contains(mouse.deviceKey)
+    }
+
+    /// A side button was pressed, so every connected mouse that declares none is a
+    /// candidate. The event carries no device identity, so with two such mice connected
+    /// both are marked; the cost is one toggle offered to a mouse that cannot use it.
+    private func noteSideButtonPressed() {
+        let candidates = connectedExternalMice.filter { !hasSideButtons($0) }.map(\.deviceKey)
+        guard !candidates.isEmpty else { return }
+        let learned = learnedSideButtonMice.union(candidates)
+        guard learned != learnedSideButtonMice else { return }
+        learnedSideButtonMice = learned
+        UserDefaults.standard.set(Array(learned), forKey: Self.learnedSideButtonMiceKey)
+        updateHookSideButtonAvailability()
+    }
+
+    private func updateHookSideButtonAvailability() {
+        hookManager.sideButtonsAvailable = mouseSupportsSideButtons
+    }
     /// Combined result of "Sync Now" (General tab).
     @Published var communitySyncStatus: String = ""
     @Published var isSyncingAll = false
@@ -213,6 +247,8 @@ final class AppState: ObservableObject {
     @Published private(set) var syncedIDs: [CommunityList: Set<String>] = [:]
     @Published private(set) var lastSyncAddedIDs: [CommunityList: Set<String>] = [:]
     @Published private(set) var dismissedIDs: [CommunityList: Set<String>] = [:]
+
+    private static let learnedSideButtonMiceKey = "learnedSideButtonMice"
 
     private let settings = SharedSettingsStore.shared
     private let hookManager = InputHookManager()
@@ -263,7 +299,9 @@ final class AppState: ObservableObject {
 
     private func startHIDMonitoring() {
         hidMonitor.onDevicesChanged = { [weak self] devices in
-            self?.connectedExternalMice = devices
+            guard let self else { return }
+            self.connectedExternalMice = devices
+            self.updateHookSideButtonAvailability()
         }
         hidMonitor.onKeyboardsChanged = { [weak self] keyboards in
             guard let self else { return }
@@ -271,6 +309,10 @@ final class AppState: ObservableObject {
             self.applyKeyboardRemap()
         }
         hidMonitor.start()
+        hookManager.onSideButtonPressed = { [weak self] in
+            self?.noteSideButtonPressed()
+        }
+        updateHookSideButtonAvailability()
     }
 
     func refreshAccessibilityAndHook(prompt: Bool = false) {
@@ -336,6 +378,7 @@ final class AppState: ObservableObject {
         knownKeyboardNames = settings.knownKeyboardNames
         refreshSyncProvenance()
         hookManager.syncFromSettings()
+        updateHookSideButtonAvailability()
         applyKeyboardRemap()
         applyKeepAwake()
         applyAppTheme()

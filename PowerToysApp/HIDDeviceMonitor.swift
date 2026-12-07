@@ -12,6 +12,17 @@ struct ConnectedHIDDevice: Identifiable, Equatable, Sendable {
     let productID: Int
     let transport: String?
     let isBuiltIn: Bool
+    /// Highest usage the device declares on the HID Button page, 0 when the report
+    /// descriptor could not be read.
+    var buttonUsageMax: Int = 0
+
+    /// Whether the device declares a 4th and 5th button, i.e. the side Back/Forward pair
+    /// `InputHookManager` maps (`buttonNumber` 3 and 4).
+    ///
+    /// Wireless receivers and generic descriptors over-report, so a true value means
+    /// "may have"; `buttonUsageMax <= 3` is the reliable half of the test, a device that
+    /// certainly has no side buttons.
+    var hasSideButtons: Bool { buttonUsageMax >= 4 }
 
     var deviceKey: String { "\(vendorID):\(productID)" }
 
@@ -132,8 +143,13 @@ final class HIDDeviceMonitor {
         var externalMice: [ConnectedHIDDevice] = []
         var externalKeyboards: [ConnectedHIDDevice] = []
         for interfaces in groups.values {
+            // The side buttons may be declared on any interface of a physical device,
+            // so the device's capability is the highest button usage across all of them.
+            let buttonUsageMax = interfaces.map(\.info.buttonUsageMax).max() ?? 0
             if let mouse = interfaces.first(where: \.isPrimaryMouse) {
-                externalMice.append(mouse.info)
+                var info = mouse.info
+                info.buttonUsageMax = buttonUsageMax
+                externalMice.append(info)
             } else if let keyboard = interfaces.first(where: \.isPrimaryKeyboard) {
                 externalKeyboards.append(keyboard.info)
             }
@@ -179,7 +195,71 @@ final class HIDDeviceMonitor {
             vendorID: vendorID,
             productID: productID,
             transport: transport,
-            isBuiltIn: isBuiltIn
+            isBuiltIn: isBuiltIn,
+            buttonUsageMax: buttonUsageMax(of: device)
         )
+    }
+
+    /// Highest Button-page usage in the device's HID report descriptor.
+    ///
+    /// Reads the descriptor from IOKit rather than walking HID elements:
+    /// `IOHIDDeviceCopyMatchingElements` needs the device open, which fails with
+    /// `kIOReturnNotPermitted` until Input Monitoring is granted, while this property
+    /// is readable right away.
+    private static func buttonUsageMax(of device: IOHIDDevice) -> Int {
+        guard let descriptor = IOHIDDeviceGetProperty(device, kIOHIDReportDescriptorKey as CFString) as? Data else {
+            return 0
+        }
+        return parseButtonUsageMax(descriptor)
+    }
+
+    /// Minimal report-descriptor walk: follows the current Usage Page and records every
+    /// Usage / Usage Maximum item that belongs to the Button page.
+    static func parseButtonUsageMax(_ descriptor: Data) -> Int {
+        let buttonPage = 0x09
+        let bytes = [UInt8](descriptor)
+        var index = 0
+        var usagePage = 0
+        var maxUsage = 0
+
+        while index < bytes.count {
+            let prefix = bytes[index]
+            index += 1
+
+            // A long item carries its own size byte; nothing we need is encoded in one.
+            if prefix == 0xFE {
+                guard index < bytes.count else { break }
+                index += 2 + Int(bytes[index])
+                continue
+            }
+
+            let sizeCode = Int(prefix & 0x03)
+            let size = sizeCode == 3 ? 4 : sizeCode
+            let type = Int((prefix >> 2) & 0x03)
+            let tag = Int((prefix >> 4) & 0x0F)
+            guard index + size <= bytes.count else { break }
+
+            var value = 0
+            for offset in 0..<size {
+                value |= Int(bytes[index + offset]) << (8 * offset)
+            }
+            index += size
+
+            switch (type, tag) {
+            case (1, 0):
+                // Global / Usage Page
+                usagePage = value
+            case (2, 0), (2, 2):
+                // Local / Usage and Usage Maximum. A four-byte usage carries its own
+                // page in the high 16 bits and ignores the current Usage Page.
+                let page = size == 4 ? (value >> 16) : usagePage
+                let usage = size == 4 ? (value & 0xFFFF) : value
+                if page == buttonPage { maxUsage = max(maxUsage, usage) }
+            default:
+                break
+            }
+        }
+
+        return maxUsage
     }
 }
