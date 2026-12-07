@@ -2,7 +2,7 @@
 # Releases the build distributed outside the App Store: the Photonix edition
 # without the sandbox (PhotonixEdition/project.direct.yml), on GitHub Releases.
 #
-#   Scripts/release.sh             build, sign, notarize, pack: build/release/<version>/
+#   Scripts/release.sh             build, sign, notarize, pack: build/release.noindex/<version>/
 #   Scripts/release.sh --publish   the same, then publish the GitHub release
 #   Scripts/release.sh --beta      the same, published as a beta (a GitHub prerelease)
 #   Scripts/release.sh --promote 1.0.160   turn that beta into the release, unchanged
@@ -81,10 +81,10 @@ if [ -n "$PROMOTE" ]; then
         || fail "There is no v$V on GitHub."
     [ "$pre" = true ] || fail "v$V is already a release."
     step "Promoting the beta v$V to the latest release"
-    LATEST_DIR="$ROOT/build/release/$V/latest"
+    LATEST_DIR="$ROOT/build/release.noindex/$V/latest"
     mkdir -p "$LATEST_DIR"
-    if [ -f "$ROOT/build/release/$V/MacPowerToys-$V.dmg" ]; then
-        ln -f "$ROOT/build/release/$V/MacPowerToys-$V.dmg" "$LATEST_DIR/MacPowerToys.dmg"
+    if [ -f "$ROOT/build/release.noindex/$V/MacPowerToys-$V.dmg" ]; then
+        ln -f "$ROOT/build/release.noindex/$V/MacPowerToys-$V.dmg" "$LATEST_DIR/MacPowerToys.dmg"
     else
         gh release download "v$V" --repo "$REPO" --pattern "MacPowerToys-$V.dmg" --dir "$LATEST_DIR" --clobber
         mv "$LATEST_DIR/MacPowerToys-$V.dmg" "$LATEST_DIR/MacPowerToys.dmg"
@@ -126,7 +126,7 @@ TEAM_ID=$(sed -n 's/^ *DEVELOPMENT_TEAM *= *\([A-Z0-9]*\).*/\1/p' "$ROOT/Config/
 
 # MARK: 1. Archive
 
-OUT="$ROOT/build/release"
+OUT="$ROOT/build/release.noindex"
 WORK="$OUT/in-progress"
 rm -rf "$WORK"
 mkdir -p "$WORK"
@@ -136,7 +136,7 @@ LOG="$WORK/xcodebuild.log"
 step "Archiving (Release)"
 (cd "$PHOTONIX" && xcodegen generate --quiet --spec project.direct.yml)
 if ! (cd "$PHOTONIX" && xcodebuild -project MacPowerToysDirect.xcodeproj -scheme MacPowerToys \
-        -configuration Release -derivedDataPath build/DerivedData-Direct \
+        -configuration Release -derivedDataPath build/DerivedData-Direct.noindex \
         -archivePath "$ARCHIVE" archive) >"$LOG" 2>&1; then
     grep -E "error:" "$LOG" | sort -u | head -20
     fail "archive failed, full log in $LOG"
@@ -149,7 +149,7 @@ MIN_OS=$(/usr/libexec/PlistBuddy -c "Print :LSMinimumSystemVersion" "$PLIST")
 ED_KEY=$(/usr/libexec/PlistBuddy -c "Print :SUPublicEDKey" "$PLIST" 2>/dev/null || true)
 echo "Mac PowerToys $VERSION ($BUILD), macOS $MIN_OS or later"
 
-SPARKLE_BIN=$(find "$PHOTONIX/build/DerivedData-Direct/SourcePackages/artifacts" -type d -path '*/Sparkle/bin' 2>/dev/null | head -1)
+SPARKLE_BIN=$(find "$PHOTONIX/build/DerivedData-Direct.noindex/SourcePackages/artifacts" -type d -path '*/Sparkle/bin' 2>/dev/null | head -1)
 [ -n "$SPARKLE_BIN" ] || fail "Sparkle's tools were not found next to the build."
 if [ -z "$ED_KEY" ]; then
     fail "No Sparkle key yet, so the released app could not check its updates. Once per developer:

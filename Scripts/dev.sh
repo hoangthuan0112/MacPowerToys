@@ -28,13 +28,13 @@ xcodegen generate --quiet --spec project.dev.yml
 LOG="$PHOTONIX/build/dev-build.log"
 mkdir -p "$PHOTONIX/build"
 if ! xcodebuild -project MacPowerToysDev.xcodeproj -scheme MacPowerToys -configuration "$CONFIG" \
-        -derivedDataPath build/DerivedData-Dev build >"$LOG" 2>&1; then
+        -derivedDataPath build/DerivedData-Dev.noindex build >"$LOG" 2>&1; then
     grep -E "error:" "$LOG" | sort -u | head -20
     echo "error: build failed, full log in $LOG" >&2
     exit 1
 fi
 
-APP="$PHOTONIX/build/DerivedData-Dev/Build/Products/$CONFIG/MacPowerToys Dev.app"
+APP="$PHOTONIX/build/DerivedData-Dev.noindex/Build/Products/$CONFIG/MacPowerToys Dev.app"
 DEST="/Applications/MacPowerToys Dev.app"
 
 echo "==> Installing in $DEST"

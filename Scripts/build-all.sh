@@ -66,7 +66,7 @@ build() {
     fi
 }
 
-build "Native edition" "$ROOT" project.yml MacPowerToys DerivedData
+build "Native edition" "$ROOT" project.yml MacPowerToys DerivedData.noindex
 INSTALL_APP="$BUILT_APP"
 
 if [ -d "$PHOTONIX_EDITION" ]; then
@@ -74,9 +74,9 @@ if [ -d "$PHOTONIX_EDITION" ]; then
     # for the one-time registry login.
     # It is sandboxed with an App Group, so it needs provisioning profiles,
     # which Xcode makes and renews for the Team in Config/Signing.local.xcconfig.
-    build "Photonix edition, App Store" "$PHOTONIX_EDITION" project.yml MacPowerToys DerivedData -allowProvisioningUpdates
+    build "Photonix edition, App Store" "$PHOTONIX_EDITION" project.yml MacPowerToys DerivedData.noindex -allowProvisioningUpdates
     # The same UI without the sandbox, so it keeps the keyboard remap: the one to use on this Mac.
-    build "Photonix edition, this Mac" "$PHOTONIX_EDITION" project.direct.yml MacPowerToysDirect DerivedData-Direct
+    build "Photonix edition, this Mac" "$PHOTONIX_EDITION" project.direct.yml MacPowerToysDirect DerivedData-Direct.noindex
     INSTALL_APP="$BUILT_APP"
 else
     RESULTS+=("⏭️  Photonix edition: not checked out, skipped")
