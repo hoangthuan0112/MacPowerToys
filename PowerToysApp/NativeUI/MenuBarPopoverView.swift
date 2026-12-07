@@ -12,13 +12,18 @@ struct MenuBarPopoverView: View {
         VStack(alignment: .leading, spacing: 0) {
             if !appState.hasAccessibilityPermission {
                 MenuPopoverHoverRow {
-                    appState.refreshAccessibilityAndHook(prompt: true)
+                    appState.requestAccessibilityPermission()
                 } content: {
                     HStack(spacing: 8) {
                         Image(systemName: "exclamationmark.triangle.fill")
                             .foregroundStyle(.orange)
-                        Text(L("menubar.accessibilityBanner"))
-                            .font(.system(size: 13, weight: .medium))
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(L("menubar.accessibilityBanner"))
+                                .font(.system(size: 13, weight: .medium))
+                            Text(PermissionSettings.pagePath)
+                                .font(.system(size: 11))
+                                .foregroundStyle(.secondary)
+                        }
                         Spacer()
                         Image(systemName: "chevron.right")
                             .font(.system(size: 11, weight: .semibold))

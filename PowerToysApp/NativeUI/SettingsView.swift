@@ -154,14 +154,14 @@ private struct GeneralSettingsTab: View {
                     Image(systemName: appState.hasAccessibilityPermission ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
                         .foregroundStyle(appState.hasAccessibilityPermission ? .green : .orange)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(L("settings.general.permissions.accessibility"))
-                        Text(appState.hasAccessibilityPermission ? L("settings.general.permissions.granted") : L("settings.general.permissions.required"))
+                        Text(PermissionSettings.pageName)
+                        Text(appState.hasAccessibilityPermission ? L("settings.general.permissions.granted") : L("settings.general.permissions.required", PermissionSettings.pagePath))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                     Spacer()
                     Button(appState.hasAccessibilityPermission ? L("settings.general.permissions.recheck") : L("settings.general.permissions.grant")) {
-                        appState.refreshAccessibilityAndHook(prompt: !appState.hasAccessibilityPermission)
+                        if appState.hasAccessibilityPermission { appState.refreshAccessibilityAndHook() } else { appState.requestAccessibilityPermission() }
                     }
                 }
             }

@@ -2,7 +2,7 @@
 "settings.window.title" = "Mac PowerToys Settings";
 "menubar.accessibility.vi" = "Mac PowerToys: Vietnamese";
 "menubar.accessibility.en" = "Mac PowerToys: English";
-"menubar.accessibilityBanner" = "Accessibility permission required…";
+"menubar.accessibilityBanner" = "Permission needed to type Vietnamese…";
 "menubar.devBuild.handlesInput" = "Handle Keyboard & Mouse";
 "menubar.devBuild.handlesInput.on" = "The release is paused";
 "menubar.devBuild.handlesInput.off" = "The release handles them";
@@ -51,12 +51,14 @@
 "settings.general.startup.openSettings" = "Open Settings…";
 "settings.general.startup.error" = "Unable to update: %@";
 "settings.general.preferences.section" = "Preferences";
+"permission.page.accessibility" = "Accessibility";
+"permission.page.deviceControl" = "Device Control and Data Access";
+"permission.page.path" = "Privacy & Security → %@";
 "settings.general.permissions.section" = "System Permissions";
-"settings.general.permissions.accessibility" = "Accessibility";
 "settings.general.permissions.granted" = "Permission granted";
-"settings.general.permissions.required" = "Permission required to capture keyboard & mouse events";
+"settings.general.permissions.required" = "Turn on Mac PowerToys in %@. If it is on and this still shows: select it, click – to remove it, then add it again.";
 "settings.general.permissions.recheck" = "Re-check";
-"settings.general.permissions.grant" = "Grant Access…";
+"settings.general.permissions.grant" = "Open Settings…";
 "settings.general.community.section" = "Community Lists";
 "settings.general.community.autoSync" = "Auto-sync from GitHub (every 24h)";
 "settings.general.community.description" = "Updates excluded apps, games and keyboard names contributed by the community. Each list also has its own Sync button.";

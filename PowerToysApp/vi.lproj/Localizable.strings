@@ -2,7 +2,7 @@
 "settings.window.title" = "Cài đặt Mac PowerToys";
 "menubar.accessibility.vi" = "Mac PowerToys: Tiếng Việt";
 "menubar.accessibility.en" = "Mac PowerToys: Tiếng Anh";
-"menubar.accessibilityBanner" = "Cần cấp quyền Trợ năng…";
+"menubar.accessibilityBanner" = "Cần cấp quyền để gõ tiếng Việt…";
 "menubar.devBuild.handlesInput" = "Xử lý bàn phím & chuột";
 "menubar.devBuild.handlesInput.on" = "Bản chính thức đang tạm dừng";
 "menubar.devBuild.handlesInput.off" = "Bản chính thức đang xử lý";
@@ -51,12 +51,14 @@
 "settings.general.startup.openSettings" = "Mở Cài đặt…";
 "settings.general.startup.error" = "Không thể thay đổi: %@";
 "settings.general.preferences.section" = "Tùy chọn";
+"permission.page.accessibility" = "Trợ năng (Accessibility)";
+"permission.page.deviceControl" = "Device Control and Data Access";
+"permission.page.path" = "Quyền riêng tư & Bảo mật → %@";
 "settings.general.permissions.section" = "Quyền hệ thống";
-"settings.general.permissions.accessibility" = "Trợ năng (Accessibility)";
 "settings.general.permissions.granted" = "Đã cấp quyền";
-"settings.general.permissions.required" = "Cần cấp quyền để bắt phím và chuột";
+"settings.general.permissions.required" = "Bật Mac PowerToys ở %@. Nếu đã bật mà vẫn báo: chọn nó, bấm – để xoá rồi thêm lại.";
 "settings.general.permissions.recheck" = "Kiểm tra lại";
-"settings.general.permissions.grant" = "Cấp quyền…";
+"settings.general.permissions.grant" = "Mở cài đặt…";
 "settings.general.community.section" = "Danh sách cộng đồng";
 "settings.general.community.autoSync" = "Tự động đồng bộ từ GitHub (mỗi 24h)";
 "settings.general.community.description" = "Cập nhật app loại trừ, game và tên bàn phím do cộng đồng đóng góp. Mỗi danh sách cũng có nút đồng bộ riêng.";
