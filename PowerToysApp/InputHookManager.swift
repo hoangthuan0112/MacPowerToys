@@ -101,6 +101,9 @@ final class InputHookManager {
     func stop() {
         if let tap = eventTap {
             CGEvent.tapEnable(tap: tap, enable: false)
+            // Without this the disabled tap stays registered, and start() adds
+            // another: one more for each pause (AppState+DevBuild).
+            CFMachPortInvalidate(tap)
         }
         if let source = runLoopSource {
             CFRunLoopRemoveSource(CFRunLoopGetMain(), source, .commonModes)

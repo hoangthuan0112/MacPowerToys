@@ -275,7 +275,10 @@ final class AppState: ObservableObject {
 
     func refreshAccessibilityAndHook(prompt: Bool = false) {
         let trusted = InputHookManager.hasAccessibilityPermission(prompt: prompt)
+        let permissionChanged = trusted != hasAccessibilityPermission
         hasAccessibilityPermission = trusted
+        // The development build takes input over only with Accessibility (AppState+DevBuild).
+        if permissionChanged { announceDevInput() }
         if trusted {
             permissionTimer?.invalidate()
             permissionTimer = nil

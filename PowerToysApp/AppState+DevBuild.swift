@@ -65,13 +65,20 @@ extension AppState {
         announceDevInput()
     }
 
-    private func announceDevInput() {
+    /// The development build takes over only once it can: without Accessibility
+    /// it has no event tap, and a paused release would leave nobody typing.
+    private var devTakesInput: Bool { devHandlesInput && hasAccessibilityPermission }
+
+    /// Tells the release who handles input. Also called when Accessibility is
+    /// granted or revoked (refreshAccessibilityAndHook).
+    func announceDevInput() {
+        guard isDevBuild else { return }
         DistributedNotificationCenter.default().postNotificationName(
-            devHandlesInput ? Self.devTookInput : Self.devReleasedInput,
+            devTakesInput ? Self.devTookInput : Self.devReleasedInput,
             object: nil, userInfo: nil, deliverImmediately: true)
         // The release clears its keyboard mappings when it pauses, which may come
         // after this build set its own: set them again once it has.
-        if devHandlesInput {
+        if devTakesInput {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
                 MainActor.assumeIsolated { self?.applyKeyboardRemap() }
             }
