@@ -1,0 +1,235 @@
+#!/bin/bash
+# Releases the build distributed outside the App Store: the Photonix edition
+# without the sandbox (PhotonixEdition/project.direct.yml), on GitHub Releases.
+#
+#   Scripts/release.sh             build, sign, notarize, pack: build/release/<version>/
+#   Scripts/release.sh --publish   the same, then publish the GitHub release
+#
+# Options:
+#   --publish            create the GitHub release v<version> with the DMG and appcast.xml
+#   --notes-file FILE    release notes (Markdown) instead of GitHub's generated ones
+#   --allow-dirty        build with uncommitted changes (never with --publish)
+#
+# Steps:
+#   1. archive the Release build (version and build number from git, Scripts/set-version.sh)
+#   2. export it signed with Developer ID and upload it to Apple's notary service,
+#      through the Apple account signed in to Xcode (no password is stored here)
+#   3. wait for notarization, export the notarized app, staple it, check it with Gatekeeper
+#   4. pack MacPowerToys-<version>.dmg (app + Applications shortcut)
+#   5. sign the DMG with Sparkle's EdDSA key and write appcast.xml, the update feed
+#      the app reads from the latest release (SUFeedURL in project.direct.yml)
+#   6. with --publish: tag v<version> on the pushed commit and create the release
+#
+# One-time setup and the details: "Releasing" in PhotonixEdition/README.md.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PHOTONIX="$ROOT/PhotonixEdition"
+REPO="hoangthuan0112/MacPowerToys"
+PUBLISH=false
+ALLOW_DIRTY=false
+NOTES_FILE=""
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --publish) PUBLISH=true ;;
+        --allow-dirty) ALLOW_DIRTY=true ;;
+        --notes-file) shift; NOTES_FILE="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")" ;;
+        -h|--help) sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        *) echo "Unknown option: $1" >&2; exit 2 ;;
+    esac
+    shift
+done
+
+step() { printf '\n==> %s\n' "$*"; }
+fail() { printf 'error: %s\n' "$*" >&2; exit 1; }
+
+# MARK: Checks
+
+[ -d "$PHOTONIX" ] || fail "PhotonixEdition/ is not checked out (see its README)."
+command -v xcodegen >/dev/null || fail "xcodegen is not installed (brew install xcodegen)."
+$PUBLISH && $ALLOW_DIRTY && fail "--publish and --allow-dirty cannot go together."
+[ -z "$NOTES_FILE" ] || [ -f "$NOTES_FILE" ] || fail "No such notes file: $NOTES_FILE"
+
+for repo in "$ROOT" "$PHOTONIX"; do
+    if [ -n "$(git -C "$repo" status --porcelain)" ] && ! $ALLOW_DIRTY; then
+        fail "$repo has uncommitted changes. Commit them (the version comes from the commits), or pass --allow-dirty for a test build."
+    fi
+    if $PUBLISH; then
+        git -C "$repo" fetch --quiet origin
+        upstream=$(git -C "$repo" rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null) \
+            || fail "$repo: the branch has no upstream."
+        [ "$(git -C "$repo" rev-list --count "$upstream..HEAD")" = 0 ] \
+            || fail "$repo has commits that are not pushed. Push first, so the release matches GitHub."
+    fi
+done
+
+if $PUBLISH; then
+    command -v gh >/dev/null || fail "The GitHub CLI is not installed (brew install gh)."
+    gh auth status >/dev/null 2>&1 || fail "Not signed in to GitHub: gh auth login"
+fi
+
+TEAM_ID=$(sed -n 's/^ *DEVELOPMENT_TEAM *= *\([A-Z0-9]*\).*/\1/p' "$ROOT/Config/Signing.local.xcconfig" 2>/dev/null | tail -1)
+[ -n "$TEAM_ID" ] || fail "No Team ID: put DEVELOPMENT_TEAM in Config/Signing.local.xcconfig (see Config/Signing.xcconfig)."
+
+# MARK: 1. Archive
+
+OUT="$ROOT/build/release"
+WORK="$OUT/in-progress"
+rm -rf "$WORK"
+mkdir -p "$WORK"
+ARCHIVE="$WORK/MacPowerToys.xcarchive"
+LOG="$WORK/xcodebuild.log"
+
+step "Archiving (Release)"
+(cd "$PHOTONIX" && xcodegen generate --quiet --spec project.direct.yml)
+if ! (cd "$PHOTONIX" && xcodebuild -project MacPowerToysDirect.xcodeproj -scheme MacPowerToys \
+        -configuration Release -derivedDataPath build/DerivedData-Direct \
+        -archivePath "$ARCHIVE" archive) >"$LOG" 2>&1; then
+    grep -E "error:" "$LOG" | sort -u | head -20
+    fail "archive failed, full log in $LOG"
+fi
+
+PLIST="$ARCHIVE/Products/Applications/MacPowerToys.app/Contents/Info.plist"
+VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$PLIST")
+BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$PLIST")
+MIN_OS=$(/usr/libexec/PlistBuddy -c "Print :LSMinimumSystemVersion" "$PLIST")
+ED_KEY=$(/usr/libexec/PlistBuddy -c "Print :SUPublicEDKey" "$PLIST" 2>/dev/null || true)
+echo "Mac PowerToys $VERSION ($BUILD), macOS $MIN_OS or later"
+
+SPARKLE_BIN=$(find "$PHOTONIX/build/DerivedData-Direct/SourcePackages/artifacts" -type d -path '*/Sparkle/bin' 2>/dev/null | head -1)
+[ -n "$SPARKLE_BIN" ] || fail "Sparkle's tools were not found next to the build."
+if [ -z "$ED_KEY" ]; then
+    fail "No Sparkle key yet, so the released app could not check its updates. Once per developer:
+    \"$SPARKLE_BIN/generate_keys\"
+  creates the key in your login keychain and prints the public key. Put it in
+  SPARKLE_PUBLIC_KEY in PhotonixEdition/project.direct.yml, commit, and run this again.
+  Keep a copy of the private key somewhere safe: \"$SPARKLE_BIN/generate_keys\" -x <file>"
+fi
+
+DEST="$OUT/$VERSION"
+DMG_NAME="MacPowerToys-$VERSION.dmg"
+REUSE=false
+if [ -e "$DEST" ]; then
+    # Built before without --publish: publish exactly what was checked then.
+    if $PUBLISH && [ -f "$DEST/$DMG_NAME" ] && [ -f "$DEST/appcast.xml" ]; then
+        REUSE=true
+        echo "Using the DMG and appcast already built in $DEST"
+        rm -rf "$WORK"
+    else
+        fail "$DEST already exists. A new release needs a new commit (a new version); delete that folder to rebuild this one."
+    fi
+fi
+
+if ! $REUSE; then
+
+# MARK: 2. Developer ID export and notarization
+
+step "Signing with Developer ID and uploading to Apple's notary service"
+cat >"$WORK/ExportOptions.plist" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>method</key><string>developer-id</string>
+    <key>destination</key><string>upload</string>
+    <key>signingStyle</key><string>automatic</string>
+    <key>teamID</key><string>$TEAM_ID</string>
+</dict>
+</plist>
+EOF
+if ! xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportOptionsPlist "$WORK/ExportOptions.plist" \
+        -exportPath "$WORK/upload" -allowProvisioningUpdates >>"$LOG" 2>&1; then
+    grep -E "error:|Error" "$LOG" | sort -u | tail -15
+    fail "Developer ID export or notarization upload failed, full log in $LOG.
+  The Apple account in Xcode (Settings > Accounts) must be the team's Account Holder or Admin
+  for Xcode to make the Developer ID certificate."
+fi
+
+# MARK: 3. Notarized app
+
+step "Waiting for notarization (usually a few minutes)"
+APP_DIR="$WORK/notarized"
+for attempt in $(seq 1 60); do
+    if xcodebuild -exportNotarizedApp -archivePath "$ARCHIVE" -exportPath "$APP_DIR" >>"$LOG" 2>&1; then
+        break
+    fi
+    [ "$attempt" -lt 60 ] || fail "Not notarized after 30 minutes. Apple's answer is in $LOG; run
+  xcodebuild -exportNotarizedApp -archivePath \"$ARCHIVE\" -exportPath \"$APP_DIR\"
+  later, or check the history in Xcode's Organizer."
+    sleep 30
+done
+APP="$APP_DIR/MacPowerToys.app"
+[ -d "$APP" ] || fail "The notarized export has no MacPowerToys.app (see $LOG)."
+
+xcrun stapler staple "$APP" >>"$LOG" 2>&1 || true
+xcrun stapler validate "$APP" || fail "The app has no notarization ticket stapled."
+spctl --assess --type execute --verbose=2 "$APP" 2>&1 | tee -a "$LOG" | grep -q "Notarized Developer ID" \
+    || fail "Gatekeeper does not accept the app (see $LOG)."
+echo "Notarized, stapled and accepted by Gatekeeper"
+
+# MARK: 4. DMG
+
+step "Packing the DMG"
+STAGE="$WORK/dmg"
+mkdir -p "$STAGE"
+ditto "$APP" "$STAGE/MacPowerToys.app"
+ln -s /Applications "$STAGE/Applications"
+hdiutil create -quiet -volname "Mac PowerToys" -srcfolder "$STAGE" -ov -format UDZO "$WORK/$DMG_NAME"
+# The app inside is what Gatekeeper checks; a local Developer ID certificate, if
+# there is one, also signs the DMG itself.
+DEV_ID=$(security find-identity -v -p codesigning | sed -n "s/.*\"\(Developer ID Application: .*($TEAM_ID)\)\"/\1/p" | head -1)
+if [ -n "$DEV_ID" ]; then
+    codesign --sign "$DEV_ID" --timestamp "$WORK/$DMG_NAME"
+fi
+
+# MARK: 5. Sparkle signature and appcast
+
+step "Writing the update feed"
+SIGNATURE=$("$SPARKLE_BIN/sign_update" "$WORK/$DMG_NAME")
+case "$SIGNATURE" in
+    *sparkle:edSignature=*) ;;
+    *) fail "sign_update did not sign the DMG: $SIGNATURE" ;;
+esac
+cat >"$WORK/appcast.xml" <<EOF
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Mac PowerToys</title>
+    <item>
+      <title>Mac PowerToys $VERSION</title>
+      <pubDate>$(LC_ALL=C date -R)</pubDate>
+      <sparkle:version>$BUILD</sparkle:version>
+      <sparkle:shortVersionString>$VERSION</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>$MIN_OS</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://github.com/$REPO/releases/tag/v$VERSION</sparkle:releaseNotesLink>
+      <enclosure url="https://github.com/$REPO/releases/download/v$VERSION/$DMG_NAME" type="application/octet-stream" $SIGNATURE />
+    </item>
+  </channel>
+</rss>
+EOF
+
+mkdir -p "$DEST"
+mv "$WORK/$DMG_NAME" "$WORK/appcast.xml" "$DEST/"
+mv "$ARCHIVE" "$DEST/"
+mv "$LOG" "$DEST/"
+rm -rf "$WORK"
+echo "Ready in $DEST"
+
+fi
+
+# MARK: 6. GitHub release
+
+if ! $PUBLISH; then
+    printf '\nNot published. To publish this version, run: Scripts/release.sh --publish\n'
+    printf '(it publishes the files above, as long as no commit was added since)\n'
+    exit 0
+fi
+
+step "Publishing v$VERSION on GitHub"
+notes=(--generate-notes)
+[ -z "$NOTES_FILE" ] || notes=(--notes-file "$NOTES_FILE")
+gh release create "v$VERSION" "$DEST/$DMG_NAME" "$DEST/appcast.xml" \
+    --repo "$REPO" --target "$(git -C "$ROOT" rev-parse HEAD)" \
+    --title "Mac PowerToys $VERSION" "${notes[@]}"
+echo "Published: https://github.com/$REPO/releases/tag/v$VERSION"

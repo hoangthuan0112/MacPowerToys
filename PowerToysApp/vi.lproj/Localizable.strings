@@ -58,6 +58,12 @@
 "settings.general.community.syncNow" = "Đồng bộ ngay";
 "settings.general.about.section" = "Giới thiệu";
 "settings.general.about.version" = "Phiên bản";
+"settings.general.about.autoUpdate" = "Tự động kiểm tra cập nhật";
+"settings.general.about.checkForUpdates" = "Kiểm tra cập nhật";
+"menubar.update.restart" = "Khởi động lại để cập nhật";
+"menubar.update.ready" = "Phiên bản %@ đã tải xong";
+"menubar.update.check" = "Kiểm tra cập nhật…";
+"menubar.update.badge" = "Mới";
 "settings.general.about.author" = "Tác giả";
 "settings.general.about.sourceCode" = "Mã nguồn";
 

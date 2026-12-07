@@ -6,6 +6,11 @@ struct PowerToysApp: App {
     @StateObject private var appState = AppState()
     @Environment(\.openWindow) private var openWindow
 
+    init() {
+        // Starts Sparkle's scheduled checks at launch, in the build that has it.
+        _ = AppUpdater.shared
+    }
+
     var body: some Scene {
         MenuBarExtra {
             MenuBarPopoverView(appState: appState) {

@@ -1,0 +1,90 @@
+import Foundation
+#if canImport(Sparkle)
+import Sparkle
+#endif
+
+/// In-app updates through Sparkle, for the build distributed outside the Mac App Store.
+///
+/// Only that build links Sparkle (PhotonixEdition/project.direct.yml). The App Store build
+/// must update through the App Store (guideline 2.4.5(vii)) and the native edition is not
+/// released, so neither links it and `isAvailable` is false there.
+///
+/// The feed is the `appcast.xml` asset of the latest GitHub release (`SUFeedURL`), and each
+/// update is checked against the EdDSA public key in `SUPublicEDKey`; Scripts/release.sh
+/// writes both.
+///
+/// Updates download in the background (`SUAutomaticallyUpdate`). Sparkle would install one
+/// when the app quits, but a menu bar app rarely quits, so once it is ready the popover
+/// shows "Restart to Update" (`readyVersion`) and `installAndRelaunch()` installs it now.
+@MainActor
+final class AppUpdater: NSObject, ObservableObject {
+    static let shared = AppUpdater()
+
+    @Published private(set) var automaticallyChecks = false
+    /// Version of an update that is downloaded and waits to be installed.
+    @Published private(set) var readyVersion: String?
+
+    #if canImport(Sparkle)
+    private var controller: SPUStandardUpdaterController?
+    private var installNow: (() -> Void)?
+    #endif
+
+    private override init() {
+        super.init()
+        #if canImport(Sparkle)
+        // Sparkle rejects every update without a public key, so a build made before the
+        // first release (no key yet) leaves the updater off instead of showing errors.
+        let key = (Bundle.main.object(forInfoDictionaryKey: "SUPublicEDKey") as? String) ?? ""
+        guard !key.isEmpty, !key.hasPrefix("$(") else { return }
+        let controller = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: self,
+                                                      userDriverDelegate: nil)
+        self.controller = controller
+        automaticallyChecks = controller.updater.automaticallyChecksForUpdates
+        #endif
+    }
+
+    /// True when this build can update itself.
+    var isAvailable: Bool {
+        #if canImport(Sparkle)
+        controller != nil
+        #else
+        false
+        #endif
+    }
+
+    /// Checks now and shows Sparkle's window with the result.
+    func checkForUpdates() {
+        #if canImport(Sparkle)
+        controller?.checkForUpdates(nil)
+        #endif
+    }
+
+    func setAutomaticallyChecks(_ enabled: Bool) {
+        #if canImport(Sparkle)
+        controller?.updater.automaticallyChecksForUpdates = enabled
+        automaticallyChecks = controller?.updater.automaticallyChecksForUpdates ?? false
+        #endif
+    }
+
+    /// Installs the downloaded update and relaunches the app.
+    func installAndRelaunch() {
+        #if canImport(Sparkle)
+        guard let installNow else { return }
+        self.installNow = nil
+        installNow()
+        #endif
+    }
+}
+
+#if canImport(Sparkle)
+extension AppUpdater: SPUUpdaterDelegate {
+    /// Sparkle downloaded an update in the background and would install it at quit.
+    /// Keeping its install block, and answering yes, lets the user install it right away.
+    func updater(_ updater: SPUUpdater, willInstallUpdateOnQuit item: SUAppcastItem,
+                 immediateInstallationBlock immediateInstallHandler: @escaping () -> Void) -> Bool {
+        installNow = immediateInstallHandler
+        readyVersion = item.displayVersionString
+        return true
+    }
+}
+#endif
