@@ -58,6 +58,12 @@
 "settings.general.community.syncNow" = "Sync Now";
 "settings.general.about.section" = "About";
 "settings.general.about.version" = "Version";
+"settings.general.about.autoUpdate" = "Check for updates automatically";
+"settings.general.about.checkForUpdates" = "Check for Updates";
+"menubar.update.restart" = "Restart to Update";
+"menubar.update.ready" = "Version %@ is ready to install";
+"menubar.update.check" = "Check for Updates…";
+"menubar.update.badge" = "New";
 "settings.general.about.author" = "Author";
 "settings.general.about.sourceCode" = "Source Code";
 
