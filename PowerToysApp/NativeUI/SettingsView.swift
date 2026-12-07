@@ -106,7 +106,6 @@ private struct GeneralSettingsTab: View {
     @ObservedObject var appState: AppState
     @State private var loginItemStatus = SMAppService.mainApp.status
     @State private var loginItemError: String?
-    @Environment(\.openWindow) private var openWindow
 
     private var appVersion: String {
         let info = Bundle.main.infoDictionary
@@ -163,18 +162,6 @@ private struct GeneralSettingsTab: View {
                     Spacer()
                     Button(appState.hasAccessibilityPermission ? L("settings.general.permissions.recheck") : L("settings.general.permissions.grant")) {
                         appState.refreshAccessibilityAndHook(prompt: !appState.hasAccessibilityPermission)
-                    }
-                }
-                HStack {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(L("settings.general.diagnostics.title"))
-                        Text(L("settings.general.diagnostics.description"))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                    Button(L("settings.general.diagnostics.start")) {
-                        openWindow(id: "typing-test")
                     }
                 }
             }

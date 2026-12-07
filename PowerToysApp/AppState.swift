@@ -273,18 +273,10 @@ final class AppState: ObservableObject {
         hidMonitor.start()
     }
 
-    /// For the diagnostic report (Diagnostics.swift).
-    var hookStatusDescription: String { hookManager.statusDescription }
-    var isHookRunning: Bool { hookManager.isRunning }
-    var isHookEnabled: Bool { hookManager.isTapEnabled }
-
     func refreshAccessibilityAndHook(prompt: Bool = false) {
         let trusted = InputHookManager.hasAccessibilityPermission(prompt: prompt)
         let permissionChanged = trusted != hasAccessibilityPermission
         hasAccessibilityPermission = trusted
-        if permissionChanged {
-            DiagnosticsRecorder.shared.note("Accessibility: \(trusted ? "granted" : "not granted")")
-        }
         // The development build takes input over only with Accessibility (AppState+DevBuild).
         if permissionChanged { announceDevInput() }
         if trusted {
@@ -292,7 +284,6 @@ final class AppState: ObservableObject {
             permissionTimer = nil
             // Left to the other build while it handles keyboard and mouse (AppState+DevBuild).
             if isInputSuspended {
-                if hookManager.isRunning { DiagnosticsRecorder.shared.note("paused: the Dev build handles keyboard & mouse") }
                 hookManager.stop()
             } else {
                 _ = hookManager.start()

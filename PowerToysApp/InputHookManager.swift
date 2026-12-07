@@ -34,16 +34,6 @@ final class InputHookManager {
     /// before system shortcuts (⇧⌘4, ⌘Space…), which an in-app NSEvent monitor never receives.
     var shortcutCaptureHandler: ((UInt16, UInt64) -> Void)?
     var isRunning: Bool { eventTap != nil }
-    private var tapDisabledCount = 0
-
-    var isTapEnabled: Bool { eventTap.map { CGEvent.tapIsEnabled(tap: $0) } ?? false }
-
-    /// For the diagnostic report: whether the tap exists and macOS has it enabled.
-    var statusDescription: String {
-        guard let tap = eventTap else { return "not running" }
-        let enabled = CGEvent.tapIsEnabled(tap: tap)
-        return "running, \(enabled ? "enabled" : "DISABLED by macOS"), re-enabled \(tapDisabledCount)×"
-    }
 
     init(settings: SharedSettingsStore = .shared) {
         self.settings = settings
@@ -71,7 +61,6 @@ final class InputHookManager {
     func start() -> Bool {
         guard eventTap == nil else { return true }
         guard Self.hasAccessibilityPermission(prompt: false) else {
-            DiagnosticsRecorder.shared.note("event tap not started: no Accessibility")
             return false
         }
 
@@ -97,7 +86,6 @@ final class InputHookManager {
             },
             userInfo: refcon
         ) else {
-            DiagnosticsRecorder.shared.note("event tap FAILED: CGEvent.tapCreate returned nil with Accessibility granted")
             return false
         }
 
@@ -107,13 +95,11 @@ final class InputHookManager {
 
         self.eventTap = tap
         self.runLoopSource = source
-        DiagnosticsRecorder.shared.note("event tap started, enabled: \(CGEvent.tapIsEnabled(tap: tap))")
         return true
     }
 
     func stop() {
         if let tap = eventTap {
-            DiagnosticsRecorder.shared.note("event tap stopped")
             CGEvent.tapEnable(tap: tap, enable: false)
             // Without this the disabled tap stays registered, and start() adds
             // another: one more for each pause (AppState+DevBuild).
@@ -130,8 +116,6 @@ final class InputHookManager {
 
     private func handleEvent(type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
-            tapDisabledCount += 1
-            DiagnosticsRecorder.shared.note("event tap disabled by macOS (\(type == .tapDisabledByTimeout ? "timeout" : "user input")), re-enabling")
             if let tap = eventTap {
                 CGEvent.tapEnable(tap: tap, enable: true)
             }
@@ -269,31 +253,20 @@ final class InputHookManager {
 
     private func handleKeyDown(_ event: CGEvent) -> Unmanaged<CGEvent>? {
         guard settings.isVietnameseEnabled else {
-            DiagnosticsRecorder.shared.key(.vietnameseOff, app: nil)
             return Unmanaged.passUnretained(event)
         }
 
         if IsSecureEventInputEnabled() {
             engine.reset()
-            DiagnosticsRecorder.shared.key(.secureInput, app: nil)
             return Unmanaged.passUnretained(event)
         }
 
         let targetApp = resolveTargetApplication(for: event)
         let frontBundle = targetApp?.bundleIdentifier
         let targetPID = targetApp?.processIdentifier ?? 0
-        let record = { (outcome: KeyOutcome) in DiagnosticsRecorder.shared.key(outcome, app: frontBundle) }
 
-        // Typing into this app itself (the typing test): ask AppKit, not the
-        // Accessibility API, which would wait on this very thread.
-        let isOwnApp = targetPID == ProcessInfo.processInfo.processIdentifier
-        let isSecureField = isOwnApp
-            ? NSApp.keyWindow?.firstResponder is NSSecureTextField
-                || (NSApp.keyWindow?.firstResponder as? NSText)?.delegate is NSSecureTextField
-            : targetPID > 0 && isFocusInsideSecureTextField(pid: targetPID)
-        if isSecureField {
+        if targetPID > 0 && isFocusInsideSecureTextField(pid: targetPID) {
             engine.reset()
-            record(.secureTextField)
             return Unmanaged.passUnretained(event)
         }
         let isGameApp = frontBundle.map { cachedGameBundleIDs.contains($0) } ?? false
@@ -316,12 +289,10 @@ final class InputHookManager {
                     engine.reset()
                 }
                 gameMode.handleKeyCode(keyCode)
-                record(.gameMode)
                 return Unmanaged.passUnretained(event)
             }
             if !allowBeforeKey {
                 engine.reset()
-                record(.gameMode)
                 return Unmanaged.passUnretained(event)
             }
         } else {
@@ -330,14 +301,12 @@ final class InputHookManager {
             }
             if isExcludedApp {
                 engine.reset()
-                record(.excludedApp)
                 return Unmanaged.passUnretained(event)
             } else if settings.excludeIntegratedTerminals,
                       targetPID > 0,
                       isIDEWithIntegratedTerminal(bundleIdentifier: frontBundle),
                       isFocusInsideIntegratedTerminal(pid: targetPID) {
                 engine.reset()
-                record(.integratedTerminal)
                 return Unmanaged.passUnretained(event)
             }
         }
@@ -345,7 +314,6 @@ final class InputHookManager {
         let flags = event.flags
         if flags.contains(.maskCommand) || flags.contains(.maskControl) || flags.contains(.maskAlternate) {
             engine.reset()
-            record(.modifier)
             return Unmanaged.passUnretained(event)
         }
 
@@ -371,16 +339,13 @@ final class InputHookManager {
         guard let unicodeString = extractString(from: event), unicodeString.count == 1,
               let ch = unicodeString.first else {
             engine.reset()
-            record(.noCharacter)
             return Unmanaged.passUnretained(event)
         }
 
         let result = engine.processCharacter(ch)
         guard result.didTransform else {
-            record(.passedThrough)
             return Unmanaged.passUnretained(event)
         }
-        record(.transformed)
 
         let extraBackspaces = browserAutocompleteExtraBackspace(
             backspaceCount: result.backspaceCount,

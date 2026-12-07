@@ -42,11 +42,5 @@ struct PowerToysApp: App {
                 }
         }
         .windowResizability(.contentSize)
-
-        Window(L("typingTest.title"), id: "typing-test") {
-            TypingTestView(appState: appState)
-                .environment(\.locale, appState.effectiveLocale)
-        }
-        .windowResizability(.contentSize)
     }
 }
