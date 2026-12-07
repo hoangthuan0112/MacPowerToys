@@ -12,14 +12,14 @@ import AppKit
 /// development build lets go or quits. Their settings are already apart
 /// (`MPTSettingsSuite`).
 extension AppState {
-    static let devBundleID = "com.macpowertoys.app.dev"
+    static let devBundleID = AppIdentity.devBundleID
     static let devHandlesInputKey = "MPTDevHandlesInput"
     // Distinct names instead of userInfo, which the App Sandbox strips.
     private static let devTookInput = Notification.Name("com.macpowertoys.dev.tookInput")
     private static let devReleasedInput = Notification.Name("com.macpowertoys.dev.releasedInput")
     private static let releaseAsksDev = Notification.Name("com.macpowertoys.release.asksDev")
 
-    var isDevBuild: Bool { Bundle.main.bundleIdentifier == Self.devBundleID }
+    var isDevBuild: Bool { AppIdentity.isDevBuild }
 
     /// True while this app leaves keyboard and mouse to the other build.
     var isInputSuspended: Bool { isDevBuild ? !devHandlesInput : isPausedForDevBuild }

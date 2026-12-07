@@ -26,7 +26,7 @@ struct PowerToysApp: App {
         }
         .menuBarExtraStyle(.window)
 
-        Window(L("settings.window.title"), id: "settings") {
+        Window(AppIdentity.settingsWindowTitle, id: "settings") {
             SettingsView(appState: appState)
                 .environment(\.locale, appState.effectiveLocale)
                 .onAppear {
@@ -34,7 +34,7 @@ struct PowerToysApp: App {
                 }
                 .onReceive(NotificationCenter.default.publisher(for: NSWindow.willCloseNotification)) { notification in
                     if let window = notification.object as? NSWindow,
-                       (window.identifier?.rawValue.contains("settings") == true || window.title == L("settings.window.title")) {
+                       (window.identifier?.rawValue.contains("settings") == true || window.title == AppIdentity.settingsWindowTitle) {
                         DispatchQueue.main.async {
                             NSApp.setActivationPolicy(.accessory)
                         }
