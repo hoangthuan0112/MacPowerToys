@@ -33,6 +33,13 @@ final class InputHookManager {
     /// While set, the next non-modifier key press is handed here and swallowed. The tap sees it
     /// before system shortcuts (⇧⌘4, ⌘Space…), which an in-app NSEvent monitor never receives.
     var shortcutCaptureHandler: ((UInt16, UInt64) -> Void)?
+    /// Whether the side-button mapping is offered for the hardware in use (`AppState`).
+    /// False leaves buttons 3 and 4 untouched: swallowing them would take Back / Forward
+    /// away while no toggle is on screen to give it back.
+    var sideButtonsAvailable = false
+    /// Called on each side-button press. The press is proof the hardware has those buttons
+    /// even when no HID report descriptor declares them.
+    var onSideButtonPressed: (() -> Void)?
     var isRunning: Bool { eventTap != nil }
 
     init(settings: SharedSettingsStore = .shared) {
@@ -209,6 +216,18 @@ final class InputHookManager {
     private func handleOtherMouse(type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
         let buttonNumber = event.getIntegerValueField(.mouseEventButtonNumber)
         guard buttonNumber == 3 || buttonNumber == 4 else {
+            return Unmanaged.passUnretained(event)
+        }
+
+        // The press itself proves the buttons exist. A device can send them through a
+        // vendor driver or a virtual device whose HID descriptor declares three buttons,
+        // which HIDDeviceMonitor has no way to see.
+        if type == .otherMouseDown {
+            onSideButtonPressed?()
+        }
+
+        // Hardware the feature is not offered for is left alone.
+        guard sideButtonsAvailable else {
             return Unmanaged.passUnretained(event)
         }
 

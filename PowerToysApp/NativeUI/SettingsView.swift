@@ -302,7 +302,16 @@ private struct MouseSettingsTab: View {
             }
 
             Section(L("settings.mouse.buttons.section")) {
-                Toggle(isOn: $appState.mouseButtonBackForward) { Label(L("settings.mouse.buttons.backForward"), systemImage: "arrow.left.arrow.right") }
+                if appState.mouseSupportsSideButtons {
+                    Toggle(isOn: $appState.mouseButtonBackForward) { Label(L("settings.mouse.buttons.backForward"), systemImage: "arrow.left.arrow.right") }
+                } else {
+                    HStack(spacing: 8) {
+                        Image(systemName: "computermouse")
+                            .foregroundStyle(.secondary)
+                        Text(L("settings.mouse.buttons.unsupported"))
+                            .foregroundStyle(.secondary)
+                    }
+                }
             }
         }
         .formStyle(.grouped)

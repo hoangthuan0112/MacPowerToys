@@ -113,12 +113,14 @@ struct MenuBarPopoverView: View {
                         isOn: $appState.reverseMouseScroll
                     )
 
-                    MenuPopoverToggleRow(
-                        title: L("menubar.mouseBackForward"),
-                        systemImage: "arrow.left.arrow.right",
-                        tint: .orange,
-                        isOn: $appState.mouseButtonBackForward
-                    )
+                    if appState.mouseSupportsSideButtons {
+                        MenuPopoverToggleRow(
+                            title: L("menubar.mouseBackForward"),
+                            systemImage: "arrow.left.arrow.right",
+                            tint: .orange,
+                            isOn: $appState.mouseButtonBackForward
+                        )
+                    }
                 }
             }
             .padding(.bottom, 4)

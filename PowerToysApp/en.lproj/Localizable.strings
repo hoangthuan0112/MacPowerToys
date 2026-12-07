@@ -103,6 +103,7 @@
 "settings.mouse.scroll.speed" = "Scroll speed: %@";
 "settings.mouse.buttons.section" = "Extra Mouse Buttons";
 "settings.mouse.buttons.backForward" = "Map side buttons (Back / Forward) to Cmd+[ and Cmd+]";
+"settings.mouse.buttons.unsupported" = "No connected mouse has side buttons";
 
 /* External Keyboard Tab */
 "settings.extKeyboard.enable" = "Enable external keyboard keymap";

@@ -103,6 +103,7 @@
 "settings.mouse.scroll.speed" = "Tốc độ cuộn: %@";
 "settings.mouse.buttons.section" = "Nút phụ trên chuột";
 "settings.mouse.buttons.backForward" = "Gán nút hông (Back / Forward) thành Cmd+[ và Cmd+]";
+"settings.mouse.buttons.unsupported" = "Chuột đang kết nối không có nút hông";
 
 /* External Keyboard Tab */
 "settings.extKeyboard.enable" = "Bật đổi phím (Keymap) cho bàn phím rời";
