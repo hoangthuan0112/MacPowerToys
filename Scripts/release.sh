@@ -21,7 +21,8 @@
 #   4. pack MacPowerToys-<version>.dmg (app + Applications shortcut)
 #   5. sign the DMG with Sparkle's EdDSA key and write appcast.xml, the update feed
 #      the app reads from the latest release (SUFeedURL in project.direct.yml)
-#   6. with --publish: tag v<version> on the pushed commit and create the release
+#   6. with --publish: tag v<version> on the pushed commit and create the release,
+#      with the DMG also as MacPowerToys.dmg (a download link that never changes)
 #
 # One-time setup and the details: "Releasing" in PhotonixEdition/README.md.
 set -euo pipefail
@@ -38,7 +39,7 @@ while [ $# -gt 0 ]; do
         --publish) PUBLISH=true ;;
         --allow-dirty) ALLOW_DIRTY=true ;;
         --notes-file) shift; NOTES_FILE="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")" ;;
-        -h|--help) sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) sed -n '2,27p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) echo "Unknown option: $1" >&2; exit 2 ;;
     esac
     shift
@@ -285,7 +286,14 @@ fi
 step "Publishing v$VERSION on GitHub"
 notes=(--generate-notes)
 [ -z "$NOTES_FILE" ] || notes=(--notes-file "$NOTES_FILE")
-gh release create "v$VERSION" "$DEST/$DMG_NAME" "$DEST/appcast.xml" \
+# The same DMG also goes up as MacPowerToys.dmg, so one link always downloads
+# the latest version (the README's download button):
+#   https://github.com/$REPO/releases/latest/download/MacPowerToys.dmg
+LATEST_DMG="$DEST/latest/MacPowerToys.dmg"
+mkdir -p "$DEST/latest"
+ln -f "$DEST/$DMG_NAME" "$LATEST_DMG"
+gh release create "v$VERSION" "$DEST/$DMG_NAME" "$LATEST_DMG" "$DEST/appcast.xml" \
     --repo "$REPO" --target "$(git -C "$ROOT" rev-parse HEAD)" \
     --title "Mac PowerToys $VERSION" "${notes[@]}"
 echo "Published: https://github.com/$REPO/releases/tag/v$VERSION"
+echo "Download link: https://github.com/$REPO/releases/latest/download/MacPowerToys.dmg"

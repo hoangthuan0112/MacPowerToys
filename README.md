@@ -9,6 +9,16 @@ Bộ công cụ tiện ích dành cho power user trên macOS (viết bằng Swif
 - **Đa ngôn ngữ (Tiếng Việt / English)**: Tự động theo ngôn ngữ hệ thống macOS và hỗ trợ chọn ngôn ngữ riêng trong *Cài đặt chung → Ngôn ngữ*.
 - **Đồng bộ cộng đồng**: Tự động/thủ công cập nhật danh sách app loại trừ, game và bộ gõ tắt mẫu từ GitHub, hỗ trợ Import/Export JSON.
 
+## Tải về
+
+[![Tải Mac PowerToys cho macOS](https://img.shields.io/badge/T%E1%BA%A3i%20v%E1%BB%81-macOS%2026%2B-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/hoangthuan0112/MacPowerToys/releases/latest/download/MacPowerToys.dmg)
+
+1. Tải **[MacPowerToys.dmg](https://github.com/hoangthuan0112/MacPowerToys/releases/latest/download/MacPowerToys.dmg)** (luôn là bản mới nhất; ghi chú các phiên bản ở [Releases](https://github.com/hoangthuan0112/MacPowerToys/releases)).
+2. Mở file, kéo **MacPowerToys** vào **Applications** rồi mở app. App đã được ký Developer ID và Apple notarize nên mở bình thường.
+3. Cấp quyền **Trợ năng (Accessibility)** khi app hỏi (*System Settings → Privacy & Security*).
+
+Cần macOS 26 trở lên. App tự kiểm tra và tải bản mới trong nền; khi có bản mới, menu trên thanh menu hiện dòng **Khởi động lại để cập nhật**.
+
 ## Cấu trúc thư mục
 
 - `PowerToysCore/` — Swift Package chứa lõi xử lý tiếng Việt, macro, logic cuộn chuột, remap bàn phím, đa ngôn ngữ (`L10n`), và `SharedSettingsStore`.
