@@ -13,7 +13,8 @@
 #                        Updates" on get it; users and the download link keep the release
 #   --promote VERSION    make the beta VERSION the latest release (nothing is rebuilt, so
 #                        users get exactly the build that was tested)
-#   --notes-file FILE    release notes (Markdown) instead of GitHub's generated ones
+#   --notes-file FILE    release notes (Markdown) instead of GitHub's generated ones;
+#                        the update window then shows them, not the GitHub page
 #   --allow-dirty        build with uncommitted changes (never with --publish)
 #
 # Steps:
@@ -51,7 +52,7 @@ while [ $# -gt 0 ]; do
         --promote) shift; PROMOTE="${1:-}"; [ -n "$PROMOTE" ] || { echo "--promote needs a version" >&2; exit 2; } ;;
         --allow-dirty) ALLOW_DIRTY=true ;;
         --notes-file) shift; NOTES_FILE="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")" ;;
-        -h|--help) sed -n '2,35p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) sed -n '2,36p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) echo "Unknown option: $1" >&2; exit 2 ;;
     esac
     shift
@@ -59,6 +60,49 @@ done
 
 step() { printf '\n==> %s\n' "$*"; }
 fail() { printf 'error: %s\n' "$*" >&2; exit 1; }
+
+# Release notes (Markdown) as HTML for Sparkle's update window: headings, bullet
+# lists, paragraphs, **bold**, `code` and [links](url), which is all the notes use.
+# The style follows the window's light or dark appearance and system font.
+notes_html() {
+    python3 -I - "$1" <<'PY'
+import html, re, sys
+
+def inline(text):
+    text = html.escape(text, quote=False)
+    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    return re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', text)
+
+out = ["<style>:root{color-scheme:light dark}"
+       "body{font:13px -apple-system,sans-serif;margin:8px 12px}"
+       "h1,h2,h3{font-size:14px;margin:12px 0 4px}style+h1,style+h2,style+h3{margin-top:0}"
+       "ul{margin:4px 0;padding-left:20px}li{margin:2px 0}p{margin:6px 0}"
+       "code{font:12px ui-monospace,monospace}</style>"]
+in_list = False
+for line in open(sys.argv[1], encoding="utf-8").read().splitlines():
+    line = line.rstrip()
+    item = re.match(r"\s*[-*]\s+(.*)", line)
+    if item:
+        if not in_list:
+            out.append("<ul>")
+            in_list = True
+        out.append(f"<li>{inline(item.group(1))}</li>")
+        continue
+    if in_list:
+        out.append("</ul>")
+        in_list = False
+    heading = re.match(r"(#{1,3})\s+(.*)", line)
+    if heading:
+        out.append(f"<h{len(heading.group(1))}>{inline(heading.group(2))}</h{len(heading.group(1))}>")
+    elif line:
+        out.append(f"<p>{inline(line)}</p>")
+if in_list:
+    out.append("</ul>")
+# Inside a CDATA section, so its end marker must not appear.
+print("\n".join(out).replace("]]>", "]]&gt;"))
+PY
+}
 
 # The beta channel's feed: the appcast.xml of the "beta" prerelease. Every
 # publish, beta or release, puts its appcast there, so testers always get the
@@ -296,6 +340,17 @@ case "$SIGNATURE" in
     *sparkle:edSignature=*) ;;
     *) fail "sign_update did not sign the DMG: $SIGNATURE" ;;
 esac
+# What Sparkle's update window shows. With --notes-file, the notes themselves, as
+# HTML in <description>: a releaseNotesLink would show the whole GitHub page,
+# header and all. The full history stays a button away (fullReleaseNotesLink).
+# Without notes, GitHub writes them, so the window shows the release page.
+if [ -n "$NOTES_FILE" ]; then
+    NOTES_HTML=$(notes_html "$NOTES_FILE") || fail "Could not turn $NOTES_FILE into HTML."
+    RELEASE_NOTES="<description><![CDATA[$NOTES_HTML]]></description>
+      <sparkle:fullReleaseNotesLink>https://github.com/$REPO/releases</sparkle:fullReleaseNotesLink>"
+else
+    RELEASE_NOTES="<sparkle:releaseNotesLink>https://github.com/$REPO/releases/tag/v$VERSION</sparkle:releaseNotesLink>"
+fi
 cat >"$WORK/appcast.xml" <<EOF
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
@@ -307,7 +362,7 @@ cat >"$WORK/appcast.xml" <<EOF
       <sparkle:version>$BUILD</sparkle:version>
       <sparkle:shortVersionString>$VERSION</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>$MIN_OS</sparkle:minimumSystemVersion>
-      <sparkle:releaseNotesLink>https://github.com/$REPO/releases/tag/v$VERSION</sparkle:releaseNotesLink>
+      $RELEASE_NOTES
       <enclosure url="https://github.com/$REPO/releases/download/v$VERSION/$DMG_NAME" type="application/octet-stream" $SIGNATURE />
     </item>
   </channel>
