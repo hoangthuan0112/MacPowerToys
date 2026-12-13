@@ -69,10 +69,13 @@
 "settings.general.about.checkForUpdates" = "Check for Updates";
 "settings.general.about.betaUpdates" = "Receive Beta Updates";
 "settings.general.about.betaUpdates.description" = "Update to beta builds before they are released";
-"menubar.update.restart" = "Restart to Update";
+"menubar.update.restart" = "Update Now";
 "menubar.update.ready" = "Version %@ is ready to install";
 "menubar.update.check" = "Check for Updates…";
 "menubar.update.badge" = "New";
+"update.callout.title" = "Update available";
+"update.callout.message" = "Mac PowerToys %@ is downloaded. Installing it only reopens the app.";
+"update.callout.later" = "Later";
 "settings.general.about.author" = "Author";
 "settings.general.about.sourceCode" = "Source Code";
 
