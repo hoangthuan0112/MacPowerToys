@@ -16,7 +16,7 @@ import Sparkle
 ///
 /// Updates download in the background (`SUAutomaticallyUpdate`). Sparkle would install one
 /// when the app quits, but a menu bar app rarely quits, so once it is ready the popover
-/// shows "Update Now" (`readyVersion`), UpdateCallout points at the menu bar icon, and
+/// shows "Update Now" (`readyVersion`), UpdateCallout points a card at the menu bar icon, and
 /// `installAndRelaunch()` installs it now.
 @MainActor
 final class AppUpdater: NSObject, ObservableObject {
