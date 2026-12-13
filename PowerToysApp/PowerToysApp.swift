@@ -3,12 +3,16 @@ import PowerToysCore
 
 @main
 struct PowerToysApp: App {
-    @StateObject private var appState = AppState()
+    @StateObject private var appState: AppState
     @Environment(\.openWindow) private var openWindow
 
     init() {
         // Starts Sparkle's scheduled checks at launch, in the build that has it.
         _ = AppUpdater.shared
+        let appState = AppState()
+        _appState = StateObject(wrappedValue: appState)
+        // Points at the menu bar icon once an update is downloaded.
+        UpdateCallout.shared.start(appState: appState)
     }
 
     var body: some Scene {

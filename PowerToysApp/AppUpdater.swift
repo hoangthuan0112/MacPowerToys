@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 #if canImport(Sparkle)
 import Sparkle
@@ -15,7 +16,8 @@ import Sparkle
 ///
 /// Updates download in the background (`SUAutomaticallyUpdate`). Sparkle would install one
 /// when the app quits, but a menu bar app rarely quits, so once it is ready the popover
-/// shows "Restart to Update" (`readyVersion`) and `installAndRelaunch()` installs it now.
+/// shows "Update Now" (`readyVersion`), UpdateCallout points at the menu bar icon, and
+/// `installAndRelaunch()` installs it now.
 @MainActor
 final class AppUpdater: NSObject, ObservableObject {
     static let shared = AppUpdater()
@@ -53,7 +55,36 @@ final class AppUpdater: NSObject, ObservableObject {
         }
         automaticallyChecks = controller.updater.automaticallyChecksForUpdates
         #endif
+        #if DEV_BUILD
+        simulateDownloadedUpdate()
+        #endif
     }
+
+    #if DEV_BUILD
+    /// The development build has no Sparkle. To try the update flow in it:
+    ///   defaults write com.macpowertoys.app.dev MPTSimulateUpdate 9.9.9
+    /// A few seconds after launch that version counts as downloaded; Update Now then
+    /// relaunches the app as if it were installed, and the simulation ends.
+    private static let simulateKey = "MPTSimulateUpdate"
+
+    private func simulateDownloadedUpdate() {
+        guard let version = UserDefaults.standard.string(forKey: Self.simulateKey) else { return }
+        UserDefaults.standard.removeObject(forKey: UpdateCallout.shownKey)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in
+            self?.readyVersion = version
+        }
+    }
+
+    private func finishSimulatedUpdate() {
+        UserDefaults.standard.removeObject(forKey: Self.simulateKey)
+        readyVersion = nil
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/bin/sh")
+        process.arguments = ["-c", "sleep 1; /usr/bin/open \"$0\"", Bundle.main.bundlePath]
+        try? process.run()
+        NSApplication.shared.terminate(nil)
+    }
+    #endif
 
     /// True when this build can update itself.
     var isAvailable: Bool {
@@ -104,6 +135,12 @@ final class AppUpdater: NSObject, ObservableObject {
 
     /// Installs the downloaded update and relaunches the app.
     func installAndRelaunch() {
+        #if DEV_BUILD
+        if UserDefaults.standard.string(forKey: Self.simulateKey) != nil {
+            finishSimulatedUpdate()
+            return
+        }
+        #endif
         #if canImport(Sparkle)
         guard let installNow else { return }
         self.installNow = nil
