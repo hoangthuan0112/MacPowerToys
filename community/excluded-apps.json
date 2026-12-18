@@ -38,5 +38,6 @@
   { "id": "com.vmware.fusion", "name": "VMware Fusion" },
   { "id": "com.utmapp.UTM", "name": "UTM" },
   { "id": "org.virtualbox.app.VirtualBox", "name": "VirtualBox" },
-  { "id": "org.virtualbox.app.VirtualBoxVM", "name": "VirtualBox VM" }
+  { "id": "org.virtualbox.app.VirtualBoxVM", "name": "VirtualBox VM" },
+  { "id": "com.apple.iphonesimulator", "name": "Simulator" }
 ]

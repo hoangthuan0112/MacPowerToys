@@ -54,8 +54,8 @@ final class InputHookManager {
         engine.toneStyle = settings.toneStyle
         engine.macrosEnabled = settings.macrosEnabled
         engine.macros = settings.macros
-        cachedExcludedBundleIDs = Set(settings.excludedApps.map(\.id))
-        cachedGameBundleIDs = Set(settings.gameApps.map(\.id))
+        cachedExcludedBundleIDs = Set(settings.excludedApps.filter(\.isEnabled).map(\.id))
+        cachedGameBundleIDs = Set(settings.gameApps.filter(\.isEnabled).map(\.id))
     }
 
     static func hasAccessibilityPermission(prompt: Bool = false) -> Bool {

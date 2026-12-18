@@ -879,10 +879,19 @@ private struct AppListSection: View {
                             Text(app.name).fontWeight(.medium)
                             Text(app.id).font(.caption).foregroundStyle(.secondary)
                         }
+                        .opacity(app.isEnabled ? 1 : 0.5)
                         Spacer()
                         if appState.isSynced(app.id, in: kind.list) {
                             SyncBadge()
                         }
+                        Toggle(L("settings.apps.toggle"), isOn: Binding(
+                            get: { app.isEnabled },
+                            set: { appState.setApp(id: app.id, enabled: $0, kind: kind) }
+                        ))
+                        .labelsHidden()
+                        .toggleStyle(.switch)
+                        .controlSize(.small)
+                        .help(L("settings.apps.toggle"))
                         Button(role: .destructive) {
                             appState.removeApp(id: app.id, kind: kind)
                         } label: {

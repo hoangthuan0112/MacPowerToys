@@ -115,10 +115,36 @@ public struct MacroEntry: Codable, Identifiable, Equatable, Sendable {
 public struct ExcludedApp: Codable, Identifiable, Equatable, Sendable {
     public var id: String
     public var name: String
+    /// Off keeps the app in the list but stops the rule from applying to it,
+    /// so it can be switched back on without adding it again.
+    public var isEnabled: Bool
 
-    public init(id: String, name: String) {
+    public init(id: String, name: String, isEnabled: Bool = true) {
         self.id = id
         self.name = name
+        self.isEnabled = isEnabled
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, name, isEnabled
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.decode(String.self, forKey: .id)
+        self.name = try container.decode(String.self, forKey: .name)
+        // Lists saved before the switch existed, and the community files, have no key.
+        self.isEnabled = try container.decodeIfPresent(Bool.self, forKey: .isEnabled) ?? true
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(id, forKey: .id)
+        try container.encode(name, forKey: .name)
+        // Written only when off, so exported lists keep the community files' shape.
+        if !isEnabled {
+            try container.encode(isEnabled, forKey: .isEnabled)
+        }
     }
 }
 
@@ -333,7 +359,7 @@ public final class SharedSettingsStore: @unchecked Sendable {
 
     public func isAppExcluded(bundleIdentifier: String?) -> Bool {
         guard let bundleIdentifier, !bundleIdentifier.isEmpty else { return false }
-        return excludedApps.contains { $0.id == bundleIdentifier }
+        return excludedApps.contains { $0.id == bundleIdentifier && $0.isEnabled }
     }
 
     public var excludeIntegratedTerminals: Bool {
@@ -378,7 +404,7 @@ public final class SharedSettingsStore: @unchecked Sendable {
 
     public func isGameApp(bundleIdentifier: String?) -> Bool {
         guard let bundleIdentifier, !bundleIdentifier.isEmpty else { return false }
-        return gameApps.contains { $0.id == bundleIdentifier }
+        return gameApps.contains { $0.id == bundleIdentifier && $0.isEnabled }
     }
 
     // MARK: - Keep Awake
@@ -608,7 +634,11 @@ public final class SharedSettingsStore: @unchecked Sendable {
         ExcludedApp(id: "com.microsoft.rdc.macos", name: "Windows App (Remote Desktop)"),
         ExcludedApp(id: "com.parallels.desktop.console", name: "Parallels Desktop"),
         ExcludedApp(id: "com.vmware.fusion", name: "VMware Fusion"),
-        ExcludedApp(id: "com.utmapp.UTM", name: "UTM")
+        ExcludedApp(id: "com.utmapp.UTM", name: "UTM"),
+        // Developer tools
+        // Simulator passes key codes to iOS and drops the text of a synthesized key,
+        // so a replaced word is erased and never retyped.
+        ExcludedApp(id: "com.apple.iphonesimulator", name: "Simulator")
     ]
 
     public static let defaultGameApps: [ExcludedApp] = [

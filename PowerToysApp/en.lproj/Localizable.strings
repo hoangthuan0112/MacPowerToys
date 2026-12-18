@@ -149,6 +149,7 @@
 "settings.gameMode.sheet.title" = "Add Game";
 "settings.gameMode.sheet.message" = "IME turns off while playing this game; press Enter to re-enable for chat.";
 "settings.apps.add" = "Add Application…";
+"settings.apps.toggle" = "Apply to this app";
 "settings.apps.syncGithub" = "Sync from GitHub";
 "settings.apps.resetDialog.title" = "Restore default list?";
 "settings.apps.resetDialog.message" = "The current list will be replaced with the default list.";
