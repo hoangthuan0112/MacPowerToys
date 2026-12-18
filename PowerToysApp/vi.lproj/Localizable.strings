@@ -149,6 +149,7 @@
 "settings.gameMode.sheet.title" = "Thêm game";
 "settings.gameMode.sheet.message" = "Bộ gõ tự tắt khi chơi game này, nhấn Enter để bật lại khi chat.";
 "settings.apps.add" = "Thêm ứng dụng…";
+"settings.apps.toggle" = "Áp dụng cho ứng dụng này";
 "settings.apps.syncGithub" = "Đồng bộ từ GitHub";
 "settings.apps.resetDialog.title" = "Khôi phục danh sách mặc định?";
 "settings.apps.resetDialog.message" = "Danh sách hiện tại sẽ được thay bằng danh sách mặc định.";

@@ -313,6 +313,32 @@ struct PowerToysCoreTests {
         #expect(simulate("contr<x ") == "contx ")
     }
 
+    @Test("A switched-off app stays listed but is not excluded, and old lists decode as on")
+    func excludedAppSwitch() throws {
+        let legacy = Data(#"[{"id":"com.apple.Terminal","name":"Terminal"}]"#.utf8)
+        let decoded = try JSONDecoder().decode([ExcludedApp].self, from: legacy)
+        #expect(decoded.first?.isEnabled == true)
+
+        // Only an app that is off carries the key, so exports keep the community files' shape.
+        let onJSON = String(decoding: try JSONEncoder().encode(ExcludedApp(id: "a", name: "A")), as: UTF8.self)
+        #expect(!onJSON.contains("isEnabled"))
+        let off = ExcludedApp(id: "a", name: "A", isEnabled: false)
+        let roundTrip = try JSONDecoder().decode(ExcludedApp.self, from: JSONEncoder().encode(off))
+        #expect(roundTrip == off)
+
+        let suite = "excludedAppSwitch.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = SharedSettingsStore(defaults: defaults)
+        store.excludedApps = [
+            ExcludedApp(id: "com.apple.iphonesimulator", name: "Simulator", isEnabled: false),
+            ExcludedApp(id: "com.apple.Terminal", name: "Terminal")
+        ]
+        #expect(!store.isAppExcluded(bundleIdentifier: "com.apple.iphonesimulator"))
+        #expect(store.isAppExcluded(bundleIdentifier: "com.apple.Terminal"))
+        #expect(SharedSettingsStore.defaultExcludedApps.contains { $0.id == "com.apple.iphonesimulator" })
+    }
+
     @Test("CommunitySync decodes JSON and merges apps/macros without overriding dismissed or existing items")
     func communitySyncMergeAndDecode() throws {
         let existingApps = [ExcludedApp(id: "com.apple.Terminal", name: "Terminal")]

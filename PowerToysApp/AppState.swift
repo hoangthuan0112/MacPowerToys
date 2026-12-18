@@ -638,6 +638,17 @@ final class AppState: ObservableObject {
         claimAsUserItems([trimmedID], in: kind.list)
     }
 
+    func setApp(id: String, enabled: Bool, kind: AppListKind) {
+        switch kind {
+        case .excluded:
+            guard let index = excludedApps.firstIndex(where: { $0.id == id }) else { return }
+            excludedApps[index].isEnabled = enabled
+        case .game:
+            guard let index = gameApps.firstIndex(where: { $0.id == id }) else { return }
+            gameApps[index].isEnabled = enabled
+        }
+    }
+
     func removeApp(id: String, kind: AppListKind) {
         removeApps([id], kind: kind)
     }
